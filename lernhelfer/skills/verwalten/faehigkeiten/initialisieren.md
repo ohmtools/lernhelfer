@@ -14,7 +14,8 @@ offen.
    an und prüf, dass sie danach dort steht. An ihr erkennen alle Fähigkeiten ein
    eingerichtetes Projekt.
 2. **Datenquelle:** Gibt es `projekt:daten.xml` schon, ersetz darin nur `<art>` und
-   `<identifizieren>`, falls sie von der „Vorlage“ abweichen. Fehlt sie, frag:
+   `<identifizieren>`, falls sie von der „Vorlage“ abweichen, mit `edits` statt die
+   Datei abzuschreiben, denn `<dateien>` muss unverändert bleiben. Fehlt sie, frag:
 
    ```auswahl
    Wo sollen deine Skripte, Übungen und Altklausuren liegen? Am besten in einem GitHub-Repository, das nur dafür da ist. Dann finde ich sie in jedem Chat wieder und schlage gezielt darin nach. Das Repository darf noch leer sein: Dateien, die du mir im Chat anhängst, lege ich selbst dort ab.

@@ -38,7 +38,10 @@ suchen würde.
    wie der Nutzer eins anlegt, mit Modulhandbuch „/lernhelfer:verwalten Leg die Fächer
    aus dem Modulhandbuch an“. Gibt es nichts zu tun, sag das. Sonst kläre das Modell
    (`skill:SKILL.md`, Abschnitt „Grundregeln“) und nenn dabei die Zahl der Dateien.
-2. **Entfernte Dateien:** Entferne ihre Zeilen aus jedem Index, dann ihre `<datei>`.
+2. **Verschobene und entfernte Dateien:** Ersetz bei verschobenen (dieselbe
+   Identifikation unter neuem Pfad) nur den Pfad, zuerst in jedem Index, dann in
+   `projekt:daten.xml`, ohne sie neu zu lesen. Nur was danach fehlt, ist entfernt:
+   Entferne seine Zeilen aus jedem Index, dann seine `<datei>`.
 3. **Lesen:** zuerst angefangene Dateien, dann die kürzesten, höchstens 20 Seiten auf
    einmal. Seiten mit Aufgaben, Formeln, Tabellen oder Abbildungen und Seiten ohne
    Text siehst du dir als Bild an (`pdftoppm -f {von} -l {bis} -r 100 -png`,

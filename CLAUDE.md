@@ -239,6 +239,11 @@ und frühere Folgen stehen im Verlauf dieser Datei
   `plugin:`. In einer geplanten Anweisung liegt es unter
   `/root/.claude/plugins/synced/…/lernhelfer/`, der Skill kommt dort über den
   Befehl im Prompt.
+- Claude.ai installiert das Plugin über `git-subdir` aus diesem Repository
+  (2026-12-18). Es muss SHA-1 nutzen: Mit SHA-256 las Claude.ai nur die letzten 40
+  der 64 Zeichen einer Commit-ID und fand den Commit nicht.
+- Verschobene Dateien an der Identifikation erkennen: in der Datenquelle des Nutzers
+  63 von 63 eindeutig (2026-12-18). Mehrere Projekte können dieselbe nutzen.
 - Werkzeuge: `git` 2.43, `python3` 3.13 mit NumPy und SciPy (SymPy mit
   `pip install sympy`), poppler 24.02, `pypdf`, `pdfplumber`, Node 22, npm 10,
   `zip`, `curl`, `gh`, Websuche, `gcc`, `g++` (mit Sanitizern), `clang`,
@@ -282,10 +287,7 @@ und frühere Folgen stehen im Verlauf dieser Datei
 
 ### Ungeprüft
 
-- Ob Claude.ai das Plugin über `git-subdir` aus diesem Repository installiert und
-  neue Commits hier von selbst abgleicht. Das Repository muss SHA-1 nutzen: Mit
-  SHA-256 las Claude.ai nur die letzten 40 der 64 Zeichen einer Commit-ID und fand
-  den Commit nicht (2026-12-18). In Claude Code ging beides.
+- Ob Claude.ai neue Commits hier von selbst abgleicht.
 - Benutzererfahrung aus der Nutzung (bis 2026-11-09, nicht verifiziert):
   In einer automatischen Anweisung lehnte
   `project_write` `local_path` aus `arbeit:uebungsblatt/` ab („local_path

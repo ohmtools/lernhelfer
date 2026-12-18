@@ -217,6 +217,9 @@ und kein Hochladen, der Nutzer hängt seine Unterlagen dann im Chat an.
   Datei hier, ist sie neu. Hat sie in der Datenquelle eine andere Identifikation,
   ist sie geändert, und ihre Einträge im Index gelten nicht mehr. Mit
   `<bis>80</bis>` ist sie erst bis Seite 80 indiziert.
+- Steht dieselbe Identifikation in der Datenquelle nur unter einem anderen Pfad,
+  wurde die Datei verschoben, z.B. in einem anderen Projekt mit derselben
+  Datenquelle. Sie gehört weiter zu ihrem Modul, und ihre Einträge gelten.
 
 ## Gedächtnis
 
