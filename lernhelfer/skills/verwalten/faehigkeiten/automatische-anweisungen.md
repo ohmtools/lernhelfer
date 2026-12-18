@@ -30,26 +30,29 @@ Auch, um die Zeit zu ändern oder nach einem Update den neuen Text zu übernehme
    soll.
 2. **Zugriff:** Ist die Datenquelle privat, hol dir in diesem Chat Lesezugriff wie in
    `<art>` beschrieben. Ein Lauf übernimmt ihn und kann ihn nicht selbst holen.
-3. **Anlegen:** Merk dir die IDs der vorhandenen Anweisungen dieses Projekts. Leg
-   dann alle neu an, in der Reihenfolge der Dateinamen, die erste zur gewählten Zeit,
-   jede weitere 30 Minuten später, in der Zeitzone `Europe/Berlin`, wenn der Nutzer
-   keine andere nennt. Nimmt das Werkzeug beim Anlegen kein Modell an, setz es danach
-   (z.B. `update_trigger`).
-4. **Prüfen und alte löschen:** Prüf in der Liste, dass jede neue mit Zeit und Modell
-   da ist, und lösch erst dann die alten anhand ihrer ID.
+3. **Anlegen oder ändern:** Für jede Datei in der Reihenfolge der Namen, die erste
+   zur gewählten Zeit, jede weitere 30 Minuten später, in der Zeitzone
+   `Europe/Berlin`, wenn der Nutzer keine andere nennt. Gibt es die Anweisung in
+   diesem Projekt schon, auch ausgeschaltet, ändere an ihr, was abweicht (Prompt,
+   Zeit, Modell), und schalte sie ein (z.B. mit `update_trigger`), denn beim Löschen
+   gehen die Chats ihrer früheren Läufe verloren. Sonst leg sie an. Nimmt das Werkzeug
+   dabei kein Modell an, setz es danach.
+4. **Prüfen:** In der Liste ist jede genau einmal da, eingeschaltet, mit Zeit und
+   Modell. Doppelte oder solche, zu denen es keine Datei mehr gibt, löschst du erst
+   nach einer Rückfrage.
 5. **Ergebnis:** Nenn jede Anweisung mit Tag, Uhrzeit und Modell und was sich nicht
-   so einstellen ließ. Ändern und ausschalten geht mit „/lernhelfer:verwalten Schalte
-   die automatischen Anweisungen aus“.
+   so einstellen ließ. Ausschalten geht mit „/lernhelfer:verwalten Schalte die
+   automatischen Anweisungen aus“.
 
-Geht das Anlegen hier nicht, lösch nichts und gib dem Nutzer pro Anweisung Name,
-Zeit, Modell, Benachrichtigung und den Prompt in einem Codeblock, damit er sie auf
-der Projektseite selbst anlegt und alte dort löscht.
+Geht beides hier nicht, gib dem Nutzer pro Anweisung Name, Zeit, Modell,
+Benachrichtigung und den Prompt in einem Codeblock, damit er sie auf der Projektseite
+selbst anlegt oder ändert.
 
 ## Ausschalten
 
-Lösch alle Anweisungen dieses Projekts und prüf in der Liste, dass keine übrig ist.
-Vorbereitete Übungsblätter bleiben. Ohne Werkzeug sag dem Nutzer, welche er auf der
-Projektseite löschen muss.
+Schalte alle Anweisungen dieses Projekts aus, statt sie zu löschen (z.B. `enabled:
+false`), und prüf in der Liste, dass keine mehr läuft. Vorbereitete Übungsblätter
+bleiben. Ohne Werkzeug sag dem Nutzer, welche er auf der Projektseite ausschalten muss.
 
 ## Anzeigen
 

@@ -135,8 +135,9 @@ Nicht ohne Rückfrage ändern:
   der Marketplace (2026-12-18).
 - „Hochladen“ schreibt über die GitHub-Anbindung von Claude.ai.
 - Automatische Anweisungen: Der Prompt kommt wörtlich in Claude.ai, nach
-  Updates neu einrichten. Neue anlegen und alte anhand ihrer ID löschen statt
-  sie zu ändern, obwohl das die Chats ihrer Läufe entfernt. Den Projektnamen
+  Updates neu einrichten. Vorhandene an Ort und Stelle ändern und zum Ausschalten
+  nur deaktivieren, nie löschen, damit die Chats ihrer Läufe bleiben (2026-12-18,
+  vorher umgekehrt). Den Projektnamen
   aus der Projektübersicht nehmen, nicht speichern. Ein Prompt ruft
   Fähigkeiten wie ein Nutzer auf und beschreibt keinen Ablauf.
 - Übungsblatt: erst ein Entwurf in Markdown, dann `ANLEITUNG.md` und LaTeX,
@@ -330,8 +331,8 @@ Projekt mit Datenquelle:
 
 1. „/lernhelfer:verwalten Teste den Lernhelfer“ in der App.
 2. „Richte dieses Projekt als Lernhelfer ein“ und „Richte die automatischen
-   Anweisungen ein“ in einem bestehenden Projekt (neue `<art>`, alte Anweisungen
-   gelöscht), danach den ersten wöchentlichen Lauf.
+   Anweisungen ein“ in einem bestehenden Projekt (neue `<art>`, vorhandene
+   Anweisungen geändert, keine doppelt), danach den ersten wöchentlichen Lauf.
 3. „Ist alles indiziert?“, „Indiziere“ mit vielen Dateien, doppelten Altklausuren
    und einer `.docx`, „Lade … hoch“ mit einer schon vorhandenen Datei, „Verschieb
    …“.
