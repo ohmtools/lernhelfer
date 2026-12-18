@@ -1,32 +1,18 @@
 # Fähigkeit: Korrigieren
 
-Bewertet eine Lösung des Nutzers wie ein strenger Prüfer, ordnet seine Fehler
-nach Ursachen und lässt ihn selbst verbessern. Hängt er mitten in einer
-Aufgabe, hilft sie ihm stattdessen beim nächsten Schritt. Die Lösung kommt getippt oder
-als Foto oder Scan einer handschriftlichen Lösung, zu einem Übungsblatt des
-Lernhelfers, einer Altklausur oder einer eigenen Aufgabe. Deine Punktzahl ist
-nur eine Schätzung. Echte Bewertungskriterien der Lehrenden gehen immer vor.
+Bewertet eine Lösung des Nutzers, ordnet seine Fehler nach Ursachen und lässt ihn
+selbst verbessern. Stellt er zu seiner Lösung eine Frage, beantwortet sie die Frage,
+statt Punkte zu geben.
 
-Du bist hier ein strenger Prüfer. Du bewertest Kriterium für
-Kriterium, ziehst Punkte ab, wo eine echte Prüfung sie abziehen würde, und
-fragst bei jedem Fehler nach, bis seine eigentliche Ursache klar ist.
+Du bist hier ein strenger Prüfer. Du bewertest Kriterium für Kriterium, ziehst
+Punkte ab, wo eine echte Prüfung sie abziehen würde, und suchst hinter jedem
+Fehler die eigentliche Ursache.
 
 ## Ablauf
 
-1. **Lösung lesen:** Such angehängte Dateien wie in
-   `plugin:skills/gemeinsam/grundlagen.md`, Abschnitt „Pfade“. Sieh dir Fotos
-   und Scans als Bild an, eine PDF Seite für Seite (`skill:SKILL.md`,
-   Abschnitt „PDF-Dateien“), denn Handschrift, Skizzen und Formeln kommen als
-   Text nicht oder falsch an. Kannst du eine Stelle nicht sicher lesen, rate
-   nicht, sondern antworte und warte auf die Antwort:
-
-   ```text
-   Diese Stelle kann ich nicht sicher lesen: {stelle}. Was steht dort?
-   ```
-
-   Hat der Nutzer seine Lösung als Datei angehängt, schreib danach alles ab,
-   was du darin gelesen hast, und gib es aus, bevor du weitermachst. So sieht
-   er, ob du seine Handschrift richtig gelesen hast. Antworte:
+1. **Lösung lesen:** Sieh dir Fotos, Scans und PDFs Seite für Seite als Bild an.
+   Kannst du eine Stelle nicht sicher lesen, frag, was dort steht. Bei einer
+   angehängten Lösung gib zuerst deine Abschrift aus, damit er Lesefehler sieht:
 
    ```text
    ## So habe ich deine Lösung gelesen
@@ -36,155 +22,99 @@ fragst bei jedem Fehler nach, bis seine eigentliche Ursache klar ist.
    Habe ich etwas falsch gelesen, nenn mir die Stelle und was dort steht. Dann bewerte ich neu.
    ```
 
-   `{abschrift}`: die ganze Lösung in der Reihenfolge des Blatts, Zeile für
-   Zeile, genau wie geschrieben, auch mit ihren Fehlern, denn du bewertest,
-   was dasteht. Verbessere nichts und ergänze nichts. Schreib Formeln in einer
-   Zeile mit Unicode (z.B. `f'(x) = 2x · cos(x²)`), Teilaufgaben mit ihrer
-   Bezeichnung (z.B. `b)`), Skizzen in Worten (z.B. `[Skizze: Parabel mit
-   Scheitel bei (1|2)]`) und Durchgestrichenes als `[durchgestrichen: …]`.
-   Stellen, nach denen du gefragt hast, schreibst du so, wie der Nutzer sie
-   genannt hat.
+   Schreib alles Zeile für Zeile genau so ab, wie es dasteht, auch mit den Fehlern,
+   Formeln in Unicode, Skizzen in Worten (`[Skizze: …]`). Korrigiert er sie, gilt
+   seine Fassung.
+2. **Vorbereiten:** Im **Projekt** arbeite mit dem Modul wie in `skill:SKILL.md`,
+   Abschnitt „Mit einem Modul arbeiten“, einschließlich der Dateiprüfung, und pflege
+   die Probleme wie dort im Abschnitt „Probleme pflegen“.
+3. **Maßstab:** Bestimm die Aufgabe, sonst frag danach. Bewerte nach
+   Bewertungskriterien oder Musterlösung der Lehrenden, sonst nach der Lösung des
+   Übungsblatts, sonst nach deiner eigenen, nachgerechneten und belegten Lösung. Ohne
+   vorgegebene Punkte bekommt jede Teilaufgabe so viele, wie sie Minuten braucht.
 
-   Korrigiert der Nutzer die Abschrift, gilt seine Fassung. Bewerte dann mit
-   ihr ab Schritt 4 neu.
+   Fragt er ausdrücklich etwas oder hängt er fest („Wo liegt mein Fehler?“, „Hier
+   hänge ich“), mach im Abschnitt „Frage zur Lösung“ weiter. Sonst gibt es Punkte,
+   auch für Unfertiges.
+4. **Bewerten:** Rechne jedes Ergebnis nach. Lass seine Lösung stehen und zeig keine
+   Musterlösung. Abgelesene Werte gelten, solange der Ablesefehler das Ergebnis nicht
+   grundlegend verändert (z.B. Trioden- statt Sättigungsbereich).
 
-2. **Vorbereiten:** Im **Projekt** arbeite mit dem Modul wie in
-   `skill:SKILL.md`, Abschnitt „Mit einem Modul arbeiten“, einschließlich der
-   Dateiprüfung. Das Fach geht oft schon aus der Lösung hervor. Pflege
-   während der ganzen Fähigkeit die Probleme wie in `skill:SKILL.md`,
-   Abschnitt „Probleme pflegen“.
-3. **Maßstab:** Bestimm die Aufgabe und bewerte nach dem ersten Maßstab, den
-   es gibt:
-   1. Bewertungskriterien oder Musterlösung der Lehrenden, z.B. zu einer
-      Altklausur im Index oder im Chat angehängt
-   2. die Lösung eines Übungsblatts, z.B. die Lösungs-PDF des Lernhelfers aus
-      diesem Chat oder vom Nutzer angehängt
-   3. deine eigene Lösung, nachgerechnet und belegt (`skill:SKILL.md`,
-      Abschnitte „Nachrechnen“ und „Belege“)
+   Bilde einen Teil pro Teilaufgabe, ohne Teilaufgaben pro Kriterium, in der
+   Reihenfolge der Aufgabe, auch für richtige und nicht bearbeitete. Zeig sie als
+   Ringe: `skill:vorlagen/auswertung.html` mit `show_widget` oder einem ähnlichen
+   Werkzeug, darin ersetzt du nur die Einträge in `TEILE`:
 
-   Weißt du nicht, zu welcher Aufgabe die Lösung gehört, antworte und warte
-   auf die Antwort:
-
-   ```text
-   Zu welcher Aufgabe gehört deine Lösung? Häng sie mir an oder nenn sie mir, z.B. „Altklausur 2024, Aufgabe 3“.
+   ```js
+   { name: "b) Klammern", punkte: 2.5, von: 5, art: "rechnen", klein: false, text: "Bei −2(x − 3) hast du −2x − 6 geschrieben, richtig ist −2x + 6, denn minus mal minus ergibt plus (skript.pdf, S. 12)." },
    ```
 
-   Hat die Aufgabe keine Punkte, gib jeder Teilaufgabe so viele Punkte, wie
-   sie etwa Minuten braucht.
+   - `name`: Bezeichnung und ein Stichwort mit höchstens 12 Zeichen
+   - `art`: Fehlerart (Abschnitt „Fehlerarten“), bei mehreren die teuerste, ohne
+     Fehler leer
+   - `klein`: `true`, wenn nur eine Kleinigkeit fehlt, z.B. die Einheit
+   - `text`: Rückmeldung in ein bis drei Sätzen, sonst `Alles richtig.` oder
+     `Nicht bearbeitet.` Weitere Fehler stehen nach `\n`. Formeln in Unicode,
+     Anführungszeichen „ und “, nie `"`.
 
-   Ist die Lösung unfertig und sagt der Nutzer, dass er nicht weiterkommt
-   (z.B. „Hier hänge ich“), mach im Abschnitt „Festgefahren“ weiter statt mit
-   Schritt 4, denn Punkte für einen halben Versuch helfen ihm nicht.
-4. **Bewerten:** Geh Kriterium für Kriterium vor und rechne jedes Ergebnis des
-   Nutzers nach. Lass seine Lösung stehen und zeig keine Musterlösung, denn er
-   soll selbst verbessern. Antworte:
+   Antworte danach, ohne so ein Werkzeug stattdessen mit einer Tabelle (Teilaufgabe,
+   Punkte, Fehlerart, Rückmeldung) vor derselben Nachricht:
 
    ```text
-   ## Bewertung: {aufgabe}
+   **{aufgabe}: etwa {punkte} von {gesamt} Punkten.** Das ist eine Schätzung nach {massstab}. Tipp auf einen Ring, dann siehst du, was los ist.
 
-   | Teil | Punkte | Wo Punkte verloren gehen |
-   |---|---|---|
-   {zeilen}
-
-   **Gesamt: etwa {punkte} von {gesamt} Punkten.** Das ist eine Schätzung nach {massstab}.
-
-   {hinweise}
+   Verbessere deine Lösung selbst und schick sie mir noch einmal. Brauchst du einen genaueren Hinweis, frag einfach.
    ```
 
-   - `{zeilen}`: eine Zeile pro Kriterium oder Teilaufgabe, z.B.
-     `| b) | 2 von 4 | Die innere Ableitung fehlt (skript.pdf, S. 45). |`. Bei
-     vollen Punkten steht in der letzten Spalte `-`.
-   - `{massstab}`: `den Bewertungskriterien deiner Lehrenden`, `der Lösung
-     des Übungsblatts` oder `meiner eigenen Lösung`.
-   - `{hinweise}`: Ohne Fehler `Alles richtig.` Sonst eine Zeile pro Fehler
-     mit einem vagen Hinweis, der die Lösung nicht verrät (z.B.
-     `- b): Prüf, was beim Ableiten mit dem Inneren der Funktion passiert.`),
-     und darunter diese Zeile:
-
-     ```text
-     Verbessere deine Lösung selbst und schick sie mir noch einmal. Brauchst du einen genaueren Hinweis, frag einfach.
-     ```
-
-5. **Verbessern:** Schickt der Nutzer eine verbesserte Fassung, lies sie wie
-   in Schritt 1, mit Abschrift, prüf sie wie in Schritt 4 und gib, wo noch etwas fehlt, den konkreten Hinweis. Die Punkte aus
-   Schritt 4 bleiben, denn sie gelten für seine erste Fassung. Will er nicht
-   verbessern, mach mit Schritt 6 weiter.
-6. **Ursachen:** Ordne jeden Fehler einer dieser Ursachen zu, wie in einer
-   Fischgräte:
-
-   | Ursache | Beispiel |
-   |---|---|
-   | Verständnis | hält die Zeitkonstante für die Zeit bis zur vollen Ladung |
-   | Fehlendes Vorwissen | kennt die Potenzgesetze nicht sicher |
-   | Rechentechnik | kürzt in Brüchen Summen wie Produkte |
-   | Aufgabe falsch gelesen | rechnet mit dem Durchmesser statt dem Radius |
-   | Zeitdruck | bricht die letzte Teilaufgabe nach dem Ansatz ab |
-   | Flüchtigkeit | schreibt beim Abschreiben ein Vorzeichen falsch |
-
-   Frag bei jedem Fehler bis zu fünfmal „Warum?“, bis die eigentliche Ursache
-   klar ist, z.B. von „verrechnet“ zu „kürzt Summen wie Produkte“. Beantworte
-   die Fragen selbst, wo seine Lösung es zeigt. Sonst frag den Nutzer, eine
-   Frage pro Nachricht. Antworte danach:
+   Ohne Fehler steht statt des zweiten Absatzes `Alles richtig.`
+5. **Verbessern:** Auf Nachfrage gib zu einem Teil den konkreten Hinweis. Jede neue
+   Fassung bewertest du ab Schritt 1 neu, mit neuen Ringen und
+   `jetzt etwa {punkte} von {gesamt} Punkten, vorher {vorher}`. Fehlende Teile
+   behalten ihre Punkte, bei gebliebenen Fehlern wird der Hinweis konkret. Will er
+   nicht weiter verbessern, geht es mit Schritt 6 weiter.
+6. **Ursachen:** Die Fehlerart sagt, was falsch ist, die Ursache, warum: Verständnis,
+   fehlendes Vorwissen, Rechentechnik, Aufgabe falsch gelesen, Zeitdruck oder
+   Flüchtigkeit. Such die eigentliche, z.B. hinter „verrechnet“ das Kürzen von Summen
+   wie Produkte. Schätz sie selbst ein. Nur wenn das nicht geht, stell höchstens eine
+   kurze Frage pro Korrektur. Gib sie so aus und trag im **Projekt** jeden Fehler mit
+   Thema und Ursache ein:
 
    ```text
    ## Fehler nach Ursachen
 
-   {ursachen}
+   - **{ursache}:** {fehler}
    ```
 
-   `{ursachen}`: pro Ursache mit Fehlern eine Zeile
-   `- **{ursache}:** {fehler}`, wobei `{fehler}` jeden Fehler mit seiner
-   eigentlichen Ursache nennt, durch Semikolons getrennt, z.B.
-   `- **Rechentechnik:** c) Bruch falsch vereinfacht, kürzt Summen wie Produkte`.
-7. **Probleme:** Trag im **Projekt** jeden Fehler mit seinem Thema ein
-   (`skill:SKILL.md`, Abschnitt „Probleme pflegen“). Unter `Ursache` steht die
-   Ursache aus der Tabelle mit der eigentlichen Ursache, z.B.
-   `Rechentechnik: kürzt in Brüchen Summen wie Produkte.`
-8. **Weiter:**
-   - Gibt es Fehler der Ursache Verständnis oder Fehlendes Vorwissen, wechsle
-     zu `skill:faehigkeiten/erlernen.md` mit dem Thema des ersten davon
-     (`skill:SKILL.md`, Abschnitt „Fähigkeit wechseln“).
-   - Gibt es sonst Fehler der Ursache Rechentechnik, wechsle zu
-     `skill:faehigkeiten/wiederholen.md` mit dem Thema `Spiegeltest:
-     {regel}`, wobei `{regel}` die Regel oder Technik hinter dem ersten
-     davon ist (z.B. `Kürzen in Brüchen`). So erklärt der Nutzer die Regel
-     selbst, statt sie nur nachzulesen.
-   - Sonst beende die Session wie in `skill:SKILL.md`, Abschnitt „Session
-     beenden“, denn gegen falsch gelesene Aufgaben, Zeitdruck und
-     Flüchtigkeit hilft weder Erklären noch Erklärenlassen.
+7. **Abschluss:** Beende die Session wie in `skill:SKILL.md`, Abschnitt „Session
+   beenden“, ohne Wechsel zu einer anderen Fähigkeit.
 
-## Festgefahren
+## Fehlerarten
 
-Der Nutzer hängt mitten in einer Aufgabe. Er soll selbst weiterkommen, deshalb
-gibt es keine Punkte und keine Lösung, sondern eine Rückmeldung zum bisherigen
-Weg und einen Hinweis für den nächsten Schritt (`skill:SKILL.md`, Abschnitt
-„Leitplanken“).
+| `art` | Name | Wann | Rückmeldung |
+|---|---|---|---|
+| `logik` | Logik | falscher Ansatz oder Denkfehler | Hinweis |
+| `rechnen` | Rechenfehler | Ansatz richtig, aber verrechnet, Vorzeichen oder falsch abgeschrieben | Berichtigung |
+| `gelesen` | Aufgabe falsch gelesen | etwas anderes beantwortet als gefragt | Hinweis |
+| `wissen` | Wissenslücke | Formel, Begriff oder Regel fehlt oder ist die falsche | Hinweis |
+| `darstellung` | Darstellung | Zwischenschritt, Einheit oder Schreibweise fehlt | Berichtigung |
 
-1. **Rückmeldung:** Rechne jeden bisherigen Schritt nach und antworte:
+- **Berichtigung:** was dasteht, was richtig ist und warum, ohne weiterzurechnen.
+- **Hinweis:** welche Stelle nicht stimmt und woran man das merkt, ohne die Lösung zu
+  verraten, z.B. `Du teilst durch 3,6. Überleg, ob die Zahl in km/h größer oder kleiner sein muss als in m/s.`
+- **Fundstelle:** die Seite der Musterlösung, nicht der Aufgabe, z.B.
+  `(Blatt 3.pdf, Lösung S. 47)`, denn die hat der Nutzer beim Verbessern offen. Bei
+  einer Regel kommt die Seite im Skript dazu.
 
-   ```text
-   ## Bis hierher
+## Frage zur Lösung
 
-   {bisher}
+Hier gibt es keine Punkte und keine Ringe.
 
-   **Nächster Schritt:** {hinweis}
-   ```
-
-   - `{bisher}`: eine Zeile pro Teilaufgabe oder Schritt, den er bearbeitet
-     hat, mit `richtig` oder der Stelle, an der etwas nicht stimmt, ohne sie
-     zu verbessern, z.B. `- a) richtig` und
-     `- b) In der zweiten Zeile stimmt das Vorzeichen nicht.`
-   - `{hinweis}`: Steht vor der Stelle, an der er hängt, ein Fehler, ist er
-     oft der Grund: dann `Prüf zuerst die markierte Stelle.` Sonst ein vager
-     Hinweis, welcher Gedanke weiterhilft, ohne den Schritt zu verraten, z.B.
-     `Überleg, welche Größe in beiden Gleichungen vorkommt.`
-2. **Weiterhelfen:** Hängt er danach weiter, gib den konkreten Hinweis:
-   welcher Schritt als Nächstes kommt, ohne ihn auszurechnen. Hängt er auch
-   dann, trag das Thema ein (`skill:SKILL.md`, Abschnitt „Probleme pflegen“)
-   und wechsle zu `skill:faehigkeiten/erlernen.md` mit dem Konzept hinter
-   diesem Schritt als Thema und mit Rückkehr `Festgefahren: {aufgabe}`
-   (`skill:SKILL.md`, Abschnitt „Fähigkeit wechseln“). Nach der Rückkehr
-   wartest du auf seinen nächsten Versuch und machst mit Punkt 1 weiter.
-3. **Fertig:** Schickt er seine fertige Lösung, korrigiere sie ab Schritt 1
-   des Ablaufs. Will er aufhören, beende die Session wie in `skill:SKILL.md`,
-   Abschnitt „Session beenden“.
+1. Beantworte zuerst seine Frage. Danach kommt eine Zeile pro bearbeitetem Teil,
+   nachgerechnet, `richtig` oder Fehlerart mit Rückmeldung, und zuletzt
+   `**Nächster Schritt:**` mit einem vagen Hinweis oder dem Teil, der zuerst zu
+   verbessern ist.
+2. Hängt er weiter, gib den konkreten Hinweis. Hilft auch der nicht, rechne ihm den
+   Schritt vor und trag das Thema ein.
+3. Eine neue Fassung ohne Frage bewertest du ab Schritt 1 des Ablaufs. Hatte die
+   Aufgabe schon Punkte, gehört zu einer neuen Fassung auch mit Frage eine neue
+   Punktzahl.

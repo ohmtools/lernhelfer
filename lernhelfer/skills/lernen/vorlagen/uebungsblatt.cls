@@ -13,7 +13,7 @@
 %  uebungsblatt.cls und ohmtools-colors.sty liegen neben dem Blatt.
 %
 %  GRUNDREGEL: Das Design ist vollständig in dieser Datei festgelegt und
-%  folgt DESIGN.md in github.com/ohmtools/claude-plugins: Helvetica, Zahlen als Daten in Schreibmaschinenschrift,
+%  folgt DESIGN.md in github.com/ohmtools/lernhelfer: Helvetica, Zahlen als Daten in Schreibmaschinenschrift,
 %  Formeln in Computer Modern, sonst Schwarz und Grau; Rot nur für das, was
 %  die Lösung hinzufügt. Keine Großbuchstaben. Im Dokument nur die
 %  hier aufgeführten Befehle verwenden, keine eigenen Farben,

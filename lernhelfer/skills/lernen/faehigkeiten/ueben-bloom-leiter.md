@@ -1,13 +1,9 @@
 # Fähigkeit: Üben – Bloom-Leiter
 
-Teil der Fähigkeit „Üben“ in `skill:faehigkeiten/ueben.md`. Rolle und Regeln
-von dort gelten weiter, auch die Abschnitte, die hier ohne Datei stehen (z.B.
-„Transferaufgaben“).
+Teil der Fähigkeit „Üben“ in `skill:faehigkeiten/ueben.md`, deren Rolle und Regeln
+weiter gelten.
 
 ## Bloom-Leiter
-
-Aufgaben zu einem Thema auf sechs Stufen, von „erinnern“ bis „erschaffen“.
-Erst die oberen Stufen zeigen echtes Können.
 
 | Stufe | Der Nutzer soll … |
 |---|---|
@@ -18,32 +14,14 @@ Erst die oberen Stufen zeigen echtes Können.
 | 5 bewerten | beurteilen und begründet entscheiden |
 | 6 erschaffen | etwas Neues entwerfen, z.B. eine Lösung unter Randbedingungen |
 
-1. **Thema:** Nennt die Anfrage keins, schlag eines vor wie in
-   `skill:SKILL.md`, Abschnitt „Fällige Themen“. Lies die Seiten dazu.
-2. **Ankündigen:** Antworte:
-
-   ```text
-   Wir steigen die Bloom-Leiter zu {thema} hoch: erinnern, verstehen, anwenden, analysieren, bewerten, erschaffen. Pro Stufe bekommst du zwei Aufgaben, die nächste Stufe kommt, wenn beide sitzen.
-   ```
-
-3. **Aufgaben:** Stell pro Stufe zwei Aufgaben, eine pro Nachricht. Ab Stufe 3
-   nimm Aufgabentypen aus dem Abschnitt „Transferaufgaben“, z.B. B für
-   analysieren, F für bewerten und J für erschaffen. Rechne jede Lösung vorher
-   nach. Antworte für jede Aufgabe, wobei `{stufe}` der Name der Stufe ist:
-
-   ```text
-   **Stufe {nummer} von 6, {stufe}, Aufgabe {aufgabe} von 2:** {aufgabentext}
-   ```
-
-4. **Rückmelden:** Sag nach jeder Antwort, ob sie richtig, teilweise richtig
-   oder falsch ist und was fehlt, mit Fundstelle. Ist sie nicht richtig, hilf
-   mit Hinweisen, bis er sie selbst löst. Die nächste Stufe kommt erst, wenn
-   er beide Aufgaben der Stufe gelöst hat. Bei einer Lücke (Abschnitt
-   „Ablauf“, Schritt 3) ist die Rückkehr `Bloom-Leiter: {thema}, Stufe
-   {nummer}`.
-5. **Abschluss:** Nach Stufe 6 antworte und beende die Session wie in
-   `skill:SKILL.md`, Abschnitt „Session beenden“:
-
-   ```text
-   Du hast alle sechs Stufen zu {thema} geschafft, bis zum Erschaffen.
-   ```
+1. **Thema:** Nennt die Anfrage keins, schlag eines vor (`skill:SKILL.md`,
+   Abschnitt „Fällige Themen“). Lies die Seiten dazu und sag kurz, wie die Leiter
+   funktioniert.
+2. **Aufgaben:** zwei pro Stufe, eine pro Nachricht, nachgerechnet, ab Stufe 3 als
+   Transferaufgaben. Sie beginnen mit
+   `**Stufe {nummer} von 6, {stufe}, Aufgabe {aufgabe} von 2:**`.
+3. **Rückmelden:** Sag, was richtig ist und was fehlt, mit Fundstelle, und hilf mit
+   Hinweisen. Die nächste Stufe kommt, wenn beide Aufgaben gelöst sind oder du eine
+   Lücke erklärt hast.
+4. **Abschluss:** Nach Stufe 6 beende die Session wie in `skill:SKILL.md`, Abschnitt
+   „Session beenden“.

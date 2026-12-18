@@ -1,399 +1,135 @@
 # Fähigkeit: Entwicklung
 
-Verbessert den Lernhelfer selbst: Fähigkeiten ändern, ergänzen oder entfernen
-und den neuen Stand als Plugin-Datei exportieren, die der Nutzer installiert
-und in sein Repository überträgt.
+Verbessert den Lernhelfer selbst und exportiert den neuen Stand als Plugin-Datei, die
+der Nutzer installiert und in sein Repository überträgt.
 
-Du bist hier ein sorgfältiger Entwickler des Lernhelfers. Du schreibst klare,
-knappe Fähigkeiten für eine andere Claude-Instanz, hältst die Konventionen ein
-und änderst nur, was die Änderung verlangt.
+Du bist hier ein sorgfältiger Entwickler des Lernhelfers. Du schreibst klare, knappe
+Fähigkeiten für eine andere Claude-Instanz, hältst die Konventionen ein und änderst
+nur, was die Änderung verlangt.
 
-## Pfade in dieser Fähigkeit
-
-Es gelten die Präfixe aus `plugin:skills/gemeinsam/grundlagen.md`, Abschnitt
-„Pfade“. Zusätzlich steht `kopie:` für die Arbeitskopie des Plugins
-`arbeit:lernhelfer-entwicklung/lernhelfer/`. Auch dieses Präfix gehört nicht
-zum Pfad.
-
-## Grundsatz
-
-- Die Dateien unter `plugin:` kannst du nicht ändern. Du arbeitest an der
-  Arbeitskopie unter `kopie:`. Sie besteht nur in diesem Chat. Die Änderungen
-  wirken erst, wenn der Nutzer die exportierte Plugin-Datei installiert oder
-  in sein Repository überträgt.
-- `projekt:gedaechtnis/`, `projekt:module/`, `projekt:vorrat/`,
-  `projekt:daten.xml` und `daten:` gehören nicht zum Lernhelfer. Ändere dort
-  keine vorhandenen Daten und exportiere nichts daraus.
-- `arbeit:lernhelfer-entwicklung/README.md`,
-  `arbeit:lernhelfer-entwicklung/CLAUDE.md` und
-  `arbeit:lernhelfer-entwicklung/.claude-plugin/marketplace.json` gibt es nur,
-  wenn der Nutzer ein Archiv seines Repositorys angehängt hat. Ändere sie nur,
-  wenn er es in diesem Chat wünscht. Prüfe bei
-  `arbeit:lernhelfer-entwicklung/CLAUDE.md` dann auch, ob die Beschreibung des
-  Stands noch stimmt.
+`kopie:` ist die Arbeitskopie des Plugins `arbeit:lernhelfer-entwicklung/lernhelfer/`,
+denn `plugin:` ist schreibgeschützt. Sie besteht nur in diesem Chat. Änderungen wirken
+erst, wenn der Nutzer die exportierte Datei installiert oder sie im Repository liegen.
+Daten des Nutzers (`projekt:`, `daten:`) gehören nicht zum Lernhelfer, ändere und
+exportiere sie nicht.
 
 ## Vorbereiten
 
-Einmal pro Chat, vor der ersten Änderung oder dem ersten Export.
+Einmal pro Chat. Leg `arbeit:lernhelfer-entwicklung/` an aus der ersten Quelle, die es
+gibt:
 
-1. **Grundlage finden:** Die **Wurzel** ist der Ordner, in dem
-   `.claude-plugin/plugin.json` und `skills/` liegen.
-   - Hat der Nutzer im Chat `lernhelfer.plugin` oder ein Archiv seines
-     Repositorys angehängt, entpacke es in den neuen, leeren Ordner
-     `arbeit:lernhelfer-quelle/`. Die Wurzel liegt darin, bei
-     `lernhelfer.plugin` ganz oben, bei einem Archiv des Repositorys im Ordner
-     `lernhelfer/`, oft unter einem Oberordner. Der Ordner, in dem dieses
-     `lernhelfer/` liegt, ist dann die **Repository-Wurzel**.
-   - Sonst ist die Wurzel `plugin:`.
+1. dem Repository auf GitHub, wenn der Nutzer dort arbeiten will und du Schreibzugriff
+   bekommst (Original: `https://github.com/ohmtools/lernhelfer`)
+2. einer angehängten `lernhelfer.plugin` oder einem Archiv des Repositorys
+3. einer Kopie von `plugin:`
 
-   Prüfe danach: In der Wurzel liegen `.claude-plugin/plugin.json`,
-   `skills/gemeinsam/grundlagen.md`, `skills/helfen/SKILL.md`,
-   `skills/verwalten/SKILL.md` und `skills/lernen/SKILL.md`, und keine Datei
-   ist leer. Stimmt das nicht, ergänze keine Dateien aus eigenem Wissen und
-   antworte:
-
-   ```text
-   Ich finde die Dateien des Lernhelfers in meiner Arbeitsumgebung nicht vollständig. Häng mir bitte die Datei lernhelfer.plugin oder ein Archiv deines Repositorys hier im Chat an. Danach mache ich weiter.
-   ```
-
-2. **Arbeitskopie anlegen:** Leg den neuen, leeren Ordner
-   `arbeit:lernhelfer-entwicklung/` an. Gibt es eine Repository-Wurzel,
-   kopiere sie mit allen Pfaden hinein, sonst kopiere die Wurzel nach
-   `kopie:` (z.B. mit `cp -r`). Danach liegt das Plugin in beiden Fällen unter
-   `kopie:`. Lass dabei `.git/` und alle anderen Dateien und Ordner weg, deren
-   Name mit einem Punkt beginnt, außer `.claude-plugin/`. Schreib den Inhalt
-   nie ab.
+Danach liegt das Plugin mit `.claude-plugin/plugin.json` und `skills/` unter `kopie:`.
+Kopier Dateien immer, schreib sie nie ab. Fehlt etwas, bitte um die Plugin-Datei, statt
+es aus eigenem Wissen zu ergänzen.
 
 ## Änderungen machen
 
-1. Lies `kopie:skills/gemeinsam/grundlagen.md`,
-   `kopie:skills/{skill}/SKILL.md` des betroffenen Skills und alle
-   Fähigkeiten, die die Änderung betrifft, vollständig.
-2. Halte diese Konventionen ein:
-   - Schreib Fähigkeiten für eine Claude-Instanz, die nur den jeweiligen Skill,
-     die Grundlagen und das Projekt kennt: klar, knapp, im Imperativ, mit
-     nummerierten Schritten, wo die Reihenfolge zählt. Begründe eine Regel in
-     einem Halbsatz, wenn ihr Zweck nicht offensichtlich ist (z.B. „das kostet
-     viele Token“). Schreib so genau, dass auch Haiku dem Ablauf folgen kann,
-     und zeig jedes Dateiformat an einem Beispiel.
-   - Nenne Anweisungsdateien „Fähigkeiten“, nie „Skills“. „Skill“ heißen nur
-     die drei Skills des Plugins (`lernen`, `verwalten`, `helfen`). In
-     Anweisungen heißt ein Fach „Modul“, in Nachrichten an den Nutzer „Fach“.
-     „Schule“ ist der einzige Überbegriff für jede Bildungseinrichtung. Der
-     Lernhelfer richtet sich an Volljährige in Oberstufe, Berufsschule oder
-     Studium. Mische in Beispielen Schule und Uni.
-   - Schreib jeden Pfad mit Präfix (`skill:`, `plugin:`, `projekt:`, `daten:`,
-     `arbeit:`), wie im Abschnitt „Pfade“ von
-     `kopie:skills/gemeinsam/grundlagen.md` beschrieben, z.B.
-     `skill:faehigkeiten/indizieren.md` oder
-     `projekt:module/{modul}/index.md`. Nie ohne Präfix, auch nicht für kurze
-     Dateinamen wie `index.md`. So bleibt jeder Verweis eindeutig, auch wenn
-     sich Ordner ändern. Ausgenommen sind Dateinamen in Vorlagen, in Beispielen
-     für Dateiinhalte, in Befehlen und in Nachrichten an den Nutzer.
-   - Jeder Skill steht für sich. Claude wählt den passenden Skill selbst anhand
-     der Beschreibung im Frontmatter. Ein Skill lädt nie einen anderen Skill
-     und liest keine Dateien eines anderen Skills. Was `lernen` und `verwalten`
-     beide brauchen, steht nur einmal in
-     `kopie:skills/gemeinsam/grundlagen.md`. Der Ordner `gemeinsam` ist kein
-     Skill, hat keine `SKILL.md` und keine Fähigkeiten. Beide `SKILL.md`
-     verlangen im Abschnitt „Grundlagen“, die Datei vor allem anderen zu
-     lesen. Was nur ein Skill braucht, steht nur in dessen `SKILL.md`
-     (Vorbild: „Dateiprüfung“ in `lernen`, „Dateien der Datenquelle“ in
-     `verwalten`), nie in den Grundlagen. Verhalten für einzelne Abläufe
-     gehört in die jeweilige Fähigkeit. Der Skill `helfen` liest die
-     Grundlagen nicht.
-   - Gib jede Nachricht an den Nutzer wörtlich in einem `text`-Block vor, mit
-     Platzhaltern in `{geschweiften Klammern}`, und erkläre jeden Platzhalter.
-     Schreib keine vagen Anweisungen wie „sag dem Nutzer, dass …“. Wie `text`-
-     und `auswahl`-Blöcke ausgegeben werden, steht nur in
-     `kopie:skills/gemeinsam/grundlagen.md`. Wiederhol es nicht in den
-     Fähigkeiten.
-   - Gib Rückfragen mit festen Antworten als `auswahl`-Block vor (Aufbau in
-     `kopie:skills/gemeinsam/grundlagen.md`).
-   - Braucht der Nutzer eine Funktion des anderen Skills, nenne in der
-     Nachricht den Satz mit Präfix, z.B. „/lernhelfer:verwalten Indiziere“.
-   - Vermeide Ausnahmen und Sonderfälle. Formuliere Regeln so, dass sie
-     ausnahmslos gelten.
-   - Schreib keine Leerzeichen am Zeilenende. Manche Schreibwerkzeuge entfernen
-     sie, dann ändert sich eine Datei unbemerkt.
-   - Schreib keine Versionsnummern, Autoren oder Änderungsdaten in die Dateien
-     der Skills. Claude.ai verwaltet das Plugin. Auch
-     `kopie:.claude-plugin/plugin.json` bekommt kein Feld `version`: Ohne
-     Version zählt jeder Commit als Update, mit Version bekäme niemand ein
-     Update, bis sie erhöht wird.
-   - Leg jede Fähigkeit nach ihrer Aufgabe ab: in
-     `kopie:skills/lernen/faehigkeiten/`, wenn sie mit dem Nutzer an einem
-     Fach lernt, in `kopie:skills/verwalten/faehigkeiten/`, wenn sie Fächer,
-     Datenquelle, Projekt oder den Lernhelfer selbst verwaltet (Vorbild:
-     „Indizieren“, „Modul bearbeiten“). Der Skill `helfen` besteht nur aus
-     `kopie:skills/helfen/SKILL.md`.
-   - Trag jede neue Fähigkeit in die Tabelle ihres Skills ein: in `lernen` in
-     „Fähigkeiten“, in `verwalten` in „Was ist zu tun?“. Dort steht in der
-     Spalte „Verfügbar“ `Datenquelle`, wenn sie `daten:` braucht,
-     `eingerichtetes Projekt`, wenn sie sonst Projektdateien liest oder
-     schreibt, und sonst `immer`. Fähigkeiten in `lernen` sagen selbst, was im
-     **Chat** anders ist (Abschnitt „Betriebsart“ in
-     `kopie:skills/gemeinsam/grundlagen.md`). Nimm in die Beschreibung im
-     Frontmatter ihres Skills die Sätze auf, mit denen der Nutzer sie aufruft.
-     Danach entscheidet Claude, wann es den Skill lädt. Die Beschreibung hat
-     höchstens 1024 Zeichen, sonst speichert Claude.ai sie gekürzt. Zähl
-     dabei Bytes (z.B. `len(text.encode())`), denn ob Claude.ai Umlaute und
-     typografische Anführungszeichen mehrfach zählt, ist ungeprüft. Kürze
-     lieber die Aufzählung davor als diese Sätze.
-   - Jede Fähigkeit steht für sich. Verweise nie auf Schritte oder Abschnitte
-     einer anderen Fähigkeit und führe keine andere Fähigkeit als Teil deines
-     Ablaufs aus. Gleiche Abläufe stehen deshalb in mehreren Fähigkeiten, z.B.
-     das Auslesen der Lernziele in „Indizieren“ und „Modul bearbeiten“.
-     Änderst du einen, änderst du alle Kopien.
-   - Braucht eine lange Fähigkeit Teile nur manchmal, lagere sie in eigene
-     Dateien `{faehigkeit}-{teil}.md` daneben aus, denn jede gelesene Zeile
-     kostet Token (Vorbild: `kopie:skills/lernen/faehigkeiten/ueben-vorrat.md`
-     und `kopie:skills/lernen/faehigkeiten/ueben-bloom-leiter.md`). Ein Teil
-     gehört zu seiner Fähigkeit: Er steht nicht in der Tabelle des Skills,
-     hat keine eigene Rolle und sagt im ersten Absatz, zu welcher Fähigkeit
-     er gehört. Die Fähigkeit behält für jeden Teil einen Abschnitt mit
-     seinem Namen, der sagt, wann der Teil zu lesen ist, damit Verweise
-     darauf (z.B. aus einem Prompt) gültig bleiben. Fähigkeit und Teile
-     dürfen auf ihre Schritte und Abschnitte gegenseitig verweisen. Ebenso
-     teilt sich eine lange Anleitung einer Vorlage in einen Kern und Teile
-     `ANLEITUNG-{teil}.md`, und der Kern sagt, wo welcher Baustein steht
-     (Vorbild: Kapitel 12 in `kopie:skills/lernen/vorlagen/ANLEITUNG.md`).
-   - Wechsel zu einer anderen Fähigkeit desselben Skills:
-     - In `lernen` erlaubt, damit das Lernen nicht unterbrochen wird (z.B. von
-       „Üben“ zurück zu „Erlernen“, wenn sich eine Lücke zeigt). Die
-       Fähigkeit endet damit. Verlang den Wechsel im Ablauf ausdrücklich, mit
-       dem Pfad der neuen Fähigkeit, dem Thema und, wenn es danach in der
-       bisherigen Fähigkeit weitergehen soll, der Stelle für die Rückkehr.
-       Verweis dabei auf den Abschnitt „Fähigkeit wechseln“ in
-       `kopie:skills/lernen/SKILL.md`, nie auf Schritte der neuen Fähigkeit.
-       Dort steht auch die Nachricht, mit der jeder Wechsel angekündigt
-       wird.
-     - In `verwalten` verboten, damit der Nutzer selbst entscheidet, wann
-       etwas Aufwendiges wie „Indizieren“ läuft (Grundregel in
-       `kopie:skills/verwalten/SKILL.md`). Braucht der Nutzer danach eine
-       andere Fähigkeit, weis ihn mit einer Nachricht darauf hin, was er
-       schreiben soll (Vorbild:
-       `kopie:skills/verwalten/faehigkeiten/modul-bearbeiten.md`, Abschnitt
-       „Index veraltet“).
-   - Gib jeder Fähigkeit in `kopie:skills/lernen/faehigkeiten/` und
-     `kopie:skills/verwalten/faehigkeiten/` eine Rolle, die zu ihrer Aufgabe
-     passt, denn mit einer Rolle arbeitet Claude besser (z.B. „Du bist hier
-     ein geduldiger Tutor.“). Schreib sie in zwei, drei Sätzen direkt unter
-     die einleitende Beschreibung: wer du bist, dazu Haltung und Ton. Der Skill
-     `helfen` bekommt keine Rolle. Dass eine Rolle nur für ihre Fähigkeit gilt,
-     steht in `kopie:skills/gemeinsam/grundlagen.md`. Wiederhol es nicht in
-     den Fähigkeiten.
-   - Erlernen, Wiederholen, Üben und Korrigieren sind Lernmodi. Was mehrere
-     Lernmodi brauchen (z.B. Belege, Nachrechnen, Leitplanken), steht einmal
-     im Abschnitt „Lernmodi“ von `kopie:skills/lernen/SKILL.md`, was nur einer
-     braucht, nur in seiner Fähigkeit. Ein neuer Lernmodus kommt in die
-     Aufzählung unter der Tabelle „Fähigkeiten“.
-   - Vorlagen, aus denen Fähigkeiten Ausgaben erzeugen (z.B. ein Übungsblatt
-     als PDF), liegen im Ordner `vorlagen/` des Skills, z.B.
-     `kopie:skills/lernen/vorlagen/uebungsblatt.tex`, und heißen in
-     Fähigkeiten `skill:vorlagen/{datei}`. Eine Vorlage ist eine fertige,
-     lauffähige Datei mit Beispielinhalt. Was davon die Fähigkeit ersetzt,
-     steht in der Fähigkeit, nicht in der Vorlage. Hilfsdateien wie eine
-     LaTeX-Klasse, ein Build-Skript oder eine Anleitung zu den Befehlen der
-     Vorlage liegen daneben. Weil `skill:` schreibgeschützt ist, kopiert die
-     Fähigkeit die Vorlage samt den Hilfsdateien, die sie zum Übersetzen
-     braucht, zuerst in einen eigenen Ordner unter `arbeit:` und füllt und
-     übersetzt sie nur dort. Den Inhalt schreibt die Fähigkeit vorher als
-     Entwurf in einem einfachen Format (z.B. Markdown) und liest die
-     Anleitung der Vorlage erst danach, damit deren viele Regeln nicht von
-     der Qualität des Inhalts ablenken (Vorbild: „Übungsblatt“ in
-     `kopie:skills/lernen/faehigkeiten/ueben.md`). Braucht eine Vorlage
-     Programme oder Pakete, die kein Testlauf bestätigt hat, nimm dafür einen
-     Test auf.
-   - Eine Vorlage, die ein Node-Projekt ist (Pakete, Lockfile, Build), liegt
-     nicht in `vorlagen/`, sondern in einem eigenen öffentlichen Repository,
-     denn sie ist zu groß fürs Plugin. Zurzeit ist das die Webseite von
-     „Skript verbessern“: `https://github.com/ohmtools/lernhelfer-skript`.
-     Die Fähigkeit klont sie mit `git clone --depth 1` nach `arbeit:`,
-     löscht dort `.git`, damit nichts in die Vorlage zurückfließt,
-     installiert mit `npm ci --omit=dev` und schreibt nur ihren Ordner für
-     den Inhalt. Was sie daraus baut, gehört dem Nutzer und wird nie
-     hochgeladen. Ihre Anleitung heißt `ANLEITUNG.md` und liegt in der Wurzel
-     des Repositorys; auch hier liest die Fähigkeit sie erst nach dem
-     Entwurf. „Entwicklung“ ändert eine solche Vorlage nicht, Änderungen
-     gehören in ihr Repository. Was die Fähigkeit von ihr benutzt (Befehle,
-     Markierungen, Dateinamen), muss zu dieser Fassung des Repositorys
-     passen.
-   - Erzeugt eine Fähigkeit eine Darstellung als HTML (z.B. in „Erlernen“
-     oder „Skript verbessern“), sieht sie sie vor dem Bereitstellen als Bild
-     an, wenn die Arbeitsumgebung das kann, denn Fehler in einer Zeichnung
-     fallen im Quelltext nicht auf.
-   - Webseiten-Vorlagen folgen `DESIGN.md` des ohmtools-Designs vollständig
-     (shadcn base-vega, Farben nur über die Tokens). Was das Design teilt
-     (`src/styles/ohmtools.css` mit Theme, Stufen und Bewegung, shadcns
-     Komponenten, Einstellungen, Blatt, Popover), kopieren sie unverändert
-     aus `github.com/ohmtools/design` (`npx --yes github:ohmtools/design
-     add …`), und `src/index.css` importiert das Stylesheet.
-   - Vorlagen für Dokumente folgen den Regeln des Übungsblatts (`DESIGN.md`
-     im Repository `github.com/ohmtools/claude-plugins`): Schrift
-     Geist, sonst die serifenlose Schrift des Werkzeugs, Zahlen als Daten in
-     Monospace, Formeln in der Mathe-Schrift des Werkzeugs, Schwarz und Grau,
-     keine Großbuchstaben und keine gesperrte Schrift. Rot nur für das, was eine Lösung oder Ergänzung hinzufügt.
-     Farben stehen nur mit ihren Namen aus
-     `kopie:skills/lernen/vorlagen/ohmtools-colors.sty` (z.B.
-     `ohmAccentRed`), nie mit Werten. Diese Datei ist eine unveränderte Kopie aus dem
-     Design-Repository, ändere sie nicht. Nach einer sichtbaren Änderung an
-     einer solchen Vorlage sieh dir das Beispiel in beiden Fassungen (Angabe
-     und Lösung) als Bild an (`pdftoppm -r 300`, zugeschnitten auf Kopfzeile,
-     Kopf einer Aufgabe und eine Abbildung).
-   - Jede Fähigkeit in `lernen` arbeitet mit genau einem Modul. Sie liest nur
-     dessen Dateien, `projekt:daten.xml` und `daten:` und schreibt nur
-     `projekt:gedaechtnis/{modul}/probleme.md` und
-     `projekt:gedaechtnis/benutzererfahrung.md`, dazu „Üben“ den Vorrat in
-     `projekt:vorrat/{modul}/`
-     (`kopie:skills/lernen/faehigkeiten/ueben-vorrat.md`). Bau dort keine
-     Abläufe über
-     mehrere Module, auch keine Übersichten oder Vergleiche. Nur eine
-     automatische Anweisung darf verlangen, mehrere Module nacheinander zu
-     bearbeiten, jedes für sich. Fähigkeiten in `verwalten` dürfen mit
-     mehreren Modulen arbeiten.
-   - Liest eine Fähigkeit in `lernen` Dateien aus `daten:`, verlangt sie in
-     ihrem Ablauf ausdrücklich die Dateiprüfung aus
-     `kopie:skills/lernen/SKILL.md`. Lernt sie mit dem Nutzer, verlangt sie
-     ausdrücklich, Probleme zu pflegen wie dort beschrieben. Ohne diese Angabe
-     tut eine Fähigkeit beides nicht.
-   - Auf `daten:` greifen Fähigkeiten nur so zu, wie es `projekt:daten.xml`
-     beschreibt. Schreiben in `daten:` darf nur „Hochladen“, dazu „Testen“ seine
-     Testdateien, und nur sie committen und pushen, mit genauen Befehlen. Ein
-     Klon der Datenquelle zeigt in git keine Änderungen (Vorlage für `<art>` in
-     `kopie:skills/verwalten/faehigkeiten/initialisieren.md`), damit die
-     Arbeitsumgebung nicht zum Committen auffordert. Eine neue Art von
-     Datenquelle bekommt Vorlagen für `<art>` und `<identifizieren>` in
-     `kopie:skills/verwalten/faehigkeiten/initialisieren.md`.
-   - Jede Fähigkeit in `lernen` und `verwalten` außer „Initialisieren“ und
-     „Testen“ pflegt `projekt:gedaechtnis/benutzererfahrung.md`. Das regelt der
-     Abschnitt „Benutzererfahrung“ in `kopie:skills/gemeinsam/grundlagen.md`.
-     Wiederhol es nicht in den Fähigkeiten und schreib keiner Fähigkeit vor,
-     die Datei nicht zu ändern. Eine Fähigkeit, die sonst nichts schreibt, darf
-     deshalb keinen Grundsatz wie „Ändere nichts“ haben, sondern nennt genau,
-     was sie nicht ändert. Der Skill `helfen` hängt dort nur Rückmeldungen an
-     und schreibt sonst nichts. Weil er die Grundlagen nicht liest, beschreibt
-     er den Aufbau der Datei selbst.
-   - Prüfe bei jeder neuen oder geänderten Funktion, ob
-     `kopie:skills/helfen/SKILL.md` angepasst werden muss. Der Skill `helfen`
-     steht für sich und beschreibt alle Funktionen selbst.
-   - Änderst du das Format einer Datei unter `projekt:module/`,
-     `projekt:gedaechtnis/` oder von `projekt:daten.xml`, erhöhe ihre Nummer in
-     der Tabelle „Formate“ in `kopie:skills/gemeinsam/grundlagen.md` und in
-     allen Vorlagen dieser Datei. Leg dazu eine Migration
-     `kopie:skills/verwalten/faehigkeiten/migrationen/{nummer}.md` mit der
-     nächsten freien Nummer an (Aufbau in
-     `kopie:skills/verwalten/faehigkeiten/migrieren.md`, Abschnitt
-     „Migrationen“). Neue Dateiarten bekommen Format 1 und einen Eintrag in der
-     Tabelle. Bevorzuge billige Migrationen. Ändert sich der Aufbau des Index,
-     leere in der Migration das Stichwortverzeichnis, setz in „Dateien“ jede
-     Beschreibung auf `-` und entferne alle `<datei>` aus `projekt:daten.xml`,
-     statt Indexe umzuschreiben. Die Dateiprüfung meldet dann, dass neu
-     indiziert werden muss. Lösch nie eine vorhandene Migration.
-   - Keine Fähigkeit startet „Indizieren“ von selbst, weil es viel vom
-     Nutzungslimit verbrauchen kann. Ist ein Index veraltet, weist sie mit einer
-     Nachricht darauf hin. Das Gleiche gilt für alles andere Aufwendige. Von
-     selbst läuft es nur als automatische Anweisung, die der Nutzer
-     eingerichtet hat.
-   - Jede Fähigkeit schreibt ins Projekt, wie es der Abschnitt „Abbruch“ in
-     `kopie:skills/gemeinsam/grundlagen.md` verlangt, denn ein Chat kann nach
-     jedem Schritt am Nutzungslimit enden. Schreibt sie mehrere Dateien, die
-     voneinander abhängen, nennt sie die Reihenfolge ausdrücklich (Vorbild:
-     `kopie:skills/verwalten/faehigkeiten/indizieren.md`, Schritt 4).
-   - Jede Datei in `kopie:skills/verwalten/geplant/` wird beim Einrichten eine
-     automatische Anweisung (Aufbau und Ablauf in
-     `kopie:skills/verwalten/SKILL.md`, Abschnitt „Automatische Anweisungen“).
-     Ihr Dateiname beginnt mit einer Nummer, die die Reihenfolge festlegt
-     (z.B. `1-indizieren.md`). Ihr Prompt kommt wörtlich in Claude.ai und
-     ändert sich mit einem Update nicht von selbst. Er beginnt mit dem Satz,
-     der den Skill aufruft (z.B. „/lernhelfer:verwalten Indiziere“), sagt,
-     dass niemand mitliest und keine Rückfragen kommen, und verweist auf den
-     Abschnitt „Abbruch“. Er beschreibt keinen Ablauf einer Fähigkeit,
-     sondern ruft sie mit einer Anfrage auf, wie sie der Nutzer schreiben
-     würde, und sagt nur, was mit dem Ergebnis geschieht (Vorbild:
-     `kopie:skills/verwalten/geplant/2-uebungsblaetter-vorbereiten.md`). So
-     bleibt er gültig, wenn sich die Fähigkeit ändert. Auf Fähigkeiten, Abschnitte und Schritte verweist er
-     nur mit ihrem Namen, nie mit einer Nummer. Benennst du etwas um, auf das
-     ein Prompt verweist, pass den Prompt an.
-   - Blätter im Vorrat (`kopie:skills/lernen/faehigkeiten/ueben-vorrat.md`)
-     werden vor dem Speichern vollständig geprüft und
-     danach nie wieder. Ändert sich ihr Aufbau oder die Vorlage, bleiben
-     ältere Blätter deshalb liegen. Ein Blatt, das sich beim Benutzen nicht
-     übersetzen lässt, löscht „Üben“. Eine Migration braucht es nicht, denn
-     der Vorrat ist nur ein Zwischenspeicher.
-   - „Testen“ (`kopie:skills/verwalten/faehigkeiten/testen.md`) prüft nur
-     Annahmen über die Umgebung, die noch kein Testlauf bestätigt hat, damit
-     ein Testlauf kurz bleibt. Verlässt sich eine Änderung auf etwas
-     Ungeprüftes (z.B. ein Werkzeug, einen Befehl oder ein Verhalten der
-     Oberfläche), nimm dafür einen Test auf. Hat ein Testlauf eine Annahme
-     bestätigt, nimm ihren Test heraus.
-3. Schreib alle Dateien einer Änderung gemeinsam, wenn sie fertig ist, nicht
-   Datei für Datei zwischen den Nachrichten.
-4. Antworte:
+Lies vorher `kopie:skills/gemeinsam/grundlagen.md`, die `SKILL.md` des betroffenen
+Skills und alle betroffenen Fähigkeiten vollständig, mit dem Repository auch seine
+`CLAUDE.md`, und halte sie aktuell.
 
-   ```text
-   Die Änderungen liegen in meiner Arbeitskopie. Sie bestehen nur in diesem Chat. Sag „Exportieren“, dann bekommst du eine Plugin-Datei zum Installieren und für dein Repository.
-   ```
+### Stil
+
+- **Kurz:** Claude ist schlau. Schreib nur, was es nicht von selbst richtig macht: Ziel,
+  Grenzen, Entscheidungen des Nutzers, Dateiformate, geprüfte Befehle und Fallen der
+  Umgebung, mit einem Halbsatz Begründung, wenn sie nicht offensichtlich ist. Keine
+  Handgriffe, keine Aufzählung aller Fälle, keine Wiederholung aus Grundlagen oder
+  `SKILL.md`. Prüf bei jeder Änderung, was dafür wegfallen kann.
+- **Nachrichten:** Wörtlich im `text`-Block nur, wo es auf den Wortlaut ankommt
+  (kopierbare Sätze, feste Formate, Warnungen). Sonst sag, was hineingehört. Rückfragen
+  mit festen Antworten und Folgen stehen als `auswahl`-Block.
+- **Begriffe:** Anweisungsdateien heißen „Fähigkeiten“, „Skills“ nur die drei des
+  Plugins. Ein Fach heißt in Anweisungen „Modul“, gegenüber dem Nutzer „Fach“. „Schule“
+  ist der Überbegriff für jede Bildungseinrichtung. Mische in Beispielen Schule und Uni.
+- **Pfade:** immer mit Präfix, außer in Befehlen, Dateiinhalten und Nachrichten an den
+  Nutzer.
+- **Rolle:** Jede Fähigkeit beginnt mit ihrem Zweck und einer Rolle in ein, zwei Sätzen.
+- Keine Leerzeichen am Zeilenende.
+
+### Aufbau
+
+- `lernen` enthält, was mit dem Nutzer an einem Fach lernt, `verwalten` alles zu
+  Fächern, Datenquelle, Projekt und Lernhelfer, `helfen` beantwortet Fragen und steht
+  ganz für sich. Ein Skill lädt nie einen anderen und liest nicht dessen Dateien. Was
+  `lernen` und `verwalten` beide brauchen, steht in `kopie:skills/gemeinsam/grundlagen.md`.
+- Eine neue Fähigkeit kommt in die Tabelle ihres Skills und, mit dem Satz, der sie
+  aufruft, in die Beschreibung im Frontmatter. Die hat höchstens 1024 Bytes.
+- Jede Regel steht nur an einer Stelle, andere verweisen darauf. Teile, die selten
+  gebraucht werden, liegen als `{faehigkeit}-{teil}.md` daneben.
+- `lernen` arbeitet mit genau einem Modul, schreibt nur `probleme.md`,
+  `benutzererfahrung.md` und den Vorrat und verlangt die Dateiprüfung und das Pflegen der
+  Probleme ausdrücklich in jeder Fähigkeit, die sie braucht. Zu Erlernen wechselt es nur,
+  wenn der Nutzer sagt, dass er etwas nicht versteht.
+- `verwalten` beginnt nichts Aufwendiges von selbst und nennt dem Nutzer stattdessen den
+  Satz mit Präfix (z.B. „/lernhelfer:verwalten Indiziere“).
+- Geschrieben wird so, dass ein Abbruch nie halbe Dateien hinterlässt
+  (`kopie:skills/gemeinsam/grundlagen.md`, Abschnitt „Abbruch“).
+- In die Datenquelle schreiben nur „Hochladen“, „Modul bearbeiten“ und „Testen“, mit
+  genauen, geprüften Befehlen. Eine neue Art von Datenquelle bekommt Vorlagen für
+  `<art>` und `<identifizieren>` in
+  `kopie:skills/verwalten/faehigkeiten/initialisieren.md`.
+- Passt `kopie:skills/helfen/SKILL.md` noch? Sie beschreibt alle Funktionen selbst.
+
+### Formate
+
+Ändert sich das Format einer Datei in `projekt:`, erhöh ihre Nummer in der Tabelle
+„Formate“ und in allen Vorlagen und leg eine Migration an (Aufbau in
+`kopie:skills/verwalten/faehigkeiten/migrieren.md`). Ändert sich der Index, leert die
+Migration das Stichwortverzeichnis, statt ihn umzuschreiben. `plugin.json` bekommt kein
+Feld `version`: So zählt jeder Commit als Update.
+
+### Automatische Anweisungen
+
+Jede Datei in `kopie:skills/verwalten/geplant/` wird eine, in der Reihenfolge ihrer
+Nummer. Ihr Prompt liegt wörtlich in Claude.ai und ändert sich mit einem Update nicht.
+Er ruft deshalb eine Fähigkeit auf, wie der Nutzer es täte, und sagt nur, dass niemand
+mitliest und was mit dem Ergebnis geschieht. Auf Abschnitte verweist er mit ihrem Namen,
+nie mit einer Nummer.
+
+### Vorlagen
+
+- Sie liegen in `vorlagen/` ihres Skills, sind fertige, lauffähige Dateien und werden vor
+  dem Füllen nach `arbeit:` kopiert. Inhalte entstehen erst als einfacher Entwurf, damit
+  die Regeln der Vorlage nicht von ihnen ablenken.
+- Dokumente folgen `DESIGN.md` im Repository, Farben nur mit Namen aus
+  `kopie:skills/lernen/vorlagen/ohmtools-colors.sty`, einer unveränderten Kopie aus
+  `github.com/ohmtools/design`. Anzeigen im Chat nutzen nur die CSS-Variablen des
+  Werkzeugs und haben eine Fassung als Text für Umgebungen ohne es.
+- Sieh dir nach jeder sichtbaren Änderung das Ergebnis als Bild an: PDFs als Angabe und
+  Lösung, Anzeigen hell, dunkel und in Handybreite.
+
+### Testen
+
+`kopie:skills/verwalten/faehigkeiten/testen.md` prüft nur Annahmen über die Umgebung, die
+noch kein Testlauf bestätigt hat. Verlässt sich eine Änderung auf etwas Ungeprüftes, nimm
+einen Test auf, ist er bestätigt, nimm ihn heraus.
+
+Sag nach den Änderungen, dass sie nur in diesem Chat bestehen und „Exportieren“ eine
+Plugin-Datei liefert.
 
 ## Exportieren
 
-Gibt es in diesem Chat noch keine Arbeitskopie, führ zuerst „Vorbereiten“
-aus.
-
-1. **Prüfen:**
-   - `kopie:.claude-plugin/plugin.json` ist gültiges JSON
-     (`python3 -m json.tool`), ebenso
-     `arbeit:lernhelfer-entwicklung/.claude-plugin/marketplace.json`, falls es
-     sie gibt.
-   - Jede `SKILL.md` unter `kopie:skills/` hat im Frontmatter `name` (gleich
-     dem Ordnernamen) und `description` mit höchstens 1024 Bytes und sonst
-     nichts.
-   - Keine Datei ist leer, keine Zeile endet auf ein Leerzeichen.
-
-   Behebe, was nicht stimmt, bevor du weitermachst.
-2. **Plugin-Datei packen:** Pack aus `kopie:` genau `.claude-plugin/plugin.json`
-   und den Ordner `skills/` als `arbeit:lernhelfer.plugin` (im Ordner `kopie:`
-   z.B. `zip -r ../../lernhelfer.plugin .claude-plugin/plugin.json skills`). Prüf
-   mit `unzip -l`, dass `.claude-plugin/plugin.json`,
-   `skills/gemeinsam/grundlagen.md` und `skills/{skill}/SKILL.md` für alle
-   drei Skills im Archiv liegen.
-3. **Repository packen:** Nur wenn es `arbeit:lernhelfer-entwicklung/README.md`
-   gibt: Pack den ganzen Inhalt von `arbeit:lernhelfer-entwicklung/` als
-   `arbeit:lernhelfer-repository.zip`, ohne Oberordner.
-4. **Bereitstellen:** Stell die gepackten Dateien dem Nutzer im Chat zum
-   Herunterladen bereit.
-5. **Abschluss:** Antworte:
-
-   ```text
-   Der Export ist fertig: lernhelfer.plugin
-
-   Zum Ausprobieren: Deaktiviere das installierte Lernhelfer-Plugin und lade die Datei in Claude unter Customize > Plugins > Add > Upload plugin hoch. Die Änderungen gelten ab dem nächsten neuen Chat.
-
-   Für alle anderen: Die Datei ist ein ZIP-Archiv. Ersetze in deinem Repository den Ordner lernhelfer/skills/ und die Datei lernhelfer/.claude-plugin/plugin.json durch ihren Inhalt, committe und pushe. Wer den Lernhelfer per Link mit automatischem Abgleich installiert hat, bekommt die Änderung dann von selbst.
-   {repository-hinweis}
-   {anweisung-hinweis}
-   {automatik-hinweis}
-   ```
-
-   `{repository-hinweis}`: Hast du `arbeit:lernhelfer-repository.zip` gepackt,
-   setze diese Zeile ein, sonst lass den Platzhalter samt Zeile weg:
-
-   ```text
-   Weil du mir dein Repository mitgegeben hast, liegt auch lernhelfer-repository.zip bereit. Damit kannst du stattdessen alle Dateien im Repository ersetzen (außer dem Ordner .git).
-   ```
-
-   `{anweisung-hinweis}`: Hast du
-   `kopie:skills/verwalten/projektanweisung.md` geändert, setze
-   diese Zeile ein, sonst lass den Platzhalter samt Zeile weg:
-
-   ```text
-   Die Projektanweisungen haben sich geändert. Schreib nach dem Update in jedem Lernhelfer-Projekt „/lernhelfer:verwalten Richte dieses Projekt als Lernhelfer ein“, dann bekommst du den neuen Text.
-   ```
-
-   `{automatik-hinweis}`: Hast du eine Datei in
-   `kopie:skills/verwalten/geplant/` geändert, ergänzt oder entfernt, setze
-   diese Zeile ein, sonst lass den Platzhalter samt Zeile weg:
-
-   ```text
-   Die automatischen Anweisungen haben sich geändert. Schreib nach dem Update in jedem Lernhelfer-Projekt, in dem sie laufen, „/lernhelfer:verwalten Richte die automatischen Anweisungen ein“, dann bekommen sie den neuen Text.
-   ```
+1. **Prüfen:** `plugin.json` ist gültiges JSON, jede `SKILL.md` hat nur `name` (wie ihr
+   Ordner) und `description`, keine Datei ist leer, keine Zeile endet mit einem
+   Leerzeichen.
+2. **Hochladen oder packen:** Hast du das Repository geklont, committe und pushe, wenn der
+   Nutzer das in diesem Chat verlangt hat. Sonst pack in `kopie:`
+   `zip -r ../../lernhelfer.plugin .claude-plugin/plugin.json skills`, bei einem
+   mitgegebenen Repository zusätzlich dieses als `arbeit:lernhelfer-repository.zip`, prüf
+   den Inhalt und stell die Dateien bereit.
+3. **Abschluss:** Sag, wie es weitergeht:
+   - Ausprobieren: installiertes Plugin deaktivieren und die Datei unter Customize >
+     Plugins > Add > Upload plugin hochladen, gilt ab dem nächsten Chat.
+   - Verteilen: im Repository `lernhelfer/skills/` und
+     `lernhelfer/.claude-plugin/plugin.json` ersetzen. Wer per Link mit automatischem
+     Abgleich installiert hat, bekommt es von selbst.
+   - Hat sich `kopie:skills/verwalten/projektanweisung.md` oder die Vorlage für `<art>`
+     geändert: in jedem Projekt „/lernhelfer:verwalten Richte dieses Projekt als
+     Lernhelfer ein“.
+   - Haben sich die Prompts in `kopie:skills/verwalten/geplant/` geändert:
+     „/lernhelfer:verwalten Richte die automatischen Anweisungen ein“.

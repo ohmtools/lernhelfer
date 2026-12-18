@@ -17,10 +17,11 @@ Benachrichtigung an den Nutzer, halte sie kurz.
 
 Bereite Übungsblätter für den Vorrat vor, wie ihn die Fähigkeit „Üben“ im
 Abschnitt „Vorrat“ beschreibt. Der Nutzer lernt hier nicht: Stell nichts
-bereit, und die Nachricht aus „Session beenden“ entfällt.
+bereit.
 
-1. **Blätter:** Nimm jedes Modul mit Schwachstellen oder fälligen Themen, auch
-   wenn es schon Blätter im Vorrat hat. Fang mit dem an, dessen
+1. **Blätter:** Nimm jedes Modul mit Schwachstellen oder fälligen Themen, das
+   weniger als zwei Blätter im Vorrat hat. Nimm zuerst Themen, die kein Blatt
+   im Vorrat abdeckt. Fang mit dem an, dessen
    `projekt:gedaechtnis/{modul}/probleme.md` unter `Historie` das späteste
    Datum hat, dann das mit dem nächstspäteren. Bei gleichem Datum kommt
    zuerst das Modul mit mehr Schwachstellen und fälligen Themen, dann das mit
