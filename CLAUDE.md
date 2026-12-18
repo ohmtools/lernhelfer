@@ -221,14 +221,14 @@ Nicht ohne Rückfrage ändern:
   Regel. Am 2026-12-18 wurden alle Anweisungen ohne Vorlagen von 267 auf 116
   KB gekürzt. Nachrichten stehen seitdem nur noch wörtlich da, wo es auf den
   Wortlaut ankommt. Wird eine Regel doch gebraucht, steht die lange Fassung im
-  Commit davor.
+  `archiv/lange-anweisungen.zip`.
 
 ## Testläufe
 
 Bisher vom 2026-10-10 bis 2026-10-23 im Browser und in der iPad-App, mit Haiku
 5.5 und Opus 5.5, zuletzt „Testen“ und ein Lauf einer
 Testanweisung. Was sie bestätigt haben, steht in den Fähigkeiten. Einzelheiten
-und frühere Folgen stehen im Verlauf dieser Datei in ohmtools/claude-plugins
+und frühere Folgen stehen im Verlauf dieser Datei
 (`git log -p -- CLAUDE.md`).
 
 ### Bestätigt
