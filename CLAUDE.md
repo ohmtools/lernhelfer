@@ -32,7 +32,7 @@ die die Änderung betrifft, vollständig.
 | Prompts der automatischen Anweisungen | `verwalten/geplant/` |
 | Text der Projektanweisungen | `verwalten/projektanweisung.md` |
 | Fragen zum Lernhelfer | `helfen/SKILL.md` |
-| Entfernte Fähigkeiten mit Erfahrungen und Vorschlägen (kein Teil des Plugins) | `archiv/` in der Wurzel |
+| Lange Fassung der Anweisungen vor der Kürzung vom 2026-12-18 (kein Teil des Plugins) | `archiv/` in der Wurzel |
 | Banner fürs README und Vorschaubild für GitHub, PNG und SVG, bewusst ohne Punktzahlen | `assets/` in der Wurzel |
 
 ## Regeln
@@ -225,7 +225,8 @@ Nicht ohne Rückfrage ändern:
   ansehen.
 - Kein Schlusssatz und keine Aufgabe am Ende einer Session (2026-12-18).
 - Skript erstellen (2026-12-23), entstanden aus der Arbeit am Skript „Elektronik 1“ (387
-  Folien, 118 Seiten, sieben Prüfrunden). Ersetzt „Skript verbessern“ (im Archiv), dessen
+  Folien, 118 Seiten, sieben Prüfrunden). Ersetzt „Skript verbessern“ (am 2026-12-23 auch
+  aus dem Archiv gelöscht, im Verlauf bis Commit `e52e14d` unter `archiv/`), dessen
   Ansatz der Nutzer nicht mochte: neu schreiben statt Original mit Ergänzungen, PDF statt
   Webseite, ein Durchgang statt Etappen. Festgelegt hat er:
   - Ziel ist, den Stoff verständlicher und übersichtlicher zu machen, nicht eine leicht
