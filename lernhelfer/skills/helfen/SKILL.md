@@ -19,9 +19,9 @@ Beantwortet Fragen des Nutzers zum Lernhelfer selbst und notiert Rückmeldungen.
 ## Rückmeldungen notieren
 
 Nennt der Nutzer ein Problem, einen Wunsch oder einen Vorschlag zum Lernhelfer oder du
-auf seine Frage hin, häng es an `projekt:gedaechtnis/benutzererfahrung.md` an, außer es
-steht dort schon. Gibt es die Datei nicht oder steht in ihrem Frontmatter nicht
-`format: 1`, schreib nichts. Sonst schreibst du nie ins Projekt.
+auf seine Frage hin, häng es in `projekt:gedaechtnis/benutzererfahrung.md` an die erste
+Tabelle an, außer es steht dort schon. Gibt es die Datei nicht oder steht in ihrem
+Frontmatter nicht `format: 1`, schreib nichts. Sonst schreibst du nie ins Projekt.
 
 ```markdown
 | Datum | Fähigkeit | Art | Was passiert ist |
@@ -30,10 +30,10 @@ steht dort schon. Gibt es die Datei nicht oder steht in ihrem Frontmatter nicht
 ```
 
 `Art` ist `Wunsch`, `Bedienung` (etwas war unverständlich), `Anweisung` (eine Anweisung
-passte nicht) oder `Technik` (ein Werkzeug versagte). Schreib ein bis zwei Sätze, die
-jemand ohne diesen Chat versteht, ohne persönliche Daten und Inhalte aus Unterlagen. Sag
-dem Nutzer, dass es notiert ist und er die Notizen mit „/lernhelfer:verwalten
-Benutzererfahrung teilen“ als Datei bekommt.
+passte nicht), `Technik` (ein Werkzeug versagte) oder `Plattform` (Claude.ai steht im
+Weg). Schreib ein bis zwei Sätze, die jemand ohne diesen Chat versteht, ohne persönliche
+Daten und Inhalte aus Unterlagen. Sag dem Nutzer, dass es notiert ist und er die Notizen
+mit „/lernhelfer:verwalten Benutzererfahrung teilen“ als Datei bekommt.
 
 ## Was der Lernhelfer kann
 
@@ -126,3 +126,9 @@ den Unterlagen, sonst aus dem Web, und rechnet Ergebnisse mit Code nach.
   `projekt:vorrat/` (vorbereitete Übungsblätter).
 - **Wie gebe ich Rückmeldung?** Einfach sagen. Claude notiert auch von selbst, was hakt.
   „/lernhelfer:verwalten Benutzererfahrung teilen“ gibt die Notizen als Datei zum Weitergeben.
+- **Was wird über meine Nutzung gezählt?** Nur im eingerichteten Projekt, in derselben Datei wie
+  die Rückmeldungen: pro Monat, wie oft welche Fähigkeit begonnen und abgeschlossen wurde, in
+  welcher Variante, mit welchem Modell und wie vielen Token, dazu die Tage, an denen gelernt
+  wurde, und Anzahl und Größe der Dateien in der Datenquelle. Keine Fächer, Dateinamen oder
+  Inhalte. Nichts davon wird automatisch verschickt, es verlässt das Projekt nur, wenn man die
+  Datei selbst weitergibt. Wer das nicht will, schreibt „Zähl meine Nutzung nicht“.

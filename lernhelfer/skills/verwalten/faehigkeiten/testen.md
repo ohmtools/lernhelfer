@@ -29,7 +29,8 @@ geplante Anweisungen.
 
 1. **Klon der Datenquelle:** Nur mit `projekt:daten.xml`, in
    `arbeit:lernhelfer-test-klon/`. Klone, wie `<art>` es beschreibt, hol die kleinste Datei
-   (`ls-tree -r -l HEAD`) und zähl davor und danach `git -C daten status --porcelain | wc -l`.
+   (`ls-tree -r -l HEAD`, das lädt alle Dateien herunter, notiere Dauer und Größe) und
+   zähl davor und danach `git -C daten status --porcelain | wc -l`.
    `ok`: Alle Befehle enden mit 0, die Datei liegt vor, `status` zählt beide Male 0.
 2. **Bild einer Webseite:** Davon hängt ab, ob „Erlernen“ seine Zeichnungen prüfen kann.
    Schreib in `arbeit:lernhelfer-test-bild/` eine Seite mit einem SVG (Kreis, Pfeil,
@@ -53,6 +54,11 @@ geplante Anweisungen.
    `project_search` (`Index {modulname} {stichwort}`, `n: 3`) und vergleich mit dem ganzen
    Index (`project_read`). `ok`: Alle Zeilen wurden gefunden.
    Notiere, ob `project_read` ihn im Chat oder als lokale Datei liefert, und seine Größe.
+5. **Token messen:** Führ `python3 {plugin}/skills/gemeinsam/nutzung.py start Testen` und
+   danach dasselbe mit `ende` aus. `ok`: Modell und Zahlen stimmen ungefähr mit dem Chat
+   überein. Kommt nur `-`, notiere `ls ~/.claude/projects/*`, ob `CLAUDE_CODE_SESSION_ID`
+   gesetzt ist und ob es einen Skill `explain-usage` gibt, aber keine Inhalte aus dem
+   Transkript.
 
 ## Ergebnis
 

@@ -36,7 +36,8 @@ suchen würde.
    `<bis>`) oder **entfernt**. Neue Dateien in `daten:{modul}/` gehören zu diesem
    Modul, andere nur, wenn sie in einem Index stehen. Gibt es noch kein Fach, sag,
    wie der Nutzer eins anlegt, mit Modulhandbuch „/lernhelfer:verwalten Leg die Fächer
-   aus dem Modulhandbuch an“. Gibt es nichts zu tun, sag das. Sonst kläre das Modell
+   aus dem Modulhandbuch an“. Gibt es nichts zu tun, sag das und mach nur noch
+   „Speicher“. Sonst kläre das Modell
    (`skill:SKILL.md`, Abschnitt „Grundregeln“) und nenn dabei die Zahl der Dateien.
 2. **Verschobene und entfernte Dateien:** Ersetz bei verschobenen (dieselbe
    Identifikation unter neuem Pfad) nur den Pfad, zuerst in jedem Index, dann in
@@ -67,7 +68,17 @@ suchen würde.
    `projekt:module/{modul}/info.md` jedes Moduls, wie in
    `skill:faehigkeiten/modul-bearbeiten.md`, Abschnitt „Lernziele übernehmen“, danach
    seine Identifikation.
-6. **Abschluss:** Sag kurz, wie viele Dateien neu, geändert und entfernt sind, was du
+6. **Speicher:** Hast du etwas indiziert oder ist der Abschnitt „Speicher“ in
+   `projekt:gedaechtnis/benutzererfahrung.md` leer oder nicht da, ersetz seine Zeilen durch die Ausgabe
+   dieses Befehls. Er lädt alle Dateien der Datenquelle herunter, nimm ihn deshalb nur
+   hier und erst, wenn alles andere gespeichert ist. Scheitert er, lass die Zeilen, wie sie
+   sind:
+
+   ```bash
+   git -C daten -c core.quotepath=off ls-tree -r -l HEAD | awk -F'\t' '$2 !~ /(^|\/)\./ {split($1,a," "); e=tolower($2); if(!sub(/.*\./,"",e)) e="ohne"; n[e]++; b[e]+=a[4]} END{for(e in n) printf "| %s | %d | %.1f |\n", e, n[e], b[e]/1e6}' | sort
+   ```
+
+7. **Abschluss:** Sag kurz, wie viele Dateien neu, geändert und entfernt sind, was du
    aus dem Modulhandbuch übernommen hast, welche Stellen du nicht sicher lesen
    konntest und welche Dateien zu keinem Fach gehören, mit einem Beispiel wie
    „/lernhelfer:verwalten {datei} gehört zu Mathematik“. Bleibt etwas offen, nenn es und

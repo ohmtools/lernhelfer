@@ -253,9 +253,9 @@ format: 1
 
 ### `projekt:gedaechtnis/benutzererfahrung.md`
 
-Hält fest, wo der Umgang mit dem Lernhelfer hakt. Der Nutzer gibt die Datei an die
-Person weiter, die ihn verbessert. Im **Projekt** pflegt sie jede Fähigkeit außer
-„Initialisieren“ und „Testen“, spätestens an ihrem Ende.
+Hält fest, wo der Umgang mit dem Lernhelfer hakt und wie er genutzt wird. Der Nutzer
+gibt die Datei an die Person weiter, die ihn verbessert. Im **Projekt** pflegt sie jede
+Fähigkeit außer „Initialisieren“ und „Testen“, spätestens an ihrem Ende.
 
 ```markdown
 ---
@@ -267,16 +267,59 @@ format: 1
 | Datum | Fähigkeit | Art | Was passiert ist |
 |---|---|---|---|
 | 2026-10-10 | Hochladen | Bedienung | Wollte ein Skript hochladen, ohne es im Chat anzuhängen. |
+
+## Nutzung
+
+| Monat | Fähigkeit | Variante | Modell | Begonnen | Fertig | Neu | Gelesen | Ausgabe |
+|---|---|---|---|---|---|---|---|---|
+| 2026-10 | Üben | Klausurniveau, Vorrat | Opus 5.6 | 3 | 2 | 310.4 | 4200.0 | 45.2 |
+| 2026-10 | Indizieren | automatisch | Haiku 5.5 | 4 | 4 | 820.0 | 9100.5 | 96.3 |
+
+## Nutzungstage
+
+- 2026-10: 3, 5, 8
+
+## Speicher
+
+| Dateiart | Dateien | MB |
+|---|---|---|
+| pdf | 57 | 412.3 |
 ```
+
+Die erste Tabelle sind die Rückmeldungen:
 
 - **Arten:** `Bedienung` (der Nutzer versteht etwas nicht, macht es anders oder ist
   unzufrieden), `Anweisung` (keine Fähigkeit passt oder eine Anweisung ist unklar
   oder falsch), `Technik` (ein Werkzeug verhält sich anders als angenommen),
-  `Wunsch`.
+  `Plattform` (Claude.ai steht im Weg oder kann etwas nicht, z.B. GitHub-Freigabe
+  abgelehnt, auch wenn das Plugin es nicht ändern kann), `Wunsch`.
 - **Nur Nützliches:** Trag ein, woraus sich eine Verbesserung ergibt, in ein bis
   zwei Sätzen und so konkret, dass es jemand ohne den Chat versteht. Lass weg, was
   ohne Folgen blieb, was du selbst sinnvoll gelöst hast und was dort schon steht,
   denn jeder Chat liest die Datei.
 - **Zum Weitergeben:** keine persönlichen Daten, keine Inhalte aus Unterlagen.
-- Vorhandene Zeilen änderst oder löschst du nur, wenn eine Fähigkeit oder der
+- Vorhandene Rückmeldungen änderst oder löschst du nur, wenn eine Fähigkeit oder der
   Nutzer es verlangt.
+
+### Nutzung zählen
+
+Jede Fähigkeit, die diese Datei pflegt, zählt sich selbst, still und mit `edits`. Fehlt
+ein Abschnitt, leg ihn an.
+
+- **Beginn:** Führ `python3 {plugin}/skills/gemeinsam/nutzung.py start '{fähigkeit}'` aus,
+  mit dem Ordner `plugin:` als `{plugin}`. Erhöh dann `Begonnen` und trag den heutigen Tag
+  in „Nutzungstage“ ein, falls er fehlt. Automatische Anweisungen zählen nicht als
+  Nutzungstag.
+- **Ende:** Ist das Ziel erreicht (z.B. Blatt geliefert, Thema verstanden, Lösung
+  bewertet), führ dasselbe mit `ende` statt `start` aus. Erhöh `Fertig` und zähl die
+  ausgegebenen Tausend Token zu `Neu`, `Gelesen` und `Ausgabe` dazu. Bei `-` bleiben sie,
+  wie sie sind. Hört der Nutzer vorher auf, bleibt es bei `Begonnen`.
+- **Zeile:** eine pro Monat, Fähigkeit, Variante und Modell. Die Variante ist bei Üben
+  Niveau oder `Bloom-Leiter`, dazu `Vorrat`, wenn das Blatt daher kommt, bei Wiederholen
+  der Modus, bei Korrigieren `getippt`, `Foto` oder `PDF`, bei Skript erstellen `neu`,
+  `weiter` oder `überarbeiten`, in einer automatischen Anweisung immer `automatisch`,
+  sonst `-`. Steht sie oder das Modell erst später fest, ändere die Zeile am Ende.
+- **Einmal pro Chat und Zeile:** Eine Rückkehr zählt nicht neu. Nachschlagen zählt nur
+  beim ersten Mal im Chat. In die Datei schreibt es Beginn und Ende zusammen erst nach
+  der Antwort, damit der Nutzer nicht wartet.
+- **Nie im Weg:** Scheitert das Zählen, mach ohne Hinweis weiter.

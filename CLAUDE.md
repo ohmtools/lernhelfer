@@ -19,7 +19,8 @@ die die Änderung betrifft, vollständig.
 
 | Thema | Datei |
 |---|---|
-| Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis | `gemeinsam/grundlagen.md` |
+| Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis, Nutzung zählen | `gemeinsam/grundlagen.md` |
+| Token einer Fähigkeit messen, aus dem Transkript des Chats | `gemeinsam/nutzung.py` |
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
 | Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/ueben/` |
@@ -71,6 +72,8 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
 - Formatnummern: Tabelle „Formate“ und Vorlagen in `grundlagen.md`, Vorlage in
   `initialisieren.md`, dazu `helfen/SKILL.md`, das auch den Aufbau von
   `benutzererfahrung.md` selbst nennt, weil es die Grundlagen nicht liest.
+- Arten der Rückmeldungen: `grundlagen.md` („Benutzererfahrung“), `helfen/SKILL.md`, das auch
+  nennt, was gezählt wird.
 - Arten im Index: `grundlagen.md` („Module“). Darauf verlassen sich
   `wiederholen.md` und `ueben.md`.
 - Befehle für die Datenquelle: Vorlage `<art>` in `initialisieren.md`,
@@ -115,7 +118,8 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
 - Alle Formate sind 1, es gibt keine Migration, und das Plugin wird noch
   nicht genutzt. Deshalb gibt es keine Regeln für ältere Dateien, und neue
   Felder kamen ohne neue Formatnummer dazu (`Ursache` in `probleme.md`,
-  „Prüfung“ in `info.md`, die Art im Index).
+  „Prüfung“ in `info.md`, die Art im Index, Nutzung, Nutzungstage und Speicher in
+  `benutzererfahrung.md`).
 - Die Datenquelle (freiwillig, zurzeit nur ein GitHub-Repository) gibt es,
   weil `project_read` von Uploads der Projektseite nur extrahierten Text
   liefert, ohne leere Seiten und ohne die PDF. Identifikation ist die
@@ -245,6 +249,11 @@ Nicht ohne Rückfrage ändern:
   - Schaltzeichen nach der aktuellen Norm. Kritik erst prüfen, dann entscheiden.
 - `benutzererfahrung.md` liest jeder Skill in jedem Chat, Wünsche darin gehen
   dem Ablauf vor (2026-12-18).
+- Nutzung zählen (2026-12-23): in `benutzererfahrung.md`, damit sich zeigt, was sich lohnt,
+  auch für eine mögliche Web App. Fähigkeiten, Token und Speicherbedarf hat der Nutzer
+  verlangt. Den Speicherbedarf zählt der Lernhelfer selbst, denn niemand soll seine
+  Datenquelle mitgeben müssen. Monatszähler statt Protokoll, weil jeder Chat die Datei liest,
+  keine Fächer und Dateinamen, weil sie weitergegeben wird.
 - Anweisungen kompakt halten: Was Claude selbst einschätzen kann, braucht keine
   Regel. Am 2026-12-18 wurden alle Anweisungen ohne Vorlagen von 267 auf 116
   KB gekürzt. Nachrichten stehen seitdem nur noch wörtlich da, wo es auf den
@@ -324,7 +333,17 @@ und frühere Folgen stehen im Verlauf dieser Datei
   Korrekturen ergeben, sechs davon fachliche Fehler, und Kritiken ohne Kenntnis der Folien
   hatten Werte und Aussagen unnötig weit von ihnen entfernt.
 
+- Nutzung zählen, nur in Claude Code in der Cloud (2026-12-23): Das Transkript unter
+  `~/.claude/projects/*/{CLAUDE_CODE_SESSION_ID}.jsonl` enthält pro Antwort Modell und Token,
+  eine Antwort steht in mehreren Zeilen mit derselben ID. `nutzung.py` rechnet mit
+  nachgestellten Transkripten richtig, auch verschachtelt und mit Unteragenten. `ls-tree -l`
+  liefert Größen im Klon ohne Dateiinhalte nur, indem es alle Dateien nachlädt (`file://`).
+
 ### Ungeprüft
+
+- Ob `nutzung.py` in Claude.ai ein Transkript findet (`testen.md`, Test 5). Das Plugin
+  „token-aufschluesselung“ des Nutzers nimmt dort den Skill `explain-usage`, der nur den ganzen
+  Chat misst. Wie zuverlässig Claude zählt und wie lange „Speicher“ über GitHub dauert.
 
 - „Skript erstellen“ als Ganzes: Vorlage, Werkzeuge und der Ablauf stammen aus einem echten
   Skript, die Anweisung selbst hat noch kein Chat benutzt (2026-12-23).

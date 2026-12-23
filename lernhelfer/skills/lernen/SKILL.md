@@ -248,5 +248,5 @@ Diese Themen sind heute zum Wiederholen dran. Womit fangen wir an?
 
 ### Session beenden
 
-Ist das Ziel erreicht oder will der Nutzer aufhören, schreib die Probleme und hör
-ohne Schlusssatz auf.
+Ist das Ziel erreicht oder will der Nutzer aufhören, schreib die Probleme und die
+Nutzung und hör ohne Schlusssatz auf.
