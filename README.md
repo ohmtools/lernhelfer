@@ -15,6 +15,8 @@ und Studium macht, mit deinen eigenen Skripten, Übungen und Altklausuren:
 - **Korrigieren:** Foto der Lösung schicken, Punkte und Fehlerart pro
   Teilaufgabe bekommen
 - **Wiederholen:** abfragen lassen oder selbst erklären
+- **Skript erstellen:** den Stoff der Folien neu ordnen und verständlicher erklären, mit
+  Aufgaben, als PDF für Tablet und Stift
 
 ## Einrichten
 

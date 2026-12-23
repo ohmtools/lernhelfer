@@ -98,7 +98,8 @@ nie mit einer Nummer.
   die Regeln der Vorlage nicht von ihnen ablenken.
 - Dokumente folgen `DESIGN.md` im Repository, Farben nur mit Namen aus
   `kopie:skills/lernen/vorlagen/ohmtools-colors.sty`, einer unveränderten Kopie aus
-  `github.com/ohmtools/design`. Anzeigen im Chat nutzen nur die CSS-Variablen des
+  `github.com/ohmtools/design`. Die Typst-Vorlage in `vorlagen/skript/` nennt dieselben
+  Farben oben in `lib.typ`. Anzeigen im Chat nutzen nur die CSS-Variablen des
   Werkzeugs und haben eine Fassung als Text für Umgebungen ohne es.
 - Sieh dir nach jeder sichtbaren Änderung das Ergebnis als Bild an: PDFs als Angabe und
   Lösung, Anzeigen hell, dunkel und in Handybreite.

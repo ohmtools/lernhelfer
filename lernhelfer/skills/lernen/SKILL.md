@@ -1,6 +1,6 @@
 ---
 name: lernen
-description: "Lernen mit dem Lernhelfer (Lernumgebung für Oberstufe, Berufsschule und Studium): beantwortet Fragen direkt, hilft als Tutor beim Verstehen, wiederholt, übt mit Übungsblättern, korrigiert Lösungen und listet Schwachstellen, mit den Unterlagen des Nutzers. Im Claude.ai-Projekt merkt er sich Fächer und Schwierigkeiten, im Chat nutzt er angehängte Unterlagen. Verwende diesen Skill, wenn der Nutzer etwas wissen, verstehen, wiederholen oder üben will (z.B. „Was heißt η auf Folie 12?“, „Erklär mir …“, „Ich verstehe … nicht“, „Frag mich zu Kapitel 3 ab“, „Ich erkläre dir jetzt …“, „Lass uns das Skript durchgehen“, „Mach mir ein Übungsblatt“), eine Lösung, auch unfertig, getippt oder als Foto zeigt, „Schwachstellen listen“ schreibt oder mit angehängten Unterlagen lernt. Fächer anlegen, hochladen und indizieren gehören zum Skill verwalten."
+description: "Lernen mit dem Lernhelfer (Lernumgebung für Oberstufe, Berufsschule und Studium): beantwortet Fragen direkt, hilft als Tutor beim Verstehen, wiederholt, übt mit Übungsblättern, korrigiert Lösungen, listet Schwachstellen und schreibt aus Folien ein Skript, mit den Unterlagen des Nutzers. Im Claude.ai-Projekt merkt er sich Fächer und Schwierigkeiten, im Chat nutzt er angehängte Unterlagen. Verwende diesen Skill, wenn der Nutzer etwas wissen, verstehen, wiederholen oder üben will (z.B. „Was heißt η auf Folie 12?“, „Erklär mir …“, „Ich verstehe … nicht“, „Frag mich zu Kapitel 3 ab“, „Ich erkläre dir jetzt …“, „Lass uns das Skript durchgehen“, „Mach mir ein Übungsblatt“, „Erstelle ein Skript aus den Folien“), eine Lösung, auch unfertig, getippt oder als Foto zeigt, „Schwachstellen listen“ schreibt oder mit angehängten Unterlagen lernt. Fächer anlegen, hochladen und indizieren gehören zum Skill verwalten."
 ---
 
 # Lernhelfer – Lernen
@@ -31,6 +31,7 @@ Lies die passende Fähigkeit vollständig und führe sie aus.
 | Üben | Aufgaben für die Prüfung: Übungsblatt als PDF oder Bloom-Leiter im Chat | `skill:faehigkeiten/ueben.md` |
 | Korrigieren | Eine Lösung des Nutzers bewerten, getippt oder als Foto, oder eine Frage dazu beantworten | `skill:faehigkeiten/korrigieren.md` |
 | Schwachstellen listen | Zeigen, womit der Nutzer noch Schwierigkeiten hat | `skill:faehigkeiten/schwachstellen.md` |
+| Skript erstellen | Den Stoff eines Fachs in einem neuen Skript (PDF) verständlicher erklären oder ein solches überarbeiten | `skill:faehigkeiten/skript-erstellen.md` |
 
 Erlernen, Wiederholen, Üben und Korrigieren sind Lernmodi. Für sie gilt
 zusätzlich der Abschnitt „Lernmodi“.
@@ -69,7 +70,8 @@ Antwort ein Schritt seiner Aufgabe ist.
 
 ## Grundregeln
 
-- Aus `daten:` liest du nur die Seiten, die du brauchst, nie ganze Dateien.
+- Aus `daten:` liest du nur die Seiten, die du brauchst, nie ganze Dateien. Nur
+  „Skript erstellen“ liest alles.
 - Ins Projekt schreibst du nur `projekt:gedaechtnis/{modul}/probleme.md`,
   `projekt:gedaechtnis/benutzererfahrung.md` und den Vorrat, wie in
   `skill:faehigkeiten/ueben-vorrat.md` beschrieben.

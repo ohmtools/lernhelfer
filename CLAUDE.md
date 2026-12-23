@@ -23,6 +23,9 @@ die die Änderung betrifft, vollständig.
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
 | Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/` |
+| Skript erstellen: Maßstab, Ablauf, Überarbeiten (`skript-erstellen.md`), Prüfen mit Auftrag für den Prüfagenten (`skript-erstellen-pruefen.md`) | `lernen/faehigkeiten/` |
+| Skript-Vorlage in Typst („Roter Faden“) mit Anleitung in `README.md`, wird mit dem Skript ausgeliefert | `lernen/vorlagen/skript/` |
+| Werkzeuge dazu (bauen, Seiten zeigen, Abbildungen ausschneiden, prüfen), nur für Claude | `lernen/vorlagen/skript-werkzeug/` |
 | Verwalten: Fähigkeiten, Projektstruktur, Dateien der Datenquelle | `verwalten/SKILL.md` |
 | Einrichten, Fächer (auch aus dem Modulhandbuch), Hochladen, Indizieren, automatische Anweisungen, Migrationen, Testen | `verwalten/faehigkeiten/` |
 | Konventionen für Fähigkeiten, Export | `entwicklung.md` |
@@ -92,6 +95,11 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
   `ANLEITUNG.md` (Kapitel 1). Die Teile der Anleitung nennt `ANLEITUNG.md`
   (Kapitel 12). `ohmtools-colors.sty` ist eine unveränderte Kopie aus
   `ohmtools/design`.
+- Skript-Vorlage: Farben in `lib.typ` und `ohmtools-colors.sty`. Maße der Kästchen und
+  des Satzspiegels in `lib.typ`, `pruefen.py` und `DESIGN.md`. `pruefen.py` erkennt
+  Übungsseiten an „Üben“ und den Anhang an der letzten Überschrift, `abbildungen.py` die
+  Abbildungen an `<rf-figure>`, beides aus `lib.typ`. Bausteine: `lib.typ`, `README.md`
+  der Vorlage und `chapters/01-beispiel.typ`, das jeden zeigt.
 
 ## Stand
 
@@ -216,6 +224,21 @@ Nicht ohne Rückfrage ändern:
   verteilen, ein Quiz aus fremden Aufgaben, ein Blatt aus dem Vorrat nur
   ansehen.
 - Kein Schlusssatz und keine Aufgabe am Ende einer Session (2026-12-18).
+- Skript erstellen (2026-12-23), entstanden aus der Arbeit am Skript „Elektronik 1“ (387
+  Folien, 118 Seiten, sieben Prüfrunden). Ersetzt „Skript verbessern“ (im Archiv), dessen
+  Ansatz der Nutzer nicht mochte: neu schreiben statt Original mit Ergänzungen, PDF statt
+  Webseite, ein Durchgang statt Etappen. Festgelegt hat er:
+  - Ziel ist, den Stoff verständlicher und übersichtlicher zu machen, nicht eine leicht
+    abgewandelte Fassung in neuem Aussehen. Fest ist der Stoff: alles Behandelte
+    wiederzufinden, wenig Unbehandeltes dazu. Frei sind Reihenfolge und Formulierung.
+    Hinweise auf die Folien nur im Anhang.
+  - Vor dem Schreiben ein Überblick und Fragen.
+  - Passiv oder „man“, kein „du“. Direkt, knapp, keine Einleitungen, keine unnötigen
+    Analogien, kein Kitsch, den Leser nicht für dumm halten.
+  - Name und Einheit aller Größen unter jeder Gleichung, Werte vereinheitlichen, zu jedem
+    Bild eine Beschreibung mit Bedeutung, Nebensächliches in graue Felder.
+  - Layout: siehe `DESIGN.md`, „The Lernhelfer's script“.
+  - Schaltzeichen nach der aktuellen Norm. Kritik erst prüfen, dann entscheiden.
 - `benutzererfahrung.md` liest jeder Skill in jedem Chat, Wünsche darin gehen
   dem Ablauf vor (2026-12-18).
 - Anweisungen kompakt halten: Was Claude selbst einschätzen kann, braucht keine
@@ -286,8 +309,20 @@ und frühere Folgen stehen im Verlauf dieser Datei
   Commit und Push aus dem Klon ohne Dateiinhalte, auch in ein leeres
   Repository nach `symbolic-ref`.
 
+- Typst (2026-12-23): `pip install typst` liefert 0.15.2 ohne Kommandozeile, die Pakete zero
+  0.7.1, cetz 0.5.3 und zap 0.6.0 lädt es selbst. „Elektronik 1“ baut mit der Vorlage hier
+  ohne Warnung und mit denselben 118 Seitenumbrüchen wie mit der Fassung, aus der sie
+  stammt, in etwa 25 Sekunden. Ein kleines Probekapitel Mathematik ging auch.
+- Prüfagenten (2026-12-23): Das Werkzeug `Agent` gibt es im Chat. Funde pro Runde (hoch,
+  mittel, gering): 0/1/6, 0/2/10, 0/3/8, 0/0/3, 0/0/8, 0/0/7 und nach einer größeren
+  Überarbeitung 0/3/16. Davor hatte der eigene Blick auf 131 Abbildungen etwa 50
+  Korrekturen ergeben, sechs davon fachliche Fehler, und Kritiken ohne Kenntnis der Folien
+  hatten Werte und Aussagen unnötig weit von ihnen entfernt.
+
 ### Ungeprüft
 
+- „Skript erstellen“ als Ganzes: Vorlage, Werkzeuge und der Ablauf stammen aus einem echten
+  Skript, die Anweisung selbst hat noch kein Chat benutzt (2026-12-23).
 - Ob Claude.ai neue Commits hier von selbst abgleicht.
 - Benutzererfahrung aus der Nutzung (bis 2026-11-09, nicht verifiziert):
   In einer automatischen Anweisung lehnte
@@ -343,3 +378,7 @@ Projekt mit Datenquelle:
 6. Foto einer fehlerhaften Lösung (Abschrift, Ringe, Seite der Lösung, Ursachen),
    dann eine neue Fassung, dann „Wo liegt mein Fehler?“ (keine Punkte).
 7. „Leg die Fächer aus dem Modulhandbuch an“ in einem Projekt ohne Fächer.
+8. „Erstelle ein Skript aus den Folien“ mit einem kleinen Fach (Überblick und Fragen vor
+   dem Schreiben, `stand.md`, abgelesene Kurven, Prüfrunde, Zip und PDF), dann „Mach mit dem
+   Skript weiter“ in einem neuen Chat mit der Zip-Datei und eine PDF mit Anmerkungen aus
+   Goodnotes.

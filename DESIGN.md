@@ -1,4 +1,8 @@
-# The Lernhelfer's worksheet
+# The Lernhelfer's documents
+
+Two printed documents: the worksheet (from "Basics" on) and the script (last section).
+
+## The worksheet
 
 How the printed worksheet looks (`lernhelfer/skills/lernen/vorlagen/`).
 These rules bind the worksheet
@@ -111,3 +115,30 @@ What proved itself in `uebungsblatt.cls` (pdfTeX from TeX Live 2023):
   it breaks while expanding.
 - The head rule with its distance to the badge: `\headrule` with
   `\vskip2mm` before it.
+
+## The Lernhelfer's script
+
+How the script looks that "Skript erstellen" writes
+(`lernhelfer/skills/lernen/vorlagen/skript/`, Typst). Chosen by the user on 2026-12-22 and
+2026-12-23 from five drafts; the design is called "Roter Faden". Made for Goodnotes on a
+tablet with a pen.
+
+- A4 portrait, light only, body 10pt, small text 8.57pt. Margins: left 20mm, right 15mm, top
+  13mm, bottom 12mm. Bigger type or smaller pages were rejected: too little content per page.
+- 1cm on the page is 1cm on the ruler in Goodnotes. Squares are exactly 5mm, 0.2mm lines in
+  `#d4d4d4` (darker than `grid`, which is too faint to write on), only at tasks, never as a
+  general background or notes margin.
+- One column, one path from top to bottom. Chapters, sections, examples and tasks never stand
+  side by side. Only a figure stands to the right of the text it belongs to.
+- The thread: a 0.9mm red line 10mm from the left edge. Sections sit on it as filled red
+  dots, subsections as rings. At a task it leaves the edge and frames the task, then goes on.
+- Every chapter opens with prerequisites, its sections with page and number of tasks, and
+  learning goals to tick off. No register at the edge (it distracted): the chapter name at the
+  top left leads to the chapter's start, "Übersicht" beside the page number to the list of
+  chapters; on openings it stands at the bottom.
+- Solutions stand right below the squares, rotated by 180°, small and grey.
+- Red marks what matters (task heads, "Merksatz", curves, the part in question), `warning`
+  marks "Häufiger Fehler", side information stands in a `muted` box with 7pt radius. Figure
+  captions are small and grey, below the figure.
+- Geist for text, Geist Mono for page and formula numbers, STIX Two Math for formulas. All
+  are bundled, so the PDF looks the same on typst.app.

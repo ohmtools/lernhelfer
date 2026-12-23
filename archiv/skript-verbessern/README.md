@@ -2,7 +2,9 @@
 
 Frühere Fähigkeit des Lernhelfers: machte aus einem Skript eine interaktive
 Webseite mit wortgleichem Originaltext, Ergänzungen und Wiederholungsfragen.
-Am 2026-12-18 auf Wunsch des Nutzers aus dem Plugin entfernt. Dieser Ordner
+Am 2026-12-18 auf Wunsch des Nutzers aus dem Plugin entfernt. Seit 2026-12-23 gibt es
+stattdessen „Skript erstellen“, das ein neues Skript als PDF schreibt und beide Vorschläge
+unten aufgreift. Dieser Ordner
 gehört zu keinem Plugin, Claude.ai stellt ihn nicht bereit.
 
 - `skript-verbessern.md`: die Fähigkeit, unverändert.
