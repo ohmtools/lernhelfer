@@ -39,7 +39,6 @@ lernhelfer/                    das Plugin
 lernhelfer/skills/lernen/      Lernen mit dem Nutzer
 lernhelfer/skills/verwalten/   Projekt, Fächer, Datenquelle, Entwicklung
 lernhelfer/skills/helfen/      Antworten auf Fragen zum Lernhelfer
-archiv/                        frühere, längere Fassung der Anweisungen
 assets/                        Banner und Vorschaubild
 CLAUDE.md, DESIGN.md           Hinweise für die Entwicklung
 ```

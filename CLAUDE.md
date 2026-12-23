@@ -6,7 +6,7 @@ Claude.ai (Browser und App). Sie kennt weder dieses Repository noch diese
 Datei, nur das Plugin und die Projektdateien.
 
 Das Plugin liegt in `lernhelfer/`, nur diesen Ordner stellt Claude.ai bereit.
-Alles andere (diese Datei, `README.md`, `DESIGN.md`, `assets/`, `archiv/`) liegt
+Alles andere (diese Datei, `README.md`, `DESIGN.md`, `assets/`) liegt
 deshalb außerhalb. Installiert wird es über den Marketplace
 [ohmtools/claude-plugins](https://github.com/ohmtools/claude-plugins), dessen
 `marketplace.json` per `git-subdir` auf `lernhelfer/` hier zeigt. Bis zum
@@ -32,7 +32,6 @@ die die Änderung betrifft, vollständig.
 | Prompts der automatischen Anweisungen | `verwalten/geplant/` |
 | Text der Projektanweisungen | `verwalten/projektanweisung.md` |
 | Fragen zum Lernhelfer | `helfen/SKILL.md` |
-| Lange Fassung der Anweisungen vor der Kürzung vom 2026-12-18 (kein Teil des Plugins) | `archiv/` in der Wurzel |
 | Banner fürs README und Vorschaubild für GitHub, PNG und SVG, bewusst ohne Punktzahlen | `assets/` in der Wurzel |
 
 ## Regeln
@@ -225,8 +224,8 @@ Nicht ohne Rückfrage ändern:
   ansehen.
 - Kein Schlusssatz und keine Aufgabe am Ende einer Session (2026-12-18).
 - Skript erstellen (2026-12-23), entstanden aus der Arbeit am Skript „Elektronik 1“ (387
-  Folien, 118 Seiten, sieben Prüfrunden). Ersetzt „Skript verbessern“ (am 2026-12-23 auch
-  aus dem Archiv gelöscht, im Verlauf bis Commit `e52e14d` unter `archiv/`), dessen
+  Folien, 118 Seiten, sieben Prüfrunden). Ersetzt „Skript verbessern“ (im Verlauf bis
+  Commit `e52e14d` unter `archiv/`), dessen
   Ansatz der Nutzer nicht mochte: neu schreiben statt Original mit Ergänzungen, PDF statt
   Webseite, ein Durchgang statt Etappen. Festgelegt hat er:
   - Ziel ist, den Stoff verständlicher und übersichtlicher zu machen, nicht eine leicht
@@ -246,7 +245,8 @@ Nicht ohne Rückfrage ändern:
   Regel. Am 2026-12-18 wurden alle Anweisungen ohne Vorlagen von 267 auf 116
   KB gekürzt. Nachrichten stehen seitdem nur noch wörtlich da, wo es auf den
   Wortlaut ankommt. Wird eine Regel doch gebraucht, steht die lange Fassung im
-  `archiv/lange-anweisungen.zip`.
+  Verlauf (`git show a588ff8:archiv/lange-anweisungen.zip > lang.zip`). Den Ordner
+  `archiv/` hat der Nutzer am 2026-12-23 entfernen lassen.
 
 ## Testläufe
 
