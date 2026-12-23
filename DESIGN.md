@@ -4,7 +4,7 @@ Two printed documents: the worksheet (from "Basics" on) and the script (last sec
 
 ## The worksheet
 
-How the printed worksheet looks (`lernhelfer/skills/lernen/vorlagen/`).
+How the printed worksheet looks (`lernhelfer/skills/lernen/vorlagen/ueben/`).
 These rules bind the worksheet
 only; they were once the section "Documents" of ohmtools/design and moved
 here when that repository was cut down to what every project shares
@@ -119,9 +119,9 @@ What proved itself in `uebungsblatt.cls` (pdfTeX from TeX Live 2023):
 ## The Lernhelfer's script
 
 How the script looks that "Skript erstellen" writes
-(`lernhelfer/skills/lernen/vorlagen/skript/`, Typst). Chosen by the user on 2026-12-22 and
-2026-12-23 from five drafts; the design is called "Roter Faden". Made for Goodnotes on a
-tablet with a pen.
+(`lernhelfer/skills/lernen/vorlagen/skript-erstellen/skript/`, Typst). Chosen by
+the user on 2026-12-22 and 2026-12-23 from five drafts; the design is called "Roter Faden".
+Made for Goodnotes on a tablet with a pen.
 
 - A4 portrait, light only, body 10pt, small text 8.57pt. Margins: left 20mm, right 15mm, top
   13mm, bottom 12mm. Bigger type or smaller pages were rejected: too little content per page.

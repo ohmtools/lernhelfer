@@ -51,9 +51,9 @@ Schwachstellen oder fällig sind, bei Gleichstand das neueste.
 
 ## Benutzen
 
-1. Leg `arbeit:uebungsblatt/` neu an, kopiere `skill:vorlagen/uebungsblatt.cls`,
-   `skill:vorlagen/ohmtools-colors.sty` und `skill:vorlagen/build.sh` hinein und leg
-   das Blatt unverändert als `uebungsblatt.tex` dazu. Nur `\fach` setzt du auf
+1. Leg `arbeit:uebungsblatt/` neu an, kopiere `skill:vorlagen/ueben/uebungsblatt.cls`,
+   `skill:vorlagen/ueben/ohmtools-colors.sty` und `skill:vorlagen/ueben/build.sh` hinein
+   und leg das Blatt unverändert als `uebungsblatt.tex` dazu. Nur `\fach` setzt du auf
    `{modulname}`.
 2. Übersetze wie in Schritt 7. Klappt das nicht, mach mit den übrigen Rückfragen in
    Schritt 2 weiter wie ohne Vorrat. Lösch das Blatt dann wie in Punkt 3, außer es

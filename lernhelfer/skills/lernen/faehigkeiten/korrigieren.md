@@ -42,8 +42,8 @@ Fehler die eigentliche Ursache.
 
    Bilde einen Teil pro Teilaufgabe, ohne Teilaufgaben pro Kriterium, in der
    Reihenfolge der Aufgabe, auch für richtige und nicht bearbeitete. Zeig sie als
-   Ringe: `skill:vorlagen/auswertung.html` mit `show_widget` oder einem ähnlichen
-   Werkzeug, darin ersetzt du nur die Einträge in `TEILE`:
+   Ringe: `skill:vorlagen/korrigieren/auswertung.html` mit `show_widget` oder einem
+   ähnlichen Werkzeug, darin ersetzt du nur die Einträge in `TEILE`:
 
    ```js
    { name: "b) Klammern", punkte: 2.5, von: 5, art: "rechnen", klein: false, text: "Bei −2(x − 3) hast du −2x − 6 geschrieben, richtig ist −2x + 6, denn minus mal minus ergibt plus (skript.pdf, S. 12)." },

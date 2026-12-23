@@ -22,10 +22,10 @@ die die Änderung betrifft, vollständig.
 | Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis | `gemeinsam/grundlagen.md` |
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
-| Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/` |
+| Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/ueben/` |
 | Skript erstellen: Maßstab, Ablauf, Überarbeiten (`skript-erstellen.md`), Prüfen mit Auftrag für den Prüfagenten (`skript-erstellen-pruefen.md`) | `lernen/faehigkeiten/` |
-| Skript-Vorlage in Typst („Roter Faden“) mit Anleitung in `README.md`, wird mit dem Skript ausgeliefert | `lernen/vorlagen/skript/` |
-| Werkzeuge dazu (bauen, Seiten zeigen, Abbildungen ausschneiden, prüfen), nur für Claude | `lernen/vorlagen/skript-werkzeug/` |
+| Skript-Vorlage in Typst („Roter Faden“) mit Anleitung in `README.md`, wird mit dem Skript ausgeliefert | `lernen/vorlagen/skript-erstellen/skript/` |
+| Werkzeuge dazu (bauen, Seiten zeigen, Abbildungen ausschneiden, prüfen), nur für Claude | `lernen/vorlagen/skript-erstellen/werkzeug/` |
 | Verwalten: Fähigkeiten, Projektstruktur, Dateien der Datenquelle | `verwalten/SKILL.md` |
 | Einrichten, Fächer (auch aus dem Modulhandbuch), Hochladen, Indizieren, automatische Anweisungen, Migrationen, Testen | `verwalten/faehigkeiten/` |
 | Konventionen für Fähigkeiten, Export | `entwicklung.md` |
@@ -76,8 +76,8 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
 - Befehle für die Datenquelle: Vorlage `<art>` in `initialisieren.md`,
   `hochladen.md`, `modul-bearbeiten.md` („Dateien verschieben“). Nach einer
   Änderung wörtlich aus den Dateien gegen ein Repository über `file://` testen.
-- Fehlerarten: `korrigieren.md` und `lernen/vorlagen/auswertung.html` (`ARTEN`,
-  `NUR_HINWEIS`).
+- Fehlerarten: `korrigieren.md` und
+  `lernen/vorlagen/korrigieren/auswertung.html` (`ARTEN`, `NUR_HINWEIS`).
 - Niveaus und Transferanteil: `ueben.md`, Prompt „Übungsblätter vorbereiten“,
   `helfen/SKILL.md`. Höchstens zwei Blätter im Vorrat: auch `ueben-vorrat.md` und
   `verwalten/SKILL.md`.

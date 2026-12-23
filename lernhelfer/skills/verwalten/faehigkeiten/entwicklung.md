@@ -93,13 +93,15 @@ nie mit einer Nummer.
 
 ### Vorlagen
 
-- Sie liegen in `vorlagen/` ihres Skills, sind fertige, lauffähige Dateien und werden vor
-  dem Füllen nach `arbeit:` kopiert. Inhalte entstehen erst als einfacher Entwurf, damit
+- Sie liegen in `vorlagen/{faehigkeit}/` ihres Skills, im Ordner mit dem Dateinamen der
+  Fähigkeit, die sie verwendet, sind fertige, lauffähige Dateien und werden vor dem Füllen
+  nach `arbeit:` kopiert. Inhalte entstehen erst als einfacher Entwurf, damit
   die Regeln der Vorlage nicht von ihnen ablenken.
 - Dokumente folgen `DESIGN.md` im Repository, Farben nur mit Namen aus
-  `kopie:skills/lernen/vorlagen/ohmtools-colors.sty`, einer unveränderten Kopie aus
-  `github.com/ohmtools/design`. Die Typst-Vorlage in `vorlagen/skript/` nennt dieselben
-  Farben oben in `lib.typ`. Anzeigen im Chat nutzen nur die CSS-Variablen des
+  `kopie:skills/lernen/vorlagen/ueben/ohmtools-colors.sty`, einer unveränderten Kopie aus
+  `github.com/ohmtools/design`. Die Typst-Vorlage in
+  `kopie:skills/lernen/vorlagen/skript-erstellen/skript/` nennt dieselben Farben oben in
+  `lib.typ`. Anzeigen im Chat nutzen nur die CSS-Variablen des
   Werkzeugs und haben eine Fassung als Text für Umgebungen ohne es.
 - Sieh dir nach jeder sichtbaren Änderung das Ergebnis als Bild an: PDFs als Angabe und
   Lösung, Anzeigen hell, dunkel und in Handybreite.

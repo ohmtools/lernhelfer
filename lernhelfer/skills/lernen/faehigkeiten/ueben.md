@@ -166,8 +166,8 @@ kommt immer als zwei PDFs: Angabe und Lösung. Den LaTeX-Quelltext gibst du nur 
 Wunsch heraus.
 
 Erst entwirfst du Aufgaben und Lösungen (Schritte 1 bis 5), dann setzt du sie. Lies
-vorher nichts aus `skill:vorlagen/`, die vielen Regeln dort lenken von den Aufgaben
-ab.
+vorher nichts aus `skill:vorlagen/ueben/`, die vielen Regeln dort lenken von den
+Aufgaben ab.
 
 1. **Kopfdaten:** `{pruefungsdauer}` und `{hilfsmittel}` stehen in
    `projekt:module/{modul}/info.md` unter „Prüfung“, sonst auf der ersten Seite
@@ -262,10 +262,10 @@ ab.
    Variante und Original, ohne Altklausur `geschätzt`) und die verlockendste falsche
    Antwort mit ihrer Fehlvorstellung.
 6. **Setzen:** Fehlt `pdflatex`, arbeite nach „Ohne LaTeX“ weiter. Sonst lies
-   `skill:vorlagen/ANLEITUNG.md` und nur die Teile, die ihr Kapitel 12 für deine
-   Bausteine nennt. Kopiere `skill:vorlagen/uebungsblatt.cls`,
-   `skill:vorlagen/ohmtools-colors.sty`, `skill:vorlagen/uebungsblatt.tex` und
-   `skill:vorlagen/build.sh` nach `arbeit:uebungsblatt/` und ändere nur
+   `skill:vorlagen/ueben/ANLEITUNG.md` und nur die Teile, die ihr Kapitel 12 für deine
+   Bausteine nennt. Kopiere `skill:vorlagen/ueben/uebungsblatt.cls`,
+   `skill:vorlagen/ueben/ohmtools-colors.sty`, `skill:vorlagen/ueben/uebungsblatt.tex`
+   und `skill:vorlagen/ueben/build.sh` nach `arbeit:uebungsblatt/` und ändere nur
    `uebungsblatt.tex`:
    - Im Kopf `\fach`, `\bearbeitungszeit` und `\hilfsmittel` (ohne Angabe die Zeile
      löschen), und nur die passenden Zeilen mit `\hinweis`.

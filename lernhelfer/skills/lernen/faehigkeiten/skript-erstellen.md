@@ -85,9 +85,9 @@ Alles in einem Durchgang, ohne nach jedem Kapitel zu fragen. Nur Schritt 3 warte
    viel aus Zusatzartikeln? Bei mehr als etwa 100 Seiten sag auch, dass es lange dauert und viel
    vom Nutzungslimit braucht. Warte auf die Antwort. Hat er schon alles gesagt oder will
    er ausdrücklich keine Rückfragen, nenn nur deine Struktur und mach weiter.
-4. **Gerüst:** Kopiere den Inhalt von `skill:vorlagen/skript/` nach `arbeit:skript/` und
-   lies dort die `README.md`. Sie erklärt Aufbau, Bausteine und Regeln der Vorlage. Halte
-   dich daran.
+4. **Gerüst:** Kopiere den Inhalt von `skill:vorlagen/skript-erstellen/skript/` nach
+   `arbeit:skript/` und lies dort die `README.md`. Sie erklärt Aufbau, Bausteine und Regeln
+   der Vorlage. Halte dich daran.
 5. **Kapitel schreiben:** Eins nach dem anderen. Sammle zuerst, was die Unterlagen irgendwo
    zum Thema sagen, und leg dann fest, in welchen Schritten man es am besten versteht.
    Danach schreibst du, statt Seite für Seite umzuformulieren. Werte, Formeln und Kurven
@@ -112,8 +112,8 @@ Alles in einem Durchgang, ohne nach jedem Kapitel zu fragen. Nur Schritt 3 warte
 
 ## Werkzeuge
 
-`{werkzeug}` ist der Ordner `skill:vorlagen/skript-werkzeug/`, Aufrufe in `arbeit:`. Er
-braucht `pip install --break-system-packages typst pymupdf pillow`.
+`{werkzeug}` ist der Ordner `skill:vorlagen/skript-erstellen/werkzeug/`, Aufrufe in
+`arbeit:`. Er braucht `pip install --break-system-packages typst pymupdf pillow`.
 
 | Befehl | Zweck |
 |---|---|
