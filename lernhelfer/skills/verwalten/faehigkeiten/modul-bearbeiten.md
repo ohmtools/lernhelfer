@@ -92,7 +92,7 @@ Steht sie dort schon, ändere nichts. Schließ mit „Index veraltet“.
 ## Dateien verschieben
 
 Will der Nutzer Dateien der Datenquelle verschieben oder umbenennen (z.B. „Verschieb
-alles aus elektronik-1 nach elk1“):
+alles aus mathematik-2 nach ma2“):
 
 1. Hol dir Schreibzugriff und klone wie in `skill:faehigkeiten/hochladen.md`, Schritte 2
    und 3. Frag dann, ob du `{was}` nach `{ziel}` verschieben sollst. Dateien, deren Ziel

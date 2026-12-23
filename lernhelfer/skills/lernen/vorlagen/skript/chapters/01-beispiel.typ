@@ -81,7 +81,7 @@
   ))
 ]
 
-=== Kennlinie aus Messpunkten
+=== Kurve aus Messpunkten
 
 #beside[
   Kurven aus den Unterlagen werden Punkt für Punkt abgelesen und mit `through` verbunden, nie nach Augenmaß gezeichnet.

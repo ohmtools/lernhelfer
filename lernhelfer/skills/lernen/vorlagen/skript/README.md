@@ -22,13 +22,32 @@ ersten Mal selbst. Beim Drucken „Tatsächliche Größe“ wählen.
 | `chapters/` | ein Kapitel je Datei |
 | `quantities.typ` | Name und Einheit jeder Größe |
 | `symbols.typ` | Kürzel für Formelzeichen mit Index |
-| `config.typ` | Adresse der Animationen, Namen und Einheiten ein oder aus |
+| `config.typ` | Namen und Einheiten unter den Gleichungen ein oder aus |
 | `circuits.typ` | Schaltbilder nach IEC 60617 |
 | `drawings.typ` | Diagramme und Skizzen |
 | `lib.typ` | Design und Bausteine, Farben, Wörter und Maße stehen ganz oben |
 
 Nummern, Übersicht, Kapitelanfänge mit Abschnitten und Zahl der Aufgaben,
 Seitenzahlen, Links und Formelsammlung entstehen von selbst.
+
+## Regeln
+
+- **Ein Weg:** eine Spalte von oben nach unten. Neben dem Text steht nur das Bild, das dazu
+  gehört, nie ein zweites Thema.
+- **Aufgaben:** Nur sie haben Kästchen. Jedes Kapitel endet mit `#practice` oder
+  `#self-check()`.
+- **Gleichungen:** Unter jeder abgesetzten stehen Name und Einheit aller Größen, außer in
+  Fächern ohne Größen.
+- **Abbildungen:** neu gezeichnet statt ausgeschnitten, Schaltzeichen nach IEC 60617. Die
+  Beschreibung sagt, was zu sehen ist und was es bedeutet, und nennt Farben und Linienarten.
+  Sie stimmt für alles im Bild.
+- **Farbe:** Rot hebt hervor, worum es geht. Eine Größe hat in allen Bildern dieselbe Farbe.
+- **Nebensächliches** steht in `#note`, nicht im Fließtext.
+- **Vergleich mit der Vorlesung:** Abweichende Werte und Formelzeichen und die Quellen stehen
+  in `chapters/b-vorlesung.typ`, sonst wird die Vorlesung nirgends erwähnt.
+
+`chapters/01-beispiel.typ` zeigt jeden Baustein im Einsatz und wird danach gelöscht, samt
+seiner Zeile in `main.typ` und seinen Einträgen in `quantities.typ` und `symbols.typ`.
 
 ## Kapitel
 
@@ -65,7 +84,7 @@ Ein neues Kapitel braucht eine Zeile `#include` in `main.typ`. Was nach
 | `#beside[Text][Bild]` | Bild rechts neben dem Text, zu dem es gehört |
 | `#data-table(columns: 3, ...)` | Tabelle, die erste Zeile ist der Kopf, `breakable: true` für lange |
 | `#topic[...]`, `==== ...` | Überschrift ohne Nummer |
-| `#animation("https://...")[...]` | Link zu einer Animation, der Text sagt, was dort zu sehen ist. Mit `animations-url` in `config.typ` reicht `#animation("junction", U: 0.45)`, daraus wird `.../#sim=junction&U=0.45` |
+| `#animation("https://...")[...]` | Link zu einer Animation, der Text sagt, was dort zu sehen ist. Vorher selbst öffnen |
 | ```` ```c ... ``` ```` | Code |
 
 Ohne `solution`, ohne `caption` oder mit unbekannten Größen gibt es einen Fehler oder
@@ -73,8 +92,8 @@ Ohne `solution`, ohne `caption` oder mit unbekannten Größen gibt es einen Fehl
 
 ## Formeln
 
-Unter jeder abgesetzten Gleichung stehen Name und Einheit aller Größen. Sie kommen aus
-`quantities.typ`:
+Name und Einheit unter den Gleichungen kommen aus `quantities.typ`. Am besten wird die Datei
+vor dem Schreiben gefüllt, dann stimmen Zeichen und Einheiten von Anfang an:
 
 ```typ
 "U_m": ([Spannung am Messwerk], [V]),
@@ -87,8 +106,8 @@ Stern: `m∗`, Änderung: `ΔU`, Dach, Pfeil und Punkt: `hat(U)`, `arrow(F)`, `d
 Bedeutet ein Zeichen an einer Stelle etwas anderes, steht es dort:
 
 ```typ
-#formula("Kennlinie", $ I = I_0 dot e^(U / (n dot U_"T")) $, where: ("n": ([Idealitätsfaktor], none)))
-#meaning(where: ("W": ([Energie], [J])))[$ W = q dot U $]
+#formula("Zerfallsgesetz", $ N = N_0 dot e^(-lambda dot t) $, where: ("λ": ([Zerfallskonstante], $"s"^(-1)$)))
+#meaning(where: ("s": ([Weg], [m])))[$ W = F dot s $]
 ```
 
 `none` statt des Paars lässt eine Größe weg, `show-legends = false` in `config.typ` alle
@@ -110,21 +129,23 @@ längere hält `#box($...$)` zusammen.
 ## Abbildungen
 
 ```typ
-#drawing(caption: [Durchlasskennlinie. Unter 0,5 V fließt fast kein Strom.], plot(
-  size: (8, 5), x: (0, 0.8), y: (0.1, 100), y-log: true,
-  x-label: [$U$ in V], y-label: [$I$ in mA], x-ticks: (0.4, 0.8), y-ticks: ((1, $1$), (10, $10$)),
+#drawing(caption: [Abkühlung einer Tasse Tee. Nahe der Raumtemperatur (gestrichelt) geht es immer langsamer.], plot(
+  size: (8, 5), x: (0, 60), y: (0, 100),
+  x-label: [$t$ in min], y-label: [$T$ in °C], x-ticks: (15, 30, 45, 60), y-ticks: (20, 85),
   at => {
-    trace(at, through(((0.5, 0.2), (0.6, 4), (0.7, 60)), y-log: true))
-    marked(at(0.6, 4))
-    label(at(0.6, 4), [Arbeitspunkt])
+    draw.line(at(0, 20), at(60, 20), stroke: dashed-line)
+    trace(at, through(((0, 85), (15, 49), (30, 33), (60, 22.5))))
+    marked(at(15, 49))
+    label(at(15, 49), anchor: "south-west", [nach einer Viertelstunde])
   },
 ))
 ```
 
 - `drawing` zeichnet mit [CeTZ](https://typst.app/universe/package/cetz), eine Einheit
-  ist ein Kästchen (5 mm). `plot` gibt Achsen, `at(x, y)` rechnet Werte in Punkte um.
-- `through(punkte)` legt eine glatte Kurve durch abgelesene Punkte, `sample(f, von, bis)`
-  und `sample-log` zeichnen eine bekannte Funktion. `trace(at, punkte, stroke: ...)`
+  ist ein Kästchen (5 mm). `plot` gibt Achsen, mit `x-log` oder `y-log` logarithmisch,
+  `at(x, y)` rechnet Werte in Punkte um.
+- Kurven werden nie nach Augenmaß gezeichnet: `through(punkte)` legt eine glatte Kurve durch
+  abgelesene Punkte, `sample(f, von, bis)` und `sample-log` zeichnen eine bekannte Funktion. `trace(at, punkte, stroke: ...)`
   zieht die Linie: `curve-line` rot, `second-line` schwarz, `third-line` gestrichelt.
 - Dazu gibt es `dimension` (Maßpfeil), `arrow-line`, `label`, `marked`, `helper-line`,
   `dashed-line`, `grid-line`, `red-fill`, `red-text`, `gray-text`, `behind`.

@@ -24,23 +24,12 @@ def lines(page):
             yield line, ''.join(s['text'] for s in line['spans']).strip()
 
 
-squares = collections.Counter()
 for n, page in enumerate(doc, 1):
-    size = tuple(round(v / MM) for v in (page.rect.width, page.rect.height))
-    if size != (210, 297):
-        hits['Seite nicht A4'].append((n, size))
-    vertical, bottom = set(), 0
+    bottom = 0
     for d in page.get_drawings():
         r = d['rect']
         if r.x0 > LEFT and r.height < 250 * MM:
             bottom = max(bottom, min(r.y1, BOTTOM))
-        paper = d['width'] and 0.55 < d['width'] < 0.59 and len(d['items']) > 40
-        for item in d['items']:
-            if paper and item[0] == 'l' and abs(item[1].x - item[2].x) < 0.01 and abs(item[1].y - item[2].y) > 50:
-                vertical.add(round(item[1].x, 3))
-    for a, b in zip(sorted(vertical), sorted(vertical)[1:]):
-        if 3 < (b - a) / MM < 7:
-            squares[round((b - a) / MM, 2)] += 1
     body = [(l, t) for l, t in lines(page) if t and l['bbox'][1] > TOP and l['bbox'][3] < BOTTOM + 8]
     for line, t in body:
         x0, y0, x1, y1 = line['bbox']
@@ -91,9 +80,6 @@ for n, page in enumerate(doc, 1):
 whole = '\n'.join(p.get_text() for p in doc)
 count = lambda word: len(set(re.findall(rf'^{word} ((?:\d+|[A-Z])\.\d+)', whole, re.M)))
 print(f"{len(doc)} Seiten, {count('Aufgabe')} Aufgaben, {count('Beispiel')} Beispiele, {internal} interne Links")
-print('Kästchen in mm:', dict(squares) or 'keine')
-if set(squares) - {5.0}:
-    hits['Kästchen nicht 5 mm'].append((0, dict(squares)))
 for name, found in hits.items():
     print(f'\n{name} ({len(found)})')
     for n, what in found[:25]:

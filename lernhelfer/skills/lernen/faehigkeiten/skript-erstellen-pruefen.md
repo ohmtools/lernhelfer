@@ -10,8 +10,8 @@ Prüfer.
    `pip install --break-system-packages spylls`, `npm pack dictionary-de`, entpacken und
    `--woerter {ordner}/package`. Übrig bleiben nur Fachwörter.
 2. **Abbildungen:** Lass alle Bögen von `abbildungen.py` erzeugen und sieh jeden an. Hier
-   stecken die meisten Fehler: verpolte Quellen, falsch geneigte Linien, Knicke, wo keine
-   sind, falsche Beträge an Achsen, Beschriftungen auf Kurven, Beschreibungen, die nur das
+   stecken die meisten Fehler: vertauschte Vorzeichen und Richtungen, falsch geneigte
+   Linien, Knicke, wo keine sind, falsche Beträge an Achsen, Beschriftungen auf Kurven, Beschreibungen, die nur das
    Bild benennen. Diagramme mit Zahlen vergleichst du an mehreren Punkten mit dem Original.
 3. **Seiten:** alle als Bild. Fast leere Seiten, einzelne Zeilen am Rand, Bild und Text
    getrennt.
@@ -42,7 +42,7 @@ prüfen, weil neu geschrieben: …`.
 Du prüfst ein deutsches Skript zu „{modulname}“ ({seiten} Seiten, PDF), mit dem jemand auf die Prüfung lernen will. Du bist unabhängiger Gutachter vom Fach und siehst das Skript zum ersten Mal. Prüfe nur, ändere nichts. Ergebnis ist eine Fundliste.
 
 Ordner: {ordner}
-- skript.pdf: das Skript, quelltext/: sein Quelltext in Typst
+- skript.pdf: das Skript, quelltext/: sein Quelltext in Typst, dessen README.md die Regeln der Vorlage nennt
 - unterlagen/: worauf es beruht: {dateien}. Ausgelesener Text zerstückelt Formeln, sieh dir solche Seiten als Bild an.
 - bild.py: Seiten als Bild, z.B. python3 bild.py skript.pdf "55-58" arbeit/x.jpg 2 900, Ausschnitt mit x0,y0,x1,y1 von 0 bis 1 am Ende
 - abbildungen.py: alle Abbildungen vergrößert, python3 abbildungen.py quelltext arbeit/abbildungen
@@ -51,14 +51,14 @@ Eigene Dateien nur in arbeit/.
 
 Prüfe in dieser Reihenfolge:
 A. Fachliche Richtigkeit: Herleitungen, Formeln, Vorzeichen, Einheiten, Gültigkeit, Zahlenwerte, Aussagen.
-B. Abbildungen, jede vergrößert: Kurvenform, Achsen, Pfeile, Polung, Schaltzeichen, Farben. Stimmt die Beschreibung Wort für Wort und sagt sie, was das Bild bedeutet? Passt es zum Text, und stimmen Werte und Kurven mit dem Original überein?
-C. Aufgaben und Beispiele: erst selbst aus der Angabe lösen, dann vergleichen. Reichen die Angaben, ist die Frage eindeutig? (Die Lösungen stehen absichtlich auf dem Kopf.)
+B. Abbildungen, jede vergrößert: Kurvenform, Achsen, Richtungen, Zeichen, Farben. Stimmt die Beschreibung Wort für Wort und sagt sie, was das Bild bedeutet? Passt es zum Text, und stimmen Werte und Kurven mit dem Original überein?
+C. Aufgaben und Beispiele: erst selbst aus der Angabe lösen, dann vergleichen. Reichen die Angaben, ist die Frage eindeutig?
 D. Stoff: Geh die Unterlagen Seite für Seite durch. Ist jeder behandelte Inhalt irgendwo im Skript zu finden, auch die Aussage jedes Diagramms und jedes Formelzeichen? Widerspricht das Skript ihnen? Steht viel darin, was nicht behandelt wird?
 E. Verständlichkeit: Vergleiche einige schwierige Themen mit den Unterlagen. Ist das Skript wirklich klarer, oder sind es dieselben Sätze in neuem Aussehen? Nenne Stellen, an denen Reihenfolge, Erklärung oder Bild nur übernommen sind und das Verstehen erschweren. Dazu: Begriffe oder Zeichen vor ihrer Einführung, Widersprüche, zwei Werte für eine Größe, falsche Verweise, Gedankenschritte, die jemandem fehlen, der nur das Skript kennt.
 F. Sprache: keine Anrede („du“, „Sie“, „wir“), keine Aufforderungen, Rechtschreibung, verständliche Sätze, keine Floskeln.
 G. Layout: Überlappungen, Abgeschnittenes, getrennte Zusammenhänge.
 
-Bewusste Entscheidungen, keine Funde: {entscheidungen}; Name und Einheit aller Größen wiederholen sich unter jeder Gleichung; Kästchen nur bei Aufgaben; eine Spalte mit freiem Platz am Seitenende; Abweichungen von den Unterlagen, die im Anhang stehen. Der Stoff ist fest: kein Thema vorschlagen, das nicht behandelt wird. Die Darstellung ist frei: Andere Reihenfolge, Formulierung, Herleitung oder Bilder als in den Unterlagen sind Absicht. Keine Geschmacksfragen melden.
+Bewusste Entscheidungen, keine Funde: {entscheidungen}; was die Regeln der Vorlage vorgeben; Abweichungen von den Unterlagen, die im Anhang stehen. Der Stoff ist fest: kein Thema vorschlagen, das nicht behandelt wird. Die Darstellung ist frei: Andere Reihenfolge, Formulierung, Herleitung oder Bilder als in den Unterlagen sind Absicht. Keine Geschmacksfragen melden.
 
 Belege jeden Fund mit Seite, wörtlicher Stelle, Seite der Unterlagen oder eigener Rechnung und einem Vorschlag. Prüfe ihn ein zweites Mal und streiche ihn, wenn er nicht sicher ist. Eine kurze oder leere Liste ist ein gutes Ergebnis. Starte keine weiteren Agenten.
 
@@ -72,8 +72,8 @@ Schreib am Ende nach arbeit/funde.md und gib als Antwort zurück:
 
 - Prüf jeden Fund selbst an den Unterlagen, am Bild oder mit einer Rechnung, bevor du etwas
   änderst. Auch Prüfer irren.
-- Behebt eine Regel in der Vorlage alle Fälle, ändere sie statt jeder einzelnen Stelle.
-  Such sonst nach weiteren Stellen derselben Art.
+- Such nach weiteren Stellen derselben Art. Liegt der Fehler an der Vorlage selbst, nenn ihn
+  dem Nutzer.
 - Geh am Ende die Liste Punkt für Punkt an der neuen PDF durch. „Alle behoben“ schreibst
   du nur, wenn du jeden dort gesehen hast.
 - Bau danach neu, wiederhol `pruefen.py` mit `--alt` und `rechnen.py` und sieh dir die

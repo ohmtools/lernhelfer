@@ -94,7 +94,7 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
   `ANLEITUNG.md` (Kapitel 1). Die Teile der Anleitung nennt `ANLEITUNG.md`
   (Kapitel 12). `ohmtools-colors.sty` ist eine unveränderte Kopie aus
   `ohmtools/design`.
-- Skript-Vorlage: Farben in `lib.typ` und `ohmtools-colors.sty`. Maße der Kästchen und
+- Skript-Vorlage: Farben in `lib.typ` und `ohmtools-colors.sty`. Maße
   des Satzspiegels in `lib.typ`, `pruefen.py` und `DESIGN.md`. `pruefen.py` erkennt
   Übungsseiten an „Üben“ und den Anhang an der letzten Überschrift, `abbildungen.py` die
   Abbildungen an `<rf-figure>`, beides aus `lib.typ`. Bausteine: `lib.typ`, `README.md`
@@ -223,11 +223,11 @@ Nicht ohne Rückfrage ändern:
   verteilen, ein Quiz aus fremden Aufgaben, ein Blatt aus dem Vorrat nur
   ansehen.
 - Kein Schlusssatz und keine Aufgabe am Ende einer Session (2026-12-18).
-- Skript erstellen (2026-12-23), entstanden aus der Arbeit am Skript „Elektronik 1“ (387
+- Skript erstellen (2026-12-23), entstanden aus der Arbeit an einem Vorlesungsskript (387
   Folien, 118 Seiten, sieben Prüfrunden). Ersetzt „Skript verbessern“ (im Verlauf bis
-  Commit `e52e14d` unter `archiv/`), dessen
-  Ansatz der Nutzer nicht mochte: neu schreiben statt Original mit Ergänzungen, PDF statt
-  Webseite, ein Durchgang statt Etappen. Festgelegt hat er:
+  Commit `e52e14d` unter `archiv/`), dessen Ansatz der Nutzer nicht mochte: neu schreiben
+  statt Original mit Ergänzungen, PDF statt Webseite, ein Durchgang statt Etappen.
+  Festgelegt hat er:
   - Ziel ist, den Stoff verständlicher und übersichtlicher zu machen, nicht eine leicht
     abgewandelte Fassung in neuem Aussehen. Fest ist der Stoff: alles Behandelte
     wiederzufinden, wenig Unbehandeltes dazu. Frei sind Reihenfolge und Formulierung.
@@ -238,6 +238,10 @@ Nicht ohne Rückfrage ändern:
   - Name und Einheit aller Größen unter jeder Gleichung, Werte vereinheitlichen, zu jedem
     Bild eine Beschreibung mit Bedeutung, Nebensächliches in graue Felder.
   - Layout: siehe `DESIGN.md`, „The Lernhelfer's script“.
+  - Die Fähigkeit hält sich an die Vorlage und beschreibt sie nicht. Bausteine und Regeln der
+    Vorlage stehen nur in deren `README.md`, und was sie von selbst einstellt (Seitengröße,
+    Kästchen, Lösungen auf dem Kopf), erwähnt die Fähigkeit nicht.
+  - Keine Verweise auf bestimmte Fächer oder andere Projekte.
   - Schaltzeichen nach der aktuellen Norm. Kritik erst prüfen, dann entscheiden.
 - `benutzererfahrung.md` liest jeder Skill in jedem Chat, Wünsche darin gehen
   dem Ablauf vor (2026-12-18).
@@ -311,9 +315,9 @@ und frühere Folgen stehen im Verlauf dieser Datei
   Repository nach `symbolic-ref`.
 
 - Typst (2026-12-23): `pip install typst` liefert 0.15.2 ohne Kommandozeile, die Pakete zero
-  0.7.1, cetz 0.5.3 und zap 0.6.0 lädt es selbst. „Elektronik 1“ baut mit der Vorlage hier
-  ohne Warnung und mit denselben 118 Seitenumbrüchen wie mit der Fassung, aus der sie
-  stammt, in etwa 25 Sekunden. Ein kleines Probekapitel Mathematik ging auch.
+  0.7.1, cetz 0.5.3 und zap 0.6.0 lädt es selbst. Das Skript, aus dem die Vorlage
+  stammt, baute damit ohne Warnung und mit denselben 118 Seitenumbrüchen, in etwa 25
+  Sekunden. Ein kleines Probekapitel Mathematik ging auch.
 - Prüfagenten (2026-12-23): Das Werkzeug `Agent` gibt es im Chat. Funde pro Runde (hoch,
   mittel, gering): 0/1/6, 0/2/10, 0/3/8, 0/0/3, 0/0/8, 0/0/7 und nach einer größeren
   Überarbeitung 0/3/16. Davor hatte der eigene Blick auf 131 Abbildungen etwa 50

@@ -1,5 +1,5 @@
 #import "@preview/zero:0.7.1": num, quan, set-num, set-unit, zi
-#import "config.typ": animations-url, show-legends
+#import "config.typ": show-legends
 #import "quantities.typ": quantities
 
 #assert(
@@ -265,7 +265,7 @@
   }
 }
 
-/// Equations inside use their own meanings, for example `meaning(where: ("n": ([Idealitätsfaktor], none)))[$ … $]`.
+/// Equations inside use their own meanings, for example `meaning(where: ("n": ([Windungszahl], none)))[$ … $]`.
 #let meaning(where: (:), body) = {
   meanings.update(where)
   body
@@ -336,14 +336,8 @@
   (0.6mm, 0.4mm), (3mm, 1.7mm), (0.6mm, 3mm),
 ))
 
-/// Link to a simulation: a full address, or a simulation below `animations-url` whose
-/// named arguments become the parameters of the link.
-#let animation(target, body, ..params) = {
-  let query = (("sim", target),) + params.named().pairs()
-  let url = if target.starts-with("http") { target } else {
-    assert(animations-url != none, message: "set animations-url in config.typ")
-    animations-url + "/#" + query.map(((key, value)) => key + "=" + str(value).replace(sym.minus, "-")).join("&")
-  }
+/// Link to a simulation on the web; `body` says what can be seen there.
+#let animation(url, body) = {
   block(breakable: false, link(url, block(
     width: 100%,
     stroke: 0.75pt + colors.border,

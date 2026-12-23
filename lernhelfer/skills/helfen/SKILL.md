@@ -79,7 +79,7 @@ den Unterlagen, sonst aus dem Web, und rechnet Ergebnisse mit Code nach.
 - „Leg das Fach Mathematik an“, „Leg die Fächer aus dem Modulhandbuch an“, umbenennen,
   löschen, „Übernimm die Lernziele für Mathematik“
 - „Lade die Dateien in Mathematik hoch“, „Blatt 3.pdf gehört zu Mathematik“, „Verschieb
-  alles aus elektronik-1 nach elk1“, „Welche Dateien gehören zu keinem Fach?“
+  alles aus mathematik-2 nach ma2“, „Welche Dateien gehören zu keinem Fach?“
 - „Indiziere“, „Ist alles indiziert?“
 - „Richte die automatischen Anweisungen ein“, „Schalte die automatischen Anweisungen aus“
 - „Daten migrieren“, „Benutzererfahrung teilen“, „Teste den Lernhelfer“. Für Fortgeschrittene
