@@ -98,8 +98,8 @@ nie mit einer Nummer.
   nach `arbeit:` kopiert. Inhalte entstehen erst als einfacher Entwurf, damit
   die Regeln der Vorlage nicht von ihnen ablenken.
 - Dokumente folgen `DESIGN.md` im Repository, Farben nur mit Namen aus
-  `kopie:skills/lernen/vorlagen/ueben/ohmtools-colors.sty`, einer unveränderten Kopie aus
-  `github.com/ohmtools/design`. Die Typst-Vorlage in
+  `kopie:skills/lernen/vorlagen/ueben/ohmtools-colors.sty`, mit den hellen Werten aus
+  `colors.css` in `github.com/ohmtools/design`. Die Typst-Vorlage in
   `kopie:skills/lernen/vorlagen/skript-erstellen/skript/` nennt dieselben Farben oben in
   `lib.typ`. Anzeigen im Chat nutzen nur die CSS-Variablen des
   Werkzeugs und haben eine Fassung als Text für Umgebungen ohne es.

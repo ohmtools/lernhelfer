@@ -8,13 +8,17 @@ How the printed worksheet looks (`lernhelfer/skills/lernen/vorlagen/ueben/`).
 These rules bind the worksheet
 only; they were once the section "Documents" of ohmtools/design and moved
 here when that repository was cut down to what every project shares
-(2026-12-13). Shared and still there: the colour scheme (its `DESIGN.md`,
-the colours for LaTeX in `dist/ohmtools-colors.sty`) and the logo.
+(2026-12-13). Shared and still there: the colour scheme (its `DESIGN.md` and
+`colors.css`) and the logo. The colours for LaTeX,
+`lernhelfer/skills/lernen/vorlagen/ueben/ohmtools-colors.sty`, belong here.
 
 ## Basics
 
 - Light only, white paper. Colours only by token name
-  ([`dist/ohmtools-colors.sty`](https://github.com/ohmtools/design/blob/main/dist/ohmtools-colors.sty) for LaTeX).
+  ([`ohmtools-colors.sty`](lernhelfer/skills/lernen/vorlagen/ueben/ohmtools-colors.sty)).
+  Its values are the light ones of design's
+  [`colors.css`](https://github.com/ohmtools/design/blob/main/colors.css): when
+  they change there, change them here.
 - Geist for text (the toolchain's sans-serif where it has no Geist, e.g.
   Helvetica in pdfTeX). Geist Mono (else the toolchain's monospace) for
   numbers read as data: points, page numbers, times, dates, values with

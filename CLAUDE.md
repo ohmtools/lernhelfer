@@ -43,9 +43,8 @@ die die Änderung betrifft, vollständig.
 - Das Aussehen der Übungsblatt-Vorlage steht in `DESIGN.md` hier (früher der
   Abschnitt „Documents“ von https://github.com/ohmtools/design) und wird
   hier entschieden. Aus dem Design-Repository kommen nur das Farbschema
-  (Farben nur über dessen Tokens), keine Großbuchstaben, keine scharfen
-  Ecken und das Logo. Lies beide vor jeder
-  sichtbaren Änderung.
+  (`colors.css`, Farben nur über die Namen dort), keine Großbuchstaben, keine
+  scharfen Ecken und das Logo. Lies beide vor jeder sichtbaren Änderung.
 - Prüf nach jeder Änderung mit `claude plugin validate lernhelfer`. Gewollt sind die
   Warnung zur fehlenden `version` in `plugin.json` (Regel in `entwicklung.md`)
   und, falls er kommt, der Hinweis auf eine Installationszeile für Claude Code
@@ -95,8 +94,8 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
   `uebungsblatt.cls`, `uebungsblatt.tex` und `beispiel.tex`, `ANLEITUNG.md`,
   `build.sh`, `ueben.md`, `ueben-vorrat.md`. Schriften in `uebungsblatt.cls` und
   `ANLEITUNG.md` (Kapitel 1). Die Teile der Anleitung nennt `ANLEITUNG.md`
-  (Kapitel 12). `ohmtools-colors.sty` ist eine unveränderte Kopie aus
-  `ohmtools/design`.
+  (Kapitel 12). `ohmtools-colors.sty` hat die hellen Werte aus `colors.css` in
+  `ohmtools/design` und wird hier von Hand gepflegt.
 - Skript-Vorlage: Farben in `lib.typ` und `ohmtools-colors.sty`. Maße
   des Satzspiegels in `lib.typ`, `pruefen.py` und `DESIGN.md`. `pruefen.py` erkennt
   Übungsseiten an „Üben“ und den Anhang an der letzten Überschrift, `abbildungen.py` die
