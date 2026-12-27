@@ -20,7 +20,7 @@ die die Änderung betrifft, vollständig.
 | Thema | Datei |
 |---|---|
 | Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis, Nutzung zählen | `gemeinsam/grundlagen.md` |
-| Token einer Fähigkeit messen, aus dem Transkript des Chats oder aus Zahlen, die Claude selbst sieht, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
+| Token einer Fähigkeit messen, aus dem Transkript des Chats oder den Zahlen von `explain-usage`, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
 | Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/ueben/` |
@@ -344,16 +344,16 @@ und frühere Folgen stehen im Verlauf dieser Datei
 
 - Nutzung zählen in Claude.ai (2026-12-27): In zwei Chats gab es kein Transkript. Unter
   `~/.claude/projects/` lagen höchstens Kopien langer Befehlsausgaben, unter einer anderen
-  ID als `CLAUDE_CODE_SESSION_ID`. Der Skill `explain-usage` nennt die Token des ganzen Chats
-  und bei jedem Aufruf die gewachsene Summe, der Lernhelfer ruft ihn aber nicht auf
-  (Entscheidung des Nutzers): Claude gibt `nutzung.py` nur mit, was es selbst sieht. Gezählt
-  wird der Zuwachs seit der letzten Messung, bei verschachtelten Fähigkeiten also ungenau.
+  ID als `CLAUDE_CODE_SESSION_ID`. Der eingebaute Skill `explain-usage` nennt die Token des
+  ganzen Chats und bei jedem Aufruf die gewachsene Summe. `nutzung.py` zählt den Zuwachs seit
+  der letzten Messung, bei verschachtelten Fähigkeiten also ungenau. Der Aufruf kostet eine
+  zusätzliche Antwort. Ohne ihn stehen die Token weder im Kontext noch in
+  Umgebungsvariablen oder Dateien. Eingebaute Skills darf der Lernhelfer nutzen, andere, die
+  der Nutzer installieren müsste, nicht (Entscheidung des Nutzers).
   Das Reasoning-Level steht in `CLAUDE_EFFORT` und kommt in die Spalte `Modell`, damit das Format 1 bleibt.
 
 ### Ungeprüft
 
-- Ob Claude in Claude.ai seine Token ohne `explain-usage` sieht. Im Entwicklungschat vom
-  2026-12-27 standen sie weder im Kontext noch in Umgebungsvariablen oder Dateien.
 - Wie zuverlässig Claude die Nutzung zählt und wie lange „Speicher“ über GitHub dauert.
 
 - „Skript erstellen“ als Ganzes: Vorlage, Werkzeuge und der Ablauf stammen aus einem echten

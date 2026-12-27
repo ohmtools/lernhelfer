@@ -7,12 +7,13 @@
 In Claude Code kommen die Zahlen aus dem Transkript. Fähigkeiten, die dazwischen begonnen
 und geendet haben, sind dann nicht enthalten.
 
-In Claude.ai gibt es kein Transkript, "start" meldet das. Sieht Claude die Token des ganzen
-Chats selbst, gibt es sie "ende" mit, und das zieht ab, was schon gezählt ist:
+In Claude.ai gibt es kein Transkript, "start" meldet das. Dann braucht "ende" die Token des
+ganzen Chats, wie sie der eingebaute Skill explain-usage nennt, und zieht ab, was schon
+gezählt ist:
 
-    python3 nutzung.py ende "Üben" '{"neu": 41165, "gelesen": 386509, "ausgabe": 1101}'
+    python3 nutzung.py ende "Üben" '{"input":6,"cacheWrite":41159,"cacheRead":386509,"output":1101}'
 
-Was fehlt, steht auf "-", ohne Beginn alles. Das
+Fehlen sie oder der Beginn, stehen Modell und Token auf "-". Das
 Reasoning-Level kommt aus der Umgebung und ist "-", wenn das Modell keines hat.
 Gelesen werden nur Zeit, Modell und Tokenzahlen, nie Inhalte.
 """
@@ -54,7 +55,7 @@ def antworten(transkript):
 
 
 def zeile(modell, reasoning, summe):
-    tausend = {k: f"{summe[k] / 1000:.1f}" if k in summe else "-" for k in ("neu", "gelesen", "ausgabe")}
+    tausend = {k: f"{v / 1000:.1f}" for k, v in summe.items()}
     return (f"Modell: {modell} | Reasoning: {reasoning} | "
             f"Neu: {tausend['neu']} | Gelesen: {tausend['gelesen']} | Ausgabe: {tausend['ausgabe']}")
 
@@ -70,19 +71,19 @@ def ohne_transkript(befehl, name, token, reasoning, leer):
     if befehl == "start":
         merker["offen"].append(name)
         ablage.write_text(json.dumps(merker), encoding="utf-8")
-        return f"Beginn gemerkt | Reasoning: {reasoning} | Kein Transkript"
+        return f"Beginn gemerkt | Reasoning: {reasoning} | Kein Transkript, für das Ende die Token aus explain-usage mitgeben"
     try:
         stand = json.loads(token)
-        jetzt = {k: stand[k] + 0 for k in ("neu", "gelesen", "ausgabe") if k in stand}
-    except (ValueError, TypeError):
+        jetzt = {"neu": stand["input"] + stand["cacheWrite"], "gelesen": stand["cacheRead"], "ausgabe": stand["output"]}
+    except (ValueError, KeyError, TypeError):
         return leer
-    if not jetzt or name not in merker["offen"]:
+    if name not in merker["offen"]:
         return leer
     seither = {k: v - merker["gezählt"].get(k, 0) for k, v in jetzt.items()}
     if min(seither.values()) < 0:  # Die Messung hat neu begonnen.
         seither = jetzt
     merker["offen"].remove(name)
-    merker["gezählt"].update(jetzt)
+    merker["gezählt"] = jetzt
     ablage.write_text(json.dumps(merker), encoding="utf-8")
     return zeile("-", reasoning, seither)
 
