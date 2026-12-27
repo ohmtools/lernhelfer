@@ -169,7 +169,8 @@ Nicht ohne Rückfrage ändern:
   Teilaufgabe einen Ring in der Reihenfolge der Aufgabe, auch für richtige, bei
   mehr als 12 zuerst Ringe für Aufgaben oder Klausurabschnitte, die sich zu den
   einzelnen aufklappen, grün nur bei voller Punktzahl, rot unter der Hälfte, sonst
-  gelb (2026-12-27);
+  gelb, darüber die Gesamtpunktzahl als Balken mit Farbverlauf (rot bis 40 %, gelb
+  bis 80 %, dann grün), die deshalb nicht noch einmal im Text steht (2026-12-27);
   beim Antippen stehen Fehlerart und Rückmeldung darunter. Höchstens eine
   Fehlerart pro Ring, der Stift („nur Kleinigkeiten“) ist davon unabhängig.
   Bei Rechenfehlern steht der richtige Wert sofort da, bei Logikfehlern nur

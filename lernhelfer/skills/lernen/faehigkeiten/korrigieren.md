@@ -63,19 +63,22 @@ Fehler die eigentliche Ursache.
      Gruppiere Teilaufgaben nach Aufgaben, Aufgaben nach Abschnitten der Klausur, ohne
      Abschnitte nach Themen, so dass höchstens 12 Gruppen entstehen.
 
-   Antworte danach, ohne so ein Werkzeug stattdessen mit einer Tabelle (Teilaufgabe,
-   Punkte, Fehlerart, Rückmeldung, Nachlesen) vor derselben Nachricht:
+   Darüber zeigt sie die Gesamtpunktzahl als Balken, nenn sie im Text nicht noch einmal.
+   Antworte danach:
 
    ```text
-   **{aufgabe}: etwa {punkte} von {gesamt} Punkten.** Das ist eine Schätzung nach {massstab}. Tipp auf einen Ring, dann siehst du, was los ist.
+   Die Punkte sind eine Schätzung nach {massstab}. Tipp auf einen Ring, dann siehst du, was los ist.
 
    Verbessere deine Lösung selbst und schick sie mir noch einmal. Brauchst du einen genaueren Hinweis, frag einfach.
    ```
 
-   Ohne Fehler steht statt des zweiten Absatzes `Alles richtig.`
+   Ohne Fehler steht statt des zweiten Absatzes `Alles richtig.` Ohne so ein Werkzeug
+   zeig stattdessen eine Tabelle (Teilaufgabe, Punkte, Fehlerart, Rückmeldung, Nachlesen),
+   darunter `**Etwa {punkte} von {gesamt} Punkten.**` und die Nachricht ohne den Satz zum
+   Ring.
 5. **Verbessern:** Auf Nachfrage gib zu einem Teil den konkreten Hinweis. Jede neue
-   Fassung bewertest du ab Schritt 1 neu, mit neuen Ringen und
-   `jetzt etwa {punkte} von {gesamt} Punkten, vorher {vorher}`. Fehlende Teile
+   Fassung bewertest du ab Schritt 1 neu, mit neuen Ringen, und
+   beginnst die Nachricht mit `Vorher waren es etwa {vorher} Punkte.` Fehlende Teile
    behalten ihre Punkte, bei gebliebenen Fehlern wird der Hinweis konkret. Will er
    nicht weiter verbessern, geht es mit Schritt 6 weiter.
 6. **Ursachen:** Die Fehlerart sagt, was falsch ist, die Ursache, warum: Verständnis,

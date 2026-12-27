@@ -54,11 +54,11 @@ mit „/lernhelfer:verwalten Benutzererfahrung teilen“ als Datei bekommt.
   Expertenniveau. „Gib mir Aufgabe 2 von Blatt 3 mit anderen Zahlen“ geht ohne Rückfrage.
   Die Bloom-Leiter übt im Chat in sechs Stufen.
 - **Korrigieren:** Lösung tippen oder als Foto schicken. Claude schreibt zuerst ab, was es
-  gelesen hat, und schätzt dann die Punkte, mit einem Ring pro Teilaufgabe,
-  bei mehr als 12 zuerst nach Aufgaben oder Abschnitten gruppiert: antippen zeigt
-  Fehlerart, Rückmeldung und bei Fehlern die Stelle im Skript zum Nachlesen, ein Stift heißt, dass nur Kleinigkeiten fehlen. Jede neue
-  Fassung bekommt neue Punkte. Auf eine Frage zur Lösung („Wo liegt mein Fehler?“) gibt es
-  eine Antwort statt Punkten.
+  gelesen hat, und schätzt dann die Punkte, mit einem Balken für alle und einem Ring pro
+  Teilaufgabe, bei mehr als 12 zuerst nach Aufgaben oder Abschnitten gruppiert: antippen
+  zeigt Fehlerart, Rückmeldung und bei Fehlern die Stelle im Skript zum Nachlesen, ein Stift
+  heißt, dass nur Kleinigkeiten fehlen. Jede neue Fassung bekommt neue Punkte. Auf eine
+  Frage zur Lösung („Wo liegt mein Fehler?“) gibt es eine Antwort statt Punkten.
 - **Schwachstellen listen:** womit der Nutzer in einem Fach noch Schwierigkeiten hat.
 - **Skript erstellen:** „Erstelle ein Skript aus den Folien“ macht aus allen Unterlagen eines
   Fachs ein neues Skript: derselbe Stoff, aber neu geordnet und verständlicher erklärt, als

@@ -1,5 +1,8 @@
 <h2 class="sr-only">Bewertung der Lösung: Ringe mit Punkten und Fehlerart, Antippen zeigt die Rückmeldung</h2>
 <style>
+#gesamt { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+#balken { height: 8px; margin: 0 0 14px; border-radius: 4px; background: var(--bg-neutral); overflow: hidden; }
+#fuellung { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--fill-danger, var(--text-danger)) 40%, var(--fill-warning, var(--text-warning)) 60% 80%, var(--fill-success, var(--text-success)) 90%); }
 .ringe { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 4px; }
 .ringe button { display: flex; flex-direction: column; align-items: center; gap: 6px; height: auto; min-width: 0; padding: 10px 4px; border: 0; border-radius: var(--radius); background: transparent; }
 .ringe button[aria-expanded="true"] { background: var(--bg-neutral); }
@@ -16,6 +19,8 @@
 #nachlesen p { margin: 0; min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
 </style>
 <div style="padding-bottom: 12px; border-bottom: 0.5px solid var(--border-strong);">
+  <p id="gesamt"><span id="summe"></span><span id="prozent"></span></p>
+  <div id="balken" aria-hidden="true"><div id="fuellung"></div></div>
   <div id="gruppen" class="ringe"></div>
   <div id="stufe2">
     <p id="gruppentitel" class="titel"></p>
@@ -93,6 +98,12 @@ const legende = (icon, rolle, text) => {
   z.append(symbol(icon, rolle), text);
   $("legende").append(z);
 };
+const erreicht = summe(TEILE, "punkte"), moeglich = summe(TEILE, "von");
+const quote = moeglich ? Math.min(1, Math.max(0, erreicht / moeglich)) : 1;
+$("summe").textContent = `etwa ${zahl(erreicht)} von ${zahl(moeglich)} Punkten`;
+$("prozent").textContent = Math.floor(quote * 100 + 1e-9) + " %";
+$("fuellung").style.width = quote * 100 + "%";
+if (quote) $("fuellung").style.backgroundSize = 100 / quote + "% 100%";
 const GRUPPEN = [...new Set(TEILE.map(t => t.gruppe))].map(name => {
   const teile = TEILE.filter(t => t.gruppe === name);
   return { name, teile, punkte: summe(teile, "punkte"), von: summe(teile, "von") };
