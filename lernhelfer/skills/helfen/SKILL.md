@@ -128,7 +128,7 @@ den Unterlagen, sonst aus dem Web, und rechnet Ergebnisse mit Code nach.
   „/lernhelfer:verwalten Benutzererfahrung teilen“ gibt die Notizen als Datei zum Weitergeben.
 - **Was wird über meine Nutzung gezählt?** Nur im eingerichteten Projekt, in derselben Datei wie
   die Rückmeldungen: pro Monat, wie oft welche Fähigkeit begonnen und abgeschlossen wurde, in
-  welcher Variante, mit welchem Modell und wie vielen Token, dazu die Tage, an denen gelernt
-  wurde, und Anzahl und Größe der Dateien in der Datenquelle. Keine Fächer, Dateinamen oder
-  Inhalte. Nichts davon wird automatisch verschickt, es verlässt das Projekt nur, wenn man die
+  welcher Variante, mit welchem Modell, welchem Reasoning-Level und wie vielen Token, dazu die
+  Tage, an denen gelernt wurde, und Anzahl und Größe der Dateien in der Datenquelle.
+  Keine Fächer, Dateinamen oder Inhalte. Nichts davon wird automatisch verschickt, es verlässt das Projekt nur, wenn man die
   Datei selbst weitergibt. Wer das nicht will, schreibt „Zähl meine Nutzung nicht“.

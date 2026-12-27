@@ -20,7 +20,7 @@ die die Änderung betrifft, vollständig.
 | Thema | Datei |
 |---|---|
 | Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis, Nutzung zählen | `gemeinsam/grundlagen.md` |
-| Token einer Fähigkeit messen, aus dem Transkript des Chats | `gemeinsam/nutzung.py` |
+| Token einer Fähigkeit messen, aus dem Transkript des Chats, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
 | Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/ueben/` |
@@ -340,9 +340,11 @@ und frühere Folgen stehen im Verlauf dieser Datei
 
 ### Ungeprüft
 
-- Ob `nutzung.py` in Claude.ai ein Transkript findet (`testen.md`, Test 5). Das Plugin
+- `nutzung.py` fand in Claude.ai in einem Chat kein Transkript, die Token bleiben dort `-`
+  (2026-12-27, `testen.md`, Test 5). Offen ist, ob das immer so ist. Das Plugin
   „token-aufschluesselung“ des Nutzers nimmt dort den Skill `explain-usage`, der nur den ganzen
-  Chat misst. Wie zuverlässig Claude zählt und wie lange „Speicher“ über GitHub dauert.
+  Chat misst. Das Reasoning-Level steht in `CLAUDE_EFFORT` und kommt in die Spalte `Modell`,
+  damit das Format 1 bleibt. Wie zuverlässig Claude zählt und wie lange „Speicher“ über GitHub dauert.
 
 - „Skript erstellen“ als Ganzes: Vorlage, Werkzeuge und der Ablauf stammen aus einem echten
   Skript, die Anweisung selbst hat noch kein Chat benutzt (2026-12-23).

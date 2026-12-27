@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Misst die Token einer Fähigkeit aus dem Transkript des laufenden Chats.
 
-    python3 nutzung.py start "Üben"    merkt sich den Beginn
-    python3 nutzung.py ende "Üben"     gibt Modell und Token seit dem Beginn aus
+    python3 nutzung.py start "Üben"    merkt sich den Beginn, gibt das Reasoning-Level aus
+    python3 nutzung.py ende "Üben"     gibt Modell, Reasoning-Level und Token seit dem Beginn aus
 
 Fähigkeiten, die dazwischen begonnen und geendet haben, sind nicht enthalten.
-Gibt es kein Transkript oder keinen Beginn, steht überall "-". Gelesen werden nur
-Zeit, Modell und Tokenzahlen, nie Inhalte.
+Gibt es kein Transkript oder keinen Beginn, stehen Modell und Token auf "-". Das
+Reasoning-Level kommt aus der Umgebung und ist "-", wenn das Modell keines hat.
+Gelesen werden nur Zeit, Modell und Tokenzahlen, nie Inhalte.
 """
 import collections
 import json
@@ -51,9 +52,11 @@ def main():
     befehl, name = sys.argv[1:]
     transkript = sitzung()
     jetzt = datetime.now(timezone.utc).timestamp()
-    leer = "Modell: - | Neu: - | Gelesen: - | Ausgabe: -"
+    # Claude Code setzt die Variable für Bash-Befehle auf das gerade geltende Level.
+    reasoning = os.environ.get("CLAUDE_EFFORT") or "-"
+    leer = f"Modell: - | Reasoning: {reasoning} | Neu: - | Gelesen: - | Ausgabe: -"
     if not transkript:
-        print(leer)
+        print(f"Reasoning: {reasoning}" if befehl == "start" else leer)
         return
     ablage = pathlib.Path(tempfile.gettempdir()) / f"lernhelfer-nutzung-{transkript.stem}.json"
     try:
@@ -65,7 +68,7 @@ def main():
         # Der erste Beginn zählt ab dem Anfang des Chats, mit dem Laden des Skills.
         laeufe.append({"name": name, "von": jetzt if laeufe else 0, "bis": None})
         ablage.write_text(json.dumps(laeufe), encoding="utf-8")
-        print("Beginn gemerkt")
+        print(f"Beginn gemerkt | Reasoning: {reasoning}")
         return
 
     offen = [i for i, lauf in enumerate(laeufe) if lauf["name"] == name and lauf["bis"] is None]
@@ -89,8 +92,8 @@ def main():
         print(leer)
         return
     tausend = {k: f"{v / 1000:.1f}" for k, v in summe.items()}
-    print(f"Modell: {modelle.most_common(1)[0][0]} | Neu: {tausend['neu']} | "
-          f"Gelesen: {tausend['gelesen']} | Ausgabe: {tausend['ausgabe']}")
+    print(f"Modell: {modelle.most_common(1)[0][0]} | Reasoning: {reasoning} | "
+          f"Neu: {tausend['neu']} | Gelesen: {tausend['gelesen']} | Ausgabe: {tausend['ausgabe']}")
 
 
 if __name__ == "__main__":

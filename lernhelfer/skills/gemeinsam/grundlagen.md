@@ -272,7 +272,7 @@ format: 1
 
 | Monat | Fähigkeit | Variante | Modell | Begonnen | Fertig | Neu | Gelesen | Ausgabe |
 |---|---|---|---|---|---|---|---|---|
-| 2026-10 | Üben | Klausurniveau, Vorrat | Opus 5.6 | 3 | 2 | 310.4 | 4200.0 | 45.2 |
+| 2026-10 | Üben | Klausurniveau, Vorrat | Opus 5.6 (high) | 3 | 2 | 310.4 | 4200.0 | 45.2 |
 | 2026-10 | Indizieren | automatisch | Haiku 5.5 | 4 | 4 | 820.0 | 9100.5 | 96.3 |
 
 ## Nutzungstage
@@ -319,6 +319,9 @@ ein Abschnitt, leg ihn an.
   der Modus, bei Korrigieren `getippt`, `Foto` oder `PDF`, bei Skript erstellen `neu`,
   `weiter` oder `überarbeiten`, in einer automatischen Anweisung immer `automatisch`,
   sonst `-`. Steht sie oder das Modell erst später fest, ändere die Zeile am Ende.
+- **Modell:** Dahinter steht in Klammern das Reasoning-Level, das `nutzung.py` ausgibt
+  (z.B. `Opus 5.6 (high)`), bei `-` nur das Modell. Zeilen ohne Level lässt du stehen und
+  zählst sie nicht weiter, wenn du eines hast.
 - **Einmal pro Chat und Zeile:** Eine Rückkehr zählt nicht neu. Nachschlagen zählt nur
   beim ersten Mal im Chat. In die Datei schreibt es Beginn und Ende zusammen erst nach
   der Antwort, damit der Nutzer nicht wartet.
