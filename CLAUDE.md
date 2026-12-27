@@ -172,7 +172,8 @@ Nicht ohne Rückfrage ändern:
   gelb, darüber die Gesamtpunktzahl als Balken mit Farbverlauf (rot bis 40 %, gelb
   bis 80 %, dann grün), die deshalb nicht noch einmal im Text steht (2026-12-27);
   beim Antippen stehen Fehlerart und Rückmeldung darunter, der gewählte Ring ist
-  markiert und lässt sich nicht zuklappen. Höchstens eine
+  markiert und lässt sich nicht zuklappen. Oben rechts bleiben 104 × 48 px frei, dort legt
+  die App ihre Knöpfe über die Anzeige (Screenshot vom 2026-12-27). Höchstens eine
   Fehlerart pro Ring, der Stift („nur Kleinigkeiten“) ist davon unabhängig.
   Bei Rechenfehlern steht der richtige Wert sofort da, bei Logikfehlern nur
   ein Hinweis. Stellt der Nutzer zu seiner Lösung ausdrücklich eine Frage,
