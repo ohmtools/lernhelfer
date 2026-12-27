@@ -46,15 +46,16 @@ Fehler die eigentliche Ursache.
    ähnlichen Werkzeug, darin ersetzt du nur die Einträge in `TEILE`:
 
    ```js
-   { name: "b) Klammern", punkte: 2.5, von: 5, art: "rechnen", klein: false, text: "Bei −2(x − 3) hast du −2x − 6 geschrieben, richtig ist −2x + 6, denn minus mal minus ergibt plus (skript.pdf, S. 12)." },
+   { name: "b) Klammern", punkte: 2.5, von: 5, art: "rechnen", klein: false, text: "Bei −2(x − 3) hast du −2x − 6 geschrieben, richtig ist −2x + 6, denn minus mal minus ergibt plus (Blatt 3.pdf, Lösung S. 47).\nNachlesen: skript.pdf, Kap. 1.3, S. 12" },
    ```
 
    - `name`: Bezeichnung und ein Stichwort mit höchstens 12 Zeichen
    - `art`: Fehlerart (Abschnitt „Fehlerarten“), bei mehreren die teuerste, ohne
      Fehler leer
    - `klein`: `true`, wenn nur eine Kleinigkeit fehlt, z.B. die Einheit
-   - `text`: Rückmeldung in ein bis drei Sätzen, sonst `Alles richtig.` oder
-     `Nicht bearbeitet.` Weitere Fehler stehen nach `\n`. Formeln in Unicode,
+   - `text`: Rückmeldung in ein bis drei Sätzen, danach mit `\n` die Zeile `Nachlesen:`
+     (Abschnitt „Fehlerarten“), sonst `Alles richtig.` oder `Nicht bearbeitet.` Weitere
+     Fehler stehen nach `\n`, jeder mit seiner eigenen Zeile `Nachlesen:`. Formeln in Unicode,
      Anführungszeichen „ und “, nie `"`.
 
    Antworte danach, ohne so ein Werkzeug stattdessen mit einer Tabelle (Teilaufgabe,
@@ -102,15 +103,21 @@ Fehler die eigentliche Ursache.
 - **Hinweis:** welche Stelle nicht stimmt und woran man das merkt, ohne die Lösung zu
   verraten, z.B. `Du teilst durch 3,6. Überleg, ob die Zahl in km/h größer oder kleiner sein muss als in m/s.`
 - **Fundstelle:** die Seite der Musterlösung, nicht der Aufgabe, z.B.
-  `(Blatt 3.pdf, Lösung S. 47)`, denn die hat der Nutzer beim Verbessern offen. Bei
-  einer Regel kommt die Seite im Skript dazu.
+  `(Blatt 3.pdf, Lösung S. 47)`, denn die hat der Nutzer beim Verbessern offen.
+- **Nachlesen:** Zu jedem Fehler, gleich welcher Art, gehört die Stelle im Skript, die
+  erklärt, wie es richtig geht, mit Kapitel und Seite, z.B.
+  `Nachlesen: skript.pdf, Kap. 2.4, S. 31–32`. Die Musterlösung ersetzt sie nicht. Such sie
+  im Index oder im Text und sieh auf der Seite nach, ob sie den Schritt wirklich erklärt.
+  Gibt es kein Skript oder steht es nicht darin, nimm eine andere Unterlage, die es
+  erklärt, dann eine verlässliche Quelle aus dem Web. Findest du nichts, schreib
+  `Nachlesen: nichts gefunden`.
 
 ## Frage zur Lösung
 
 Hier gibt es keine Punkte und keine Ringe.
 
 1. Beantworte zuerst seine Frage. Danach kommt eine Zeile pro bearbeitetem Teil,
-   nachgerechnet, `richtig` oder Fehlerart mit Rückmeldung, und zuletzt
+   nachgerechnet, `richtig` oder Fehlerart mit Rückmeldung und `Nachlesen:`, und zuletzt
    `**Nächster Schritt:**` mit einem vagen Hinweis oder dem Teil, der zuerst zu
    verbessern ist.
 2. Hängt er weiter, gib den konkreten Hinweis. Hilft auch der nicht, rechne ihm den

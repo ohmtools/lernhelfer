@@ -314,14 +314,19 @@ ein Abschnitt, leg ihn an.
   bewertet), führ dasselbe mit `ende` statt `start` aus. Erhöh `Fertig` und zähl die
   ausgegebenen Tausend Token zu `Neu`, `Gelesen` und `Ausgabe` dazu. Bei `-` bleiben sie,
   wie sie sind. Hört der Nutzer vorher auf, bleibt es bei `Begonnen`.
+- **Kein Transkript:** Meldet das der Beginn (so in Claude.ai), ruf vor `ende` den Skill
+  `explain-usage` auf und gib den Wert von `tokens` in einfachen Anführungszeichen als
+  drittes Argument mit. Die Auswertung mit Diagramm, die der Skill dann verlangt, lässt du
+  weg, denn der Nutzer hat nicht danach gefragt. Gibt es den Skill nicht und bei
+  Nachschlagen entfällt das, die Token bleiben dann `-`.
 - **Zeile:** eine pro Monat, Fähigkeit, Variante und Modell. Die Variante ist bei Üben
   Niveau oder `Bloom-Leiter`, dazu `Vorrat`, wenn das Blatt daher kommt, bei Wiederholen
   der Modus, bei Korrigieren `getippt`, `Foto` oder `PDF`, bei Skript erstellen `neu`,
   `weiter` oder `überarbeiten`, in einer automatischen Anweisung immer `automatisch`,
   sonst `-`. Steht sie oder das Modell erst später fest, ändere die Zeile am Ende.
 - **Modell:** Dahinter steht in Klammern das Reasoning-Level, das `nutzung.py` ausgibt
-  (z.B. `Opus 5.6 (high)`), bei `-` nur das Modell. Zeilen ohne Level lässt du stehen und
-  zählst sie nicht weiter, wenn du eines hast.
+  (z.B. `Opus 5.6 (high)`), bei `-` nur das Modell. Gibt es kein Modell aus, nimm deines.
+  Zeilen ohne Level lässt du stehen und zählst sie nicht weiter, wenn du eines hast.
 - **Einmal pro Chat und Zeile:** Eine Rückkehr zählt nicht neu. Nachschlagen zählt nur
   beim ersten Mal im Chat. In die Datei schreibt es Beginn und Ende zusammen erst nach
   der Antwort, damit der Nutzer nicht wartet.

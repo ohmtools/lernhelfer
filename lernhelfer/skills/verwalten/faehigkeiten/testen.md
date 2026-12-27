@@ -53,13 +53,6 @@ geplante Anweisungen.
 4. **Suche im Index:** Nur mit einem indizierten Fach. Nimm drei Stichwörter, such sie mit
    `project_search` (`Index {modulname} {stichwort}`, `n: 3`) und vergleich mit dem ganzen
    Index (`project_read`). `ok`: Alle Zeilen wurden gefunden.
-   Notiere, ob `project_read` ihn im Chat oder als lokale Datei liefert, und seine Größe.
-5. **Token messen:** Führ `python3 {plugin}/skills/gemeinsam/nutzung.py start Testen` und
-   danach dasselbe mit `ende` aus. `ok`: Modell, Reasoning-Level und Zahlen stimmen
-   ungefähr mit dem Chat überein. Kommt irgendwo `-`, notiere, wo,
-   dazu `ls ~/.claude/projects/*`, ob `CLAUDE_EFFORT` und `CLAUDE_CODE_SESSION_ID` gesetzt sind
-   und ob es einen Skill `explain-usage` gibt, aber keine Inhalte aus dem
-   Transkript.
 
 ## Ergebnis
 

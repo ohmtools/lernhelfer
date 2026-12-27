@@ -20,7 +20,7 @@ die die Änderung betrifft, vollständig.
 | Thema | Datei |
 |---|---|
 | Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis, Nutzung zählen | `gemeinsam/grundlagen.md` |
-| Token einer Fähigkeit messen, aus dem Transkript des Chats, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
+| Token einer Fähigkeit messen, aus dem Transkript des Chats oder den Zahlen von `explain-usage`, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
 | Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/ueben/` |
@@ -175,7 +175,9 @@ Nicht ohne Rückfrage ändern:
   bekommt eine neue Punktzahl. Die Ursache schätzt Claude selbst ein,
   höchstens eine kurze Frage, wenn das nicht geht. Kein automatischer Wechsel
   zu Erlernen oder Wiederholen. Ablesen aus Diagrammen: Faustregel statt
-  Toleranz. Fundstelle ist die Seite der Lösung, nicht der Aufgabe. Bewusst
+  Toleranz. Fundstelle ist die Seite der Lösung, nicht der Aufgabe. Dazu bei
+  jedem Fehler `Nachlesen:` mit Kapitel und Seite im Skript, die Musterlösung
+  allein reicht nicht (2026-12-27). Bewusst
   ohne Regel: fehlerhafte oder unvollständige Musterlösungen, zweispaltige
   Lösungen, zwei Fassungen desselben Blatts (2026-12-18).
 - Wiederholen speichert den Fortschritt im Skript nicht, sondern nennt einen
@@ -306,8 +308,9 @@ und frühere Folgen stehen im Verlauf dieser Datei
   aller Projekte ohne ihr Projekt, `delete_trigger` löscht auch die Chats der
   Läufe. Startzeiten verschieben sich um einige Minuten.
 - `Write` entfernt Leerzeichen am Zeilenende.
-- Index (2026-12-18): `project_read` gibt einen Index mit 45 KB ganz im Chat aus.
-  Große Dateien sollen laut Werkzeug als lokale Datei kommen, ab wann, ist offen.
+- Index: `project_read` gibt ihn ganz im Chat aus, auch mit über 1000 Zeilen
+  (2026-12-27). Große Dateien sollen laut Werkzeug als lokale Datei kommen, ab wann,
+  ist offen.
   `project_search` mit `n: 3` liefert rund 10 KB und fand in zwei Versuchen alle
   Zeilen des Stichworts. `edits` nimmt höchstens 100 Blöcke pro Aufruf (Bericht
   aus der Nutzung).
@@ -338,13 +341,17 @@ und frühere Folgen stehen im Verlauf dieser Datei
   nachgestellten Transkripten richtig, auch verschachtelt und mit Unteragenten. `ls-tree -l`
   liefert Größen im Klon ohne Dateiinhalte nur, indem es alle Dateien nachlädt (`file://`).
 
+- Nutzung zählen in Claude.ai (2026-12-27): In zwei Chats gab es kein Transkript. Unter
+  `~/.claude/projects/` lagen höchstens Kopien langer Befehlsausgaben, unter einer anderen
+  ID als `CLAUDE_CODE_SESSION_ID`. Der Skill `explain-usage` nennt die Token des ganzen Chats,
+  ein zweiter Aufruf die gewachsene Summe. `nutzung.py` zählt daraus den Zuwachs seit der
+  letzten Messung, bei verschachtelten Fähigkeiten also ungenau. Der Aufruf kostet eine
+  zusätzliche Antwort und verlangt ein Diagramm, das weggelassen wird. Das Reasoning-Level
+  steht in `CLAUDE_EFFORT` und kommt in die Spalte `Modell`, damit das Format 1 bleibt.
+
 ### Ungeprüft
 
-- `nutzung.py` fand in Claude.ai in einem Chat kein Transkript, die Token bleiben dort `-`
-  (2026-12-27, `testen.md`, Test 5). Offen ist, ob das immer so ist. Das Plugin
-  „token-aufschluesselung“ des Nutzers nimmt dort den Skill `explain-usage`, der nur den ganzen
-  Chat misst. Das Reasoning-Level steht in `CLAUDE_EFFORT` und kommt in die Spalte `Modell`,
-  damit das Format 1 bleibt. Wie zuverlässig Claude zählt und wie lange „Speicher“ über GitHub dauert.
+- Wie zuverlässig Claude die Nutzung zählt und wie lange „Speicher“ über GitHub dauert.
 
 - „Skript erstellen“ als Ganzes: Vorlage, Werkzeuge und der Ablauf stammen aus einem echten
   Skript, die Anweisung selbst hat noch kein Chat benutzt (2026-12-23).
@@ -400,7 +407,8 @@ Projekt mit Datenquelle:
    verstehe den Spannungsteiler nicht“, „Frag mich zu Kapitel 3 ab“.
 5. „Mach mir ein Übungsblatt“ auf allen Niveaus und aus dem Vorrat (Deckblatt ohne
    `??`, Routineanteil wie in der Altklausur, Fundstellen, keine Hinweise).
-6. Foto einer fehlerhaften Lösung (Abschrift, Ringe, Seite der Lösung, Ursachen),
+6. Foto einer fehlerhaften Lösung (Abschrift, Ringe, Seite der Lösung, `Nachlesen:` mit
+   Kapitel und Seite bei jedem Fehler, Ursachen),
    dann eine neue Fassung, dann „Wo liegt mein Fehler?“ (keine Punkte).
 7. „Leg die Fächer aus dem Modulhandbuch an“ in einem Projekt ohne Fächer.
 8. „Erstelle ein Skript aus den Folien“ mit einem kleinen Fach (Überblick und Fragen vor

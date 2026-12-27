@@ -23,11 +23,15 @@ suchen würde.
 - **Oft sichern:** nach jeder Datei, in langen nach je 20 Seiten, zuerst den Index,
   dann `projekt:daten.xml`. Wird der Chat zusammengefasst, lies diese Fähigkeit neu
   und mach beim Stand in `projekt:daten.xml` weiter.
-- **Index nie neu abschreiben:** Liefert dein Werkzeug ihn als lokale Datei, ändere
-  eine Kopie in `arbeit:` mit `python3` und schreib sie mit `local_path`. Sonst ändere
-  Zeilen mit `edits` bei `project_write`, höchstens 100 Blöcke pro Aufruf,
-  nacheinander. Neue Zeilen hängst du mit einem einzigen Block an die letzte an.
-  Dasselbe gilt für `projekt:daten.xml`.
+- **Index nie neu abschreiben:** `project_read` gibt ihn meist direkt im Chat aus, auch
+  mit über 1000 Zeilen. Ändere ihn dann mit `edits` bei `project_write`, höchstens 100
+  Blöcke pro Aufruf, nacheinander. Neue Zeilen formulierst du gleich im Block, nie vorher
+  in einer Datei in `arbeit:`, denn von dort lassen sie sich nicht anhängen und du
+  müsstest sie abschreiben. Häng sie mit einem Block an die letzte Zeile an, bei vielen
+  höchstens etwa 200 pro Aufruf, der nächste Block an die letzte neue. Such nicht nach dem
+  Sitzungsprotokoll, um an den Text zu kommen. Nur wenn das Werkzeug eine lokale Datei
+  nennt, ändere eine Kopie davon in `arbeit:` mit `python3` und schreib sie mit
+  `local_path`. Dasselbe gilt für `projekt:daten.xml`.
 
 ## Ablauf
 

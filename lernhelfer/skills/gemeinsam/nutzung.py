@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Misst die Token einer Fähigkeit aus dem Transkript des laufenden Chats.
+"""Misst die Token einer Fähigkeit im laufenden Chat.
 
     python3 nutzung.py start "Üben"    merkt sich den Beginn, gibt das Reasoning-Level aus
     python3 nutzung.py ende "Üben"     gibt Modell, Reasoning-Level und Token seit dem Beginn aus
 
-Fähigkeiten, die dazwischen begonnen und geendet haben, sind nicht enthalten.
-Gibt es kein Transkript oder keinen Beginn, stehen Modell und Token auf "-". Das
+In Claude Code kommen die Zahlen aus dem Transkript. Fähigkeiten, die dazwischen begonnen
+und geendet haben, sind dann nicht enthalten.
+
+In Claude.ai gibt es kein Transkript, "start" meldet das. Dann braucht "ende" die Token des
+ganzen Chats, wie sie der Skill explain-usage nennt, und zieht ab, was schon gezählt ist:
+
+    python3 nutzung.py ende "Üben" '{"input":6,"cacheWrite":41159,"cacheRead":386509,"output":1101}'
+
+Fehlen sie oder der Beginn, stehen Modell und Token auf "-". Das
 Reasoning-Level kommt aus der Umgebung und ist "-", wenn das Modell keines hat.
 Gelesen werden nur Zeit, Modell und Tokenzahlen, nie Inhalte.
 """
@@ -46,17 +53,52 @@ def antworten(transkript):
     return gefunden.values()
 
 
+def zeile(modell, reasoning, summe):
+    tausend = {k: f"{v / 1000:.1f}" for k, v in summe.items()}
+    return (f"Modell: {modell} | Reasoning: {reasoning} | "
+            f"Neu: {tausend['neu']} | Gelesen: {tausend['gelesen']} | Ausgabe: {tausend['ausgabe']}")
+
+
+def ohne_transkript(befehl, name, token, reasoning, leer):
+    """Zählt mit dem Stand des ganzen Chats statt mit einzelnen Antworten."""
+    kennung = os.environ.get("CLAUDE_CODE_SESSION_ID") or "chat"
+    ablage = pathlib.Path(tempfile.gettempdir()) / f"lernhelfer-nutzung-stand-{kennung}.json"
+    try:
+        merker = json.loads(ablage.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        merker = {"offen": [], "gezählt": {"neu": 0, "gelesen": 0, "ausgabe": 0}}
+    if befehl == "start":
+        merker["offen"].append(name)
+        ablage.write_text(json.dumps(merker), encoding="utf-8")
+        return f"Beginn gemerkt | Reasoning: {reasoning} | Kein Transkript, für das Ende die Token aus explain-usage mitgeben"
+    try:
+        stand = json.loads(token)
+        stand = stand.get("tokens", stand)
+        jetzt = {"neu": stand["input"] + stand["cacheWrite"], "gelesen": stand["cacheRead"], "ausgabe": stand["output"]}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return leer
+    if name not in merker["offen"]:
+        return leer
+    seither = {k: jetzt[k] - merker["gezählt"][k] for k in jetzt}
+    if min(seither.values()) < 0:  # Die Messung hat neu begonnen.
+        seither = jetzt
+    merker["offen"].remove(name)
+    merker["gezählt"] = jetzt
+    ablage.write_text(json.dumps(merker), encoding="utf-8")
+    return zeile("-", reasoning, seither)
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("start", "ende"):
+    if len(sys.argv) not in (3, 4) or sys.argv[1] not in ("start", "ende"):
         sys.exit(__doc__)
-    befehl, name = sys.argv[1:]
+    befehl, name = sys.argv[1:3]
     transkript = sitzung()
     jetzt = datetime.now(timezone.utc).timestamp()
     # Claude Code setzt die Variable für Bash-Befehle auf das gerade geltende Level.
     reasoning = os.environ.get("CLAUDE_EFFORT") or "-"
     leer = f"Modell: - | Reasoning: {reasoning} | Neu: - | Gelesen: - | Ausgabe: -"
     if not transkript:
-        print(f"Reasoning: {reasoning}" if befehl == "start" else leer)
+        print(ohne_transkript(befehl, name, sys.argv[3] if len(sys.argv) == 4 else None, reasoning, leer))
         return
     ablage = pathlib.Path(tempfile.gettempdir()) / f"lernhelfer-nutzung-{transkript.stem}.json"
     try:
@@ -91,9 +133,7 @@ def main():
     if not modelle:
         print(leer)
         return
-    tausend = {k: f"{v / 1000:.1f}" for k, v in summe.items()}
-    print(f"Modell: {modelle.most_common(1)[0][0]} | Reasoning: {reasoning} | "
-          f"Neu: {tausend['neu']} | Gelesen: {tausend['gelesen']} | Ausgabe: {tausend['ausgabe']}")
+    print(zeile(modelle.most_common(1)[0][0], reasoning, summe))
 
 
 if __name__ == "__main__":
