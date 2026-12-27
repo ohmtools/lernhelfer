@@ -41,7 +41,9 @@ Fehler die eigentliche Ursache.
    grundlegend verändert (z.B. Trioden- statt Sättigungsbereich).
 
    Bilde einen Teil pro Teilaufgabe, ohne Teilaufgaben pro Kriterium, in der
-   Reihenfolge der Aufgabe, auch für richtige und nicht bearbeitete. Zeig sie als
+   Reihenfolge der Aufgabe, auch für richtige und nicht bearbeitete. Bei mehr als 12
+   Teilen fass sie zur nächstgrößeren Einheit zusammen, die höchstens 12 ergibt:
+   Teilaufgaben zu Aufgaben, sonst Aufgaben zu Abschnitten der Klausur. Zeig sie als
    Ringe: `skill:vorlagen/korrigieren/auswertung.html` mit `show_widget` oder einem
    ähnlichen Werkzeug, darin ersetzt du nur die Einträge in `TEILE`:
 
@@ -57,6 +59,12 @@ Fehler die eigentliche Ursache.
      (Abschnitt „Fehlerarten“), sonst `Alles richtig.` oder `Nicht bearbeitet.` Weitere
      Fehler stehen nach `\n`, jeder mit seiner eigenen Zeile `Nachlesen:`. Formeln in Unicode,
      Anführungszeichen „ und “, nie `"`.
+
+   Bewertet wird auch dann jede Teilaufgabe. Ein zusammengefasster Teil heißt wie seine
+   Einheit (`A3 Brücke`, `Teil B`) und zählt ihre Punkte zusammen. `klein` gilt nur, wenn
+   in ihm nichts als Kleinigkeiten fehlen. In `text` steht pro Teilaufgabe mit Fehler ein
+   Absatz, der mit ihrer Nummer beginnt (`3b) …`), dazwischen `\n\n`, nicht bearbeitete
+   nur mit Nummer, richtige gar nicht.
 
    Antworte danach, ohne so ein Werkzeug stattdessen mit einer Tabelle (Teilaufgabe,
    Punkte, Fehlerart, Rückmeldung) vor derselben Nachricht:

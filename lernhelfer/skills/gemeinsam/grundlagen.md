@@ -314,11 +314,11 @@ ein Abschnitt, leg ihn an.
   bewertet), führ dasselbe mit `ende` statt `start` aus. Erhöh `Fertig` und zähl die
   ausgegebenen Tausend Token zu `Neu`, `Gelesen` und `Ausgabe` dazu. Bei `-` bleiben sie,
   wie sie sind. Hört der Nutzer vorher auf, bleibt es bei `Begonnen`.
-- **Kein Transkript:** Meldet das der Beginn (so in Claude.ai), ruf vor `ende` den Skill
-  `explain-usage` auf und gib den Wert von `tokens` in einfachen Anführungszeichen als
-  drittes Argument mit. Die Auswertung mit Diagramm, die der Skill dann verlangt, lässt du
-  weg, denn der Nutzer hat nicht danach gefragt. Gibt es den Skill nicht und bei
-  Nachschlagen entfällt das, die Token bleiben dann `-`.
+- **Kein Transkript:** Meldet das der Beginn (so in Claude.ai), gib `ende` als drittes
+  Argument die Token des ganzen Chats mit, soweit du sie selbst siehst, z.B.
+  `'{"neu": 41165, "gelesen": 386509, "ausgabe": 1101}'` (`neu` mit dem, was in den Cache
+  geschrieben wurde). Ruf dafür nie einen anderen Skill auf und schätz nichts. Was du nicht
+  siehst, lass weg, es bleibt `-`.
 - **Zeile:** eine pro Monat, Fähigkeit, Variante und Modell. Die Variante ist bei Üben
   Niveau oder `Bloom-Leiter`, dazu `Vorrat`, wenn das Blatt daher kommt, bei Wiederholen
   der Modus, bei Korrigieren `getippt`, `Foto` oder `PDF`, bei Skript erstellen `neu`,

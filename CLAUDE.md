@@ -20,7 +20,7 @@ die die Änderung betrifft, vollständig.
 | Thema | Datei |
 |---|---|
 | Gemeinsam für `lernen` und `verwalten`: Pfade, Betriebsart, Nachrichten, Abbruch, Formate, Module, Datenquelle, Gedächtnis, Nutzung zählen | `gemeinsam/grundlagen.md` |
-| Token einer Fähigkeit messen, aus dem Transkript des Chats oder den Zahlen von `explain-usage`, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
+| Token einer Fähigkeit messen, aus dem Transkript des Chats oder aus Zahlen, die Claude selbst sieht, dazu das Reasoning-Level | `gemeinsam/nutzung.py` |
 | Lernen: Fähigkeiten und Wechsel, Modul, Dateiprüfung, PDF-Dateien, Probleme pflegen, Regeln der Lernmodi | `lernen/SKILL.md` |
 | Nachschlagen, Lernmodi, Schwachstellen; Vorrat und Bloom-Leiter als Teile von Üben (`ueben-vorrat.md`, `ueben-bloom-leiter.md`) | `lernen/faehigkeiten/` |
 | Übungsblatt-Vorlage (Klasse, Farben, `ANLEITUNG.md` mit Teilen `ANLEITUNG-*.md`, `build.sh`) | `lernen/vorlagen/ueben/` |
@@ -166,7 +166,8 @@ Nicht ohne Rückfrage ändern:
 - Korrigieren: erst eine wörtliche Abschrift einer angehängten Lösung, auch
   mit den Fehlern. Auch Fehler der Arbeitsweise (Flüchtigkeit, Zeitdruck)
   kommen in `probleme.md`. Zu Üben wechselt es nie. Die Bewertung zeigt pro
-  Teilaufgabe einen Ring in der Reihenfolge der Aufgabe, auch für richtige;
+  Teilaufgabe einen Ring in der Reihenfolge der Aufgabe, auch für richtige, bei
+  mehr als 12 zusammengefasst pro Aufgabe oder Klausurabschnitt (2026-12-27);
   beim Antippen stehen Fehlerart und Rückmeldung darunter. Höchstens eine
   Fehlerart pro Ring, der Stift („nur Kleinigkeiten“) ist davon unabhängig.
   Bei Rechenfehlern steht der richtige Wert sofort da, bei Logikfehlern nur
@@ -343,14 +344,16 @@ und frühere Folgen stehen im Verlauf dieser Datei
 
 - Nutzung zählen in Claude.ai (2026-12-27): In zwei Chats gab es kein Transkript. Unter
   `~/.claude/projects/` lagen höchstens Kopien langer Befehlsausgaben, unter einer anderen
-  ID als `CLAUDE_CODE_SESSION_ID`. Der Skill `explain-usage` nennt die Token des ganzen Chats,
-  ein zweiter Aufruf die gewachsene Summe. `nutzung.py` zählt daraus den Zuwachs seit der
-  letzten Messung, bei verschachtelten Fähigkeiten also ungenau. Der Aufruf kostet eine
-  zusätzliche Antwort und verlangt ein Diagramm, das weggelassen wird. Das Reasoning-Level
-  steht in `CLAUDE_EFFORT` und kommt in die Spalte `Modell`, damit das Format 1 bleibt.
+  ID als `CLAUDE_CODE_SESSION_ID`. Der Skill `explain-usage` nennt die Token des ganzen Chats
+  und bei jedem Aufruf die gewachsene Summe, der Lernhelfer ruft ihn aber nicht auf
+  (Entscheidung des Nutzers): Claude gibt `nutzung.py` nur mit, was es selbst sieht. Gezählt
+  wird der Zuwachs seit der letzten Messung, bei verschachtelten Fähigkeiten also ungenau.
+  Das Reasoning-Level steht in `CLAUDE_EFFORT` und kommt in die Spalte `Modell`, damit das Format 1 bleibt.
 
 ### Ungeprüft
 
+- Ob Claude in Claude.ai seine Token ohne `explain-usage` sieht. Im Entwicklungschat vom
+  2026-12-27 standen sie weder im Kontext noch in Umgebungsvariablen oder Dateien.
 - Wie zuverlässig Claude die Nutzung zählt und wie lange „Speicher“ über GitHub dauert.
 
 - „Skript erstellen“ als Ganzes: Vorlage, Werkzeuge und der Ablauf stammen aus einem echten
@@ -408,7 +411,8 @@ Projekt mit Datenquelle:
 5. „Mach mir ein Übungsblatt“ auf allen Niveaus und aus dem Vorrat (Deckblatt ohne
    `??`, Routineanteil wie in der Altklausur, Fundstellen, keine Hinweise).
 6. Foto einer fehlerhaften Lösung (Abschrift, Ringe, Seite der Lösung, `Nachlesen:` mit
-   Kapitel und Seite bei jedem Fehler, Ursachen),
+   Kapitel und Seite bei jedem Fehler, Ursachen), auch eine ganze Klausur mit mehr als 12
+   Teilaufgaben (Ringe zusammengefasst),
    dann eine neue Fassung, dann „Wo liegt mein Fehler?“ (keine Punkte).
 7. „Leg die Fächer aus dem Modulhandbuch an“ in einem Projekt ohne Fächer.
 8. „Erstelle ein Skript aus den Folien“ mit einem kleinen Fach (Überblick und Fragen vor
