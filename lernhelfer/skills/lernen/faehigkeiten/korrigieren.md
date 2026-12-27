@@ -41,33 +41,30 @@ Fehler die eigentliche Ursache.
    grundlegend verändert (z.B. Trioden- statt Sättigungsbereich).
 
    Bilde einen Teil pro Teilaufgabe, ohne Teilaufgaben pro Kriterium, in der
-   Reihenfolge der Aufgabe, auch für richtige und nicht bearbeitete. Bei mehr als 12
-   Teilen fass sie zur nächstgrößeren Einheit zusammen, die höchstens 12 ergibt:
-   Teilaufgaben zu Aufgaben, sonst Aufgaben zu Abschnitten der Klausur. Zeig sie als
+   Reihenfolge der Aufgabe, auch für richtige und nicht bearbeitete. Zeig sie als
    Ringe: `skill:vorlagen/korrigieren/auswertung.html` mit `show_widget` oder einem
    ähnlichen Werkzeug, darin ersetzt du nur die Einträge in `TEILE`:
 
    ```js
-   { name: "b) Klammern", punkte: 2.5, von: 5, art: "rechnen", klein: false, text: "Bei −2(x − 3) hast du −2x − 6 geschrieben, richtig ist −2x + 6, denn minus mal minus ergibt plus (Blatt 3.pdf, Lösung S. 47).\nNachlesen: skript.pdf, Kap. 1.3, S. 12" },
+   { name: "b) Klammern", punkte: 2.5, von: 5, art: "rechnen", klein: false, text: "Bei −2(x − 3) hast du −2x − 6 geschrieben, richtig ist −2x + 6, denn minus mal minus ergibt plus (Blatt 3.pdf, Lösung S. 47).", nachlesen: "skript.pdf, Kap. 1.3, S. 12" },
    ```
 
    - `name`: Bezeichnung und ein Stichwort mit höchstens 12 Zeichen
    - `art`: Fehlerart (Abschnitt „Fehlerarten“), bei mehreren die teuerste, ohne
      Fehler leer
    - `klein`: `true`, wenn nur eine Kleinigkeit fehlt, z.B. die Einheit
-   - `text`: Rückmeldung in ein bis drei Sätzen, danach mit `\n` die Zeile `Nachlesen:`
-     (Abschnitt „Fehlerarten“), sonst `Alles richtig.` oder `Nicht bearbeitet.` Weitere
-     Fehler stehen nach `\n`, jeder mit seiner eigenen Zeile `Nachlesen:`. Formeln in Unicode,
+   - `text`: Rückmeldung in ein bis drei Sätzen, sonst `Alles richtig.` oder
+     `Nicht bearbeitet.` Weitere Fehler stehen nach `\n`. Formeln in Unicode,
      Anführungszeichen „ und “, nie `"`.
-
-   Bewertet wird auch dann jede Teilaufgabe. Ein zusammengefasster Teil heißt wie seine
-   Einheit (`A3 Brücke`, `Teil B`) und zählt ihre Punkte zusammen. `klein` gilt nur, wenn
-   in ihm nichts als Kleinigkeiten fehlen. In `text` steht pro Teilaufgabe mit Fehler ein
-   Absatz, der mit ihrer Nummer beginnt (`3b) …`), dazwischen `\n\n`, nicht bearbeitete
-   nur mit Nummer, richtige gar nicht.
+   - `nachlesen`: die Stelle zum Nachlesen (Abschnitt „Fehlerarten“), ohne Fehler leer,
+     bei mehreren Fehlern eine pro Zeile mit `\n`
+   - `gruppe`: nur bei mehr als 12 Teilen, dann bei jedem, z.B. `gruppe: "A3 Brücke"`. Die
+     Anzeige bildet daraus Ringe zum Aufklappen und zählt die Punkte selbst zusammen.
+     Gruppiere Teilaufgaben nach Aufgaben, Aufgaben nach Abschnitten der Klausur, ohne
+     Abschnitte nach Themen, so dass höchstens 12 Gruppen entstehen.
 
    Antworte danach, ohne so ein Werkzeug stattdessen mit einer Tabelle (Teilaufgabe,
-   Punkte, Fehlerart, Rückmeldung) vor derselben Nachricht:
+   Punkte, Fehlerart, Rückmeldung, Nachlesen) vor derselben Nachricht:
 
    ```text
    **{aufgabe}: etwa {punkte} von {gesamt} Punkten.** Das ist eine Schätzung nach {massstab}. Tipp auf einen Ring, dann siehst du, was los ist.
@@ -113,19 +110,20 @@ Fehler die eigentliche Ursache.
 - **Fundstelle:** die Seite der Musterlösung, nicht der Aufgabe, z.B.
   `(Blatt 3.pdf, Lösung S. 47)`, denn die hat der Nutzer beim Verbessern offen.
 - **Nachlesen:** Zu jedem Fehler, gleich welcher Art, gehört die Stelle im Skript, die
-  erklärt, wie es richtig geht, mit Kapitel und Seite, z.B.
-  `Nachlesen: skript.pdf, Kap. 2.4, S. 31–32`. Die Musterlösung ersetzt sie nicht. Such sie
-  im Index oder im Text und sieh auf der Seite nach, ob sie den Schritt wirklich erklärt.
+  erklärt, wie es richtig geht, mit Kapitel und Seite, z.B. `skript.pdf, Kap. 2.4, S. 31–32`.
+  Im Text einer Antwort steht sie in einer eigenen Zeile, die mit `**Nachlesen:**` beginnt.
+  Die Musterlösung ersetzt sie nicht. Such sie im Index oder im Text und sieh auf der Seite
+  nach, ob sie den Schritt wirklich erklärt.
   Gibt es kein Skript oder steht es nicht darin, nimm eine andere Unterlage, die es
   erklärt, dann eine verlässliche Quelle aus dem Web. Findest du nichts, schreib
-  `Nachlesen: nichts gefunden`.
+  `nichts gefunden`.
 
 ## Frage zur Lösung
 
 Hier gibt es keine Punkte und keine Ringe.
 
 1. Beantworte zuerst seine Frage. Danach kommt eine Zeile pro bearbeitetem Teil,
-   nachgerechnet, `richtig` oder Fehlerart mit Rückmeldung und `Nachlesen:`, und zuletzt
+   nachgerechnet, `richtig` oder Fehlerart mit Rückmeldung und `**Nachlesen:**`, und zuletzt
    `**Nächster Schritt:**` mit einem vagen Hinweis oder dem Teil, der zuerst zu
    verbessern ist.
 2. Hängt er weiter, gib den konkreten Hinweis. Hilft auch der nicht, rechne ihm den

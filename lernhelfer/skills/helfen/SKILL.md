@@ -55,7 +55,7 @@ mit „/lernhelfer:verwalten Benutzererfahrung teilen“ als Datei bekommt.
   Die Bloom-Leiter übt im Chat in sechs Stufen.
 - **Korrigieren:** Lösung tippen oder als Foto schicken. Claude schreibt zuerst ab, was es
   gelesen hat, und schätzt dann die Punkte, mit einem Ring pro Teilaufgabe,
-  bei mehr als 12 pro Aufgabe oder Abschnitt der Klausur: antippen zeigt
+  bei mehr als 12 zuerst nach Aufgaben oder Abschnitten gruppiert: antippen zeigt
   Fehlerart, Rückmeldung und bei Fehlern die Stelle im Skript zum Nachlesen, ein Stift heißt, dass nur Kleinigkeiten fehlen. Jede neue
   Fassung bekommt neue Punkte. Auf eine Frage zur Lösung („Wo liegt mein Fehler?“) gibt es
   eine Antwort statt Punkten.

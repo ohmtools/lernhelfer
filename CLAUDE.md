@@ -167,7 +167,8 @@ Nicht ohne Rückfrage ändern:
   mit den Fehlern. Auch Fehler der Arbeitsweise (Flüchtigkeit, Zeitdruck)
   kommen in `probleme.md`. Zu Üben wechselt es nie. Die Bewertung zeigt pro
   Teilaufgabe einen Ring in der Reihenfolge der Aufgabe, auch für richtige, bei
-  mehr als 12 zusammengefasst pro Aufgabe oder Klausurabschnitt (2026-12-27);
+  mehr als 12 zuerst Ringe für Aufgaben oder Klausurabschnitte, die sich zu den
+  einzelnen aufklappen (2026-12-27);
   beim Antippen stehen Fehlerart und Rückmeldung darunter. Höchstens eine
   Fehlerart pro Ring, der Stift („nur Kleinigkeiten“) ist davon unabhängig.
   Bei Rechenfehlern steht der richtige Wert sofort da, bei Logikfehlern nur
@@ -412,7 +413,7 @@ Projekt mit Datenquelle:
    `??`, Routineanteil wie in der Altklausur, Fundstellen, keine Hinweise).
 6. Foto einer fehlerhaften Lösung (Abschrift, Ringe, Seite der Lösung, `Nachlesen:` mit
    Kapitel und Seite bei jedem Fehler, Ursachen), auch eine ganze Klausur mit mehr als 12
-   Teilaufgaben (Ringe zusammengefasst),
+   Teilaufgaben (Ringe gruppiert, aufklappbar),
    dann eine neue Fassung, dann „Wo liegt mein Fehler?“ (keine Punkte).
 7. „Leg die Fächer aus dem Modulhandbuch an“ in einem Projekt ohne Fächer.
 8. „Erstelle ein Skript aus den Folien“ mit einem kleinen Fach (Überblick und Fragen vor
