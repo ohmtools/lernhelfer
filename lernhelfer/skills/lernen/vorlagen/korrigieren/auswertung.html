@@ -68,7 +68,7 @@ const symbol = (icon, rolle) => {
 };
 const ringKnopf = (t, ziel) => {
   const anteil = t.von ? Math.min(1, Math.max(0, t.punkte / t.von)) : 1;
-  const rolle = anteil >= 0.8 ? "success" : anteil >= 0.5 ? "warning" : "danger";
+  const rolle = anteil >= 1 ? "success" : anteil >= 0.5 ? "warning" : "danger";
   const art = ARTEN[t.art];
   const punkte = zahl(t.punkte) + "/" + zahl(t.von);
   const knopf = neu("button");

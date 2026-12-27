@@ -168,7 +168,8 @@ Nicht ohne Rückfrage ändern:
   kommen in `probleme.md`. Zu Üben wechselt es nie. Die Bewertung zeigt pro
   Teilaufgabe einen Ring in der Reihenfolge der Aufgabe, auch für richtige, bei
   mehr als 12 zuerst Ringe für Aufgaben oder Klausurabschnitte, die sich zu den
-  einzelnen aufklappen (2026-12-27);
+  einzelnen aufklappen, grün nur bei voller Punktzahl, rot unter der Hälfte, sonst
+  gelb (2026-12-27);
   beim Antippen stehen Fehlerart und Rückmeldung darunter. Höchstens eine
   Fehlerart pro Ring, der Stift („nur Kleinigkeiten“) ist davon unabhängig.
   Bei Rechenfehlern steht der richtige Wert sofort da, bei Logikfehlern nur
