@@ -5,7 +5,8 @@
 #fuellung { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--fill-danger, var(--text-danger)) 40%, var(--fill-warning, var(--text-warning)) 60% 80%, var(--fill-success, var(--text-success)) 90%); }
 .ringe { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 4px; }
 .ringe button { display: flex; flex-direction: column; align-items: center; gap: 6px; height: auto; min-width: 0; padding: 10px 4px; border: 0; border-radius: var(--radius); background: transparent; }
-.ringe button[aria-expanded="true"] { background: var(--bg-neutral); }
+.ringe button[aria-pressed="true"] { background: var(--bg-neutral); box-shadow: inset 0 0 0 2px var(--text-accent); }
+.ringe button[aria-pressed="true"] .name { font-weight: 500; color: var(--text-accent); }
 .ring { position: relative; width: 52px; height: 52px; }
 .zahl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); line-height: 1.15; text-align: center; white-space: pre-line; color: var(--text-primary); }
 .name { max-width: 100%; font-size: 13px; line-height: 1.3; color: var(--text-secondary); overflow-wrap: anywhere; white-space: normal; }
@@ -92,7 +93,7 @@ const ringKnopf = (t, ziel) => {
 };
 const summe = (liste, feld) => liste.reduce((n, t) => n + t[feld], 0);
 const schlechtester = liste => liste.reduce((a, b) => b.von - b.punkte > a.von - a.punkte ? b : a);
-const markieren = (knoepfe, liste, wahl) => knoepfe.forEach((k, i) => k.setAttribute("aria-expanded", liste[i] === wahl));
+const markieren = (knoepfe, liste, wahl) => knoepfe.forEach((k, i) => k.setAttribute("aria-pressed", liste[i] === wahl));
 const legende = (icon, rolle, text) => {
   const z = neu("span");
   z.append(symbol(icon, rolle), text);
@@ -108,12 +109,9 @@ const GRUPPEN = [...new Set(TEILE.map(t => t.gruppe))].map(name => {
   const teile = TEILE.filter(t => t.gruppe === name);
   return { name, teile, punkte: summe(teile, "punkte"), von: summe(teile, "von") };
 });
-let gruppe = null, teil = null, teilKnoepfe = [], gruppenKnoepfe = [];
+let gruppe = null, teilKnoepfe = [], gruppenKnoepfe = [];
 const teilZeigen = t => {
-  teil = t;
   markieren(teilKnoepfe, gruppe.teile, t);
-  zeigen("stufe3", t);
-  if (!t) return;
   $("titel").textContent = t.name + (ARTEN[t.art] ? " · " + ARTEN[t.art][0] : "");
   $("text").textContent = t.text;
   $("stelle").textContent = t.nachlesen || "";
@@ -124,27 +122,23 @@ const teilZeigen = t => {
 const gruppeZeigen = g => {
   gruppe = g;
   markieren(gruppenKnoepfe, GRUPPEN, g);
-  zeigen("stufe2", g);
-  zeigen("stufe3", g);
-  if (!g) return;
   $("gruppentitel").textContent = g.name || "";
   teilKnoepfe = g.teile.map(t => {
     const k = ringKnopf(t, "stufe3");
-    k.onclick = () => teilZeigen(teil === t ? null : t);
+    k.onclick = () => teilZeigen(t);
     return k;
   });
   $("teile").replaceChildren(...teilKnoepfe);
   $("legende").replaceChildren();
   Object.keys(ARTEN).filter(a => g.teile.some(t => t.art === a)).forEach(a => legende(ARTEN[a][1], "accent", ARTEN[a][0]));
   if (g.teile.some(t => t.klein)) legende("ti-pencil", "warning", "Passt, nur Kleinigkeiten");
-  const s = schlechtester(g.teile);
-  teilZeigen(s.punkte < s.von ? s : null);
+  teilZeigen(schlechtester(g.teile));
 };
 if (GRUPPEN.length > 1) {
   $("stufe2").className = "stufe";
   gruppenKnoepfe = GRUPPEN.map(g => {
     const k = ringKnopf(g, "stufe2");
-    k.onclick = () => gruppeZeigen(gruppe === g ? null : g);
+    k.onclick = () => gruppeZeigen(g);
     return k;
   });
   $("gruppen").append(...gruppenKnoepfe);
