@@ -6,7 +6,8 @@ Prüfer.
 
 ## Selbst prüfen
 
-1. **`pruefen.py`** und `rechnen.py`. Sieh dir jede Verdachtsstelle an. Rechtschreibung:
+1. **`pruefen.py`** und `rechnen.py`. Sieh dir jede Verdachtsstelle an, Kollisionen in
+   Bildern vergrößert. Rechtschreibung:
    `pip install --break-system-packages spylls`, `npm pack dictionary-de`, entpacken und
    `--woerter {ordner}/package`. Übrig bleiben nur Fachwörter.
 2. **Abbildungen:** Lass alle Bögen von `abbildungen.py` erzeugen und sieh jeden an. Hier
@@ -15,10 +16,15 @@ Prüfer.
    Bild benennen. Diagramme mit Zahlen vergleichst du an mehreren Punkten mit dem Original.
 3. **Seiten:** alle als Bild. Fast leere Seiten, einzelne Zeilen am Rand, Bild und Text
    getrennt.
-4. **Abgleich:** Der Stoff jeder Seite der Unterlagen steht in `stand.md`. Formelzeichen und Begriffe,
-   die dort anders heißen als im Skript, stehen im Anhang.
-5. **Aufgaben:** Lös jede nur aus der Angabe und den Kapiteln davor. Fehlt etwas?
-6. **Links nach außen** öffnest du im Browser und vergleichst, was dort zu sehen ist, mit
+4. **Abgleich:** Der Stoff jeder Seite der Unterlagen steht in `stand.md`. Formelzeichen und
+   Begriffe, die dort anders heißen als im Skript, stehen im Anhang.
+5. **Aufgaben:** Lös jede nur aus der Angabe und den Kapiteln davor. Fehlt etwas? Dasselbe
+   gilt für jede Aufgabe und Ankreuzfrage der Altklausuren.
+6. **Erklärungen:** Lies jeden Absatz als jemand, der das Fach nicht kennt, und schreib jede
+   Frage auf, die offen bleibt („warum?“, „was heißt das?“, „welche Spannung?“). Jede davon
+   beantwortet das Skript an dieser Stelle. Danach jede Regel unter „Maßstab“ einmal am
+   ganzen Skript.
+7. **Links nach außen** öffnest du im Browser und vergleichst, was dort zu sehen ist, mit
    dem Satz daneben.
 
 ## Prüfer
@@ -53,12 +59,12 @@ Prüfe in dieser Reihenfolge:
 A. Fachliche Richtigkeit: Herleitungen, Formeln, Vorzeichen, Einheiten, Gültigkeit, Zahlenwerte, Aussagen.
 B. Abbildungen, jede vergrößert: Kurvenform, Achsen, Richtungen, Zeichen, Farben. Stimmt die Beschreibung Wort für Wort und sagt sie, was das Bild bedeutet? Passt es zum Text, und stimmen Werte und Kurven mit dem Original überein?
 C. Aufgaben und Beispiele: erst selbst aus der Angabe lösen, dann vergleichen. Reichen die Angaben, ist die Frage eindeutig?
-D. Stoff: Geh die Unterlagen Seite für Seite durch. Ist jeder behandelte Inhalt irgendwo im Skript zu finden, auch die Aussage jedes Diagramms und jedes Formelzeichen? Widerspricht das Skript ihnen? Steht viel darin, was nicht behandelt wird?
-E. Verständlichkeit: Vergleiche einige schwierige Themen mit den Unterlagen. Ist das Skript wirklich klarer, oder sind es dieselben Sätze in neuem Aussehen? Nenne Stellen, an denen Reihenfolge, Erklärung oder Bild nur übernommen sind und das Verstehen erschweren. Dazu: Begriffe oder Zeichen vor ihrer Einführung, Widersprüche, zwei Werte für eine Größe, falsche Verweise, Gedankenschritte, die jemandem fehlen, der nur das Skript kennt.
+D. Stoff: Geh die Unterlagen Seite für Seite und jede Altklausur Aufgabe für Aufgabe durch. Lässt sich jede Aufgabe mit dem Skript lösen, mit derselben Methode wie in der Musterlösung? Stimmen die kleinen grauen Fundstellen unter den Abschnitten? Ist jeder behandelte Inhalt irgendwo im Skript zu finden, auch die Aussage jedes Diagramms und jedes Formelzeichen? Widerspricht das Skript ihnen? Steht viel darin, was nicht behandelt wird?
+E. Verständlichkeit: Vergleiche einige schwierige Themen mit den Unterlagen. Ist das Skript wirklich klarer, oder sind es dieselben Sätze in neuem Aussehen? Nenne Stellen, an denen Reihenfolge, Erklärung oder Bild nur übernommen sind und das Verstehen erschweren. Dazu: Begriffe oder Zeichen vor ihrer Einführung, Widersprüche, zwei Werte für eine Größe, falsche Verweise, unbeantwortetes „Warum“, unerklärte Fachsprache, zu große Schritte, Größen, bei denen unklar bleibt, wo sie liegen. Leser ist jemand ohne Vorkenntnisse, der nur das Skript kennt und das vorige Kapitel vor einer Woche gelesen hat.
 F. Sprache: keine Anrede („du“, „Sie“, „wir“), keine Aufforderungen, Rechtschreibung, verständliche Sätze, keine Floskeln.
 G. Layout: Überlappungen, Abgeschnittenes, getrennte Zusammenhänge.
 
-Bewusste Entscheidungen, keine Funde: {entscheidungen}; was die Regeln der Vorlage vorgeben; Abweichungen von den Unterlagen, die im Anhang stehen. Der Stoff ist fest: kein Thema vorschlagen, das nicht behandelt wird. Die Darstellung ist frei: Andere Reihenfolge, Formulierung, Herleitung oder Bilder als in den Unterlagen sind Absicht. Keine Geschmacksfragen melden.
+Bewusste Entscheidungen, keine Funde: {entscheidungen}; was die Regeln der Vorlage vorgeben; Abweichungen von den Unterlagen, die im Anhang stehen; kurze Auffrischungen; lange Rechenwege im Anhang statt im Text. Der Stoff ist fest: kein Thema vorschlagen, das weder behandelt noch in den Altklausuren verlangt wird. Die Darstellung ist frei: Andere Reihenfolge, Formulierung, Herleitung oder Bilder als in den Unterlagen sind Absicht. Keine Geschmacksfragen melden.
 
 Belege jeden Fund mit Seite, wörtlicher Stelle, Seite der Unterlagen oder eigener Rechnung und einem Vorschlag. Prüfe ihn ein zweites Mal und streiche ihn, wenn er nicht sicher ist. Eine kurze oder leere Liste ist ein gutes Ergebnis. Starte keine weiteren Agenten.
 

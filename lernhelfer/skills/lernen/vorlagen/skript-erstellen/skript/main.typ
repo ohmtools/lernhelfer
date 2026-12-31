@@ -11,6 +11,5 @@
 
 #show: appendices
 
-#formula-collection()
-
-#include "chapters/b-vorlesung.typ"
+#include "chapters/a-herleitungen.typ"
+#include "chapters/b-tabellen.typ"

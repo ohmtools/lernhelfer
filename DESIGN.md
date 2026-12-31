@@ -141,6 +141,10 @@ Made for Goodnotes on a tablet with a pen.
   top left leads to the chapter's start, "Übersicht" beside the page number to the list of
   chapters; on openings it stands at the bottom.
 - Solutions stand right below the squares, rotated by 180°, small and grey.
+- Below every section heading stands once, small and `muted`, where it comes from in the slides
+  or exams. Headings, formulas and examples that are referred to from other pages carry small
+  `muted` links back ("zurück zu S. 12"). No formula collection: the appendix holds
+  derivations (A) and tables (B: rules, constants, corrections, sources).
 - Red marks what matters (task heads, "Merksatz", curves, the part in question), `warning`
   marks "Häufiger Fehler", side information stands in a `muted` box with 7pt radius. Figure
   captions are small and grey, below the figure.

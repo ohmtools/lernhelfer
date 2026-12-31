@@ -15,7 +15,7 @@ text = [re.sub(r'\s+', ' ', p.get_text()) for p in doc]
 toc = doc.get_toc()
 starts = {t[2] for t in toc if t[0] == 1}
 practice = {t[2] for t in toc if t[1].startswith('Üben')}
-appendix = max((t[2] for t in toc if t[0] == 1), default=len(doc) + 1)
+appendix = min((n for n, t in enumerate(text, 1) if n in starts and re.search(r', Anhang A\b', t)), default=len(doc) + 1)
 
 
 def lines(page):
@@ -63,9 +63,51 @@ for n, t in enumerate(text, 1):
     for name, pattern in PATTERNS.items():
         for m in re.finditer(pattern, t):
             hits[name].append((n, t[max(0, m.start() - 25):m.end() + 25]))
-    if n < appendix:
-        for m in re.finditer(r'\b(Folien?|Foliensatz|Vorlesungsskript|laut Vorlesung)\b', t):
-            hits['Verweis auf Folien oder Vorlesung vor dem Anhang'].append((n, t[max(0, m.start() - 25):m.end() + 25]))
+
+# below each section heading of a chapter stands a small grey line with its source
+for n, page in enumerate(doc, 1):
+    if n >= appendix:
+        break
+    found = list(lines(page))
+    for line, t in found:
+        size = line['spans'][0]['size']
+        if 21 < size < 22.5 and n not in starts and not t.startswith('Üben'):
+            y = line['bbox'][3]
+            below = [l for l, u in found if u and 0 < l['bbox'][1] - y + 6 < 24 and l['spans'][0]['size'] < 9]
+            if not below:
+                hits['Abschnitt ohne Fundstelle'].append((n, t))
+        if size > 9 and re.search(r'\b(Folien?|laut Vorlesung)\b', t):
+            hits['Verweis auf Folien im Fließtext statt in der Fundstelle'].append((n, t[-60:]))
+
+# lines and labels that run through a label
+for n, page in enumerate(doc, 1):
+    labels = []
+    for line, t in lines(page):
+        if abs(line['dir'][0] - 1) > 0.01:
+            continue
+        for s in line['spans']:
+            if 'Geist' in s['font'] and s['text'].strip():
+                x0, _, x1, _ = s['bbox']
+                y = s['origin'][1]
+                labels.append((s['text'].strip(), x0, y - 0.62 * s['size'], x1, y + 0.05 * s['size']))
+    for i, a in enumerate(labels):
+        for b in labels[i + 1:]:
+            if min(a[3], b[3]) - max(a[1], b[1]) > 1.2 and min(a[4], b[4]) - max(a[2], b[2]) > 1.2:
+                hits['Text auf Text'].append((n, f'{a[0][:30]} | {b[0][:30]}'))
+    for d in page.get_drawings():
+        if d.get('color') is None or d['rect'].height > 250 * MM or sum(d['color']) > 2.2:
+            continue
+        for item in d['items']:
+            if item[0] != 'l':
+                continue
+            p, q = item[1], item[2]
+            for t, x0, y0, x1, y1 in labels:
+                upright = abs(p.x - q.x) < 0.1 and abs(p.y - q.y) > 6 and x0 + 1 < p.x < x1 - 1 \
+                    and min(p.y, q.y) < y1 - 1.2 and max(p.y, q.y) > y0 + 1.2
+                level = abs(p.y - q.y) < 0.1 and abs(p.x - q.x) > 8 and y0 + 1 < p.y < y1 - 1 \
+                    and min(p.x, q.x) < x1 - 1 and max(p.x, q.x) > x0 + 1
+                if (upright or level) and (n, t[:40]) not in hits['Linie durch Beschriftung']:
+                    hits['Linie durch Beschriftung'].append((n, t[:40]))
 
 external, internal = [], 0
 for n, page in enumerate(doc, 1):

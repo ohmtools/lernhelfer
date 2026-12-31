@@ -62,10 +62,12 @@ mit „/lernhelfer:verwalten Benutzererfahrung teilen“ als Datei bekommt.
 - **Schwachstellen listen:** womit der Nutzer in einem Fach noch Schwierigkeiten hat.
 - **Skript erstellen:** „Erstelle ein Skript aus den Folien“ macht aus allen Unterlagen eines
   Fachs ein neues Skript: derselbe Stoff, aber neu geordnet und verständlicher erklärt, als
-  PDF für Tablet und Stift mit Aufgaben, Rechenplatz in 5-mm-Kästchen, Formelsammlung und
-  Links, dazu der Quelltext in Typst. Claude liest zuerst
-  alles, schlägt Kapitel vor und stellt ein paar Fragen. Dann schreibt es in einem Durchgang,
-  rechnet nach und lässt am Ende gegen die Unterlagen prüfen. Bei vielen Folien dauert das
+  PDF für Tablet und Stift mit Aufgaben, Rechenplatz in 5-mm-Kästchen, Links hin und zurück,
+  Fundstellen in den Folien und einem Anhang mit Herleitungen und Tabellen, dazu der Quelltext
+  in Typst. Altklausuren mitzugeben lohnt sich: Claude prüft dann, ob das Skript alles
+  behandelt, was drankam. Es liest zuerst alles, schlägt Kapitel vor und stellt ein paar
+  Fragen. Dann schreibt es in einem Durchgang, rechnet nach und lässt am Ende gegen die
+  Unterlagen prüfen. Bei vielen Folien dauert das
   lange und braucht viel vom Nutzungslimit, „Mach mit dem Skript weiter“ setzt es fort. Für
   Änderungen reichen Wünsche im Chat oder die PDF mit handschriftlichen Anmerkungen.
 

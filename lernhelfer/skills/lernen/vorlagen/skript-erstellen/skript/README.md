@@ -19,7 +19,7 @@ ersten Mal selbst. Beim Drucken „Tatsächliche Größe“ wählen.
 | Datei | Inhalt |
 |---|---|
 | `main.typ` | Titel und Reihenfolge der Kapitel |
-| `chapters/` | ein Kapitel je Datei |
+| `chapters/` | ein Kapitel je Datei, dazu `a-herleitungen.typ` und `b-tabellen.typ` für den Anhang |
 | `quantities.typ` | Name und Einheit jeder Größe |
 | `symbols.typ` | Kürzel für Formelzeichen mit Index |
 | `config.typ` | Namen und Einheiten unter den Gleichungen ein oder aus |
@@ -27,8 +27,9 @@ ersten Mal selbst. Beim Drucken „Tatsächliche Größe“ wählen.
 | `drawings.typ` | Diagramme und Skizzen |
 | `lib.typ` | Design und Bausteine, Farben, Wörter und Maße stehen ganz oben |
 
-Nummern, Übersicht, Kapitelanfänge mit Abschnitten und Zahl der Aufgaben,
-Seitenzahlen, Links und Formelsammlung entstehen von selbst.
+Nummern, Übersicht, Kapitelanfänge mit Abschnitten und Zahl der Aufgaben, Seitenzahlen
+und Links entstehen von selbst, ebenso die Rückwege: Was einen Namen hat (`<name>`), nennt
+klein und grau die Seiten, die darauf verweisen („zurück zu S. 12“).
 
 ## Regeln
 
@@ -36,15 +37,11 @@ Seitenzahlen, Links und Formelsammlung entstehen von selbst.
   gehört, nie ein zweites Thema.
 - **Aufgaben:** Nur sie haben Kästchen. Jedes Kapitel endet mit `#practice` oder
   `#self-check()`.
-- **Gleichungen:** Unter jeder abgesetzten stehen Name und Einheit aller Größen, außer in
-  Fächern ohne Größen.
-- **Abbildungen:** neu gezeichnet statt ausgeschnitten, Schaltzeichen nach IEC 60617. Die
-  Beschreibung sagt, was zu sehen ist und was es bedeutet, und nennt Farben und Linienarten.
-  Sie stimmt für alles im Bild.
 - **Farbe:** Rot hebt hervor, worum es geht. Eine Größe hat in allen Bildern dieselbe Farbe.
 - **Nebensächliches** steht in `#note`, nicht im Fließtext.
-- **Vergleich mit der Vorlesung:** Abweichende Werte und Formelzeichen und die Quellen stehen
-  in `chapters/b-vorlesung.typ`, sonst wird die Vorlesung nirgends erwähnt.
+- **Fundstellen:** `#source[...]` steht direkt unter jedem `==`, einmal je Abschnitt, nicht im
+  Fließtext. Abweichungen und Quellen stehen in `chapters/b-tabellen.typ`.
+- **Abbildungen** sind neu gezeichnet statt ausgeschnitten.
 
 `chapters/01-beispiel.typ` zeigt jeden Baustein im Einsatz und wird danach gelöscht, samt
 seiner Zeile in `main.typ` und seinen Einträgen in `quantities.typ` und `symbols.typ`.
@@ -59,12 +56,14 @@ seiner Zeile in `main.typ` und seinen Einträgen in `quantities.typ` und `symbol
 
 #chapter(
   "Spannung und Strom",
-  needs: (([Ohmsches Gesetz], $U = R dot I$),),  // Voraussetzungen, dritter Wert: @verweis
+  label: <kap-strom>,                             // für #chapter-ref(<kap-strom>)
+  needs: (([Ohmsches Gesetz], $U = R dot I$, [@ohm]),),  // Voraussetzungen mit Verweis
   goals: ([Messbereiche erweitern],),             // Lernziele
 )
 
 == Abschnitt
-=== Unterabschnitt
+#source[Folien 12–15]
+=== Unterabschnitt <name>
 ```
 
 Ein neues Kapitel braucht eine Zeile `#include` in `main.typ`. Was nach
@@ -72,8 +71,11 @@ Ein neues Kapitel braucht eine Zeile `#include` in `main.typ`. Was nach
 
 | Baustein | Wofür |
 |---|---|
-| `#formula("Name", $ ... $, label: <name>)` | nummerierte Formel, steht auch in der Formelsammlung, Verweis mit `@name` |
+| `#formula($ ... $, label: <name>)` | nummerierte Formel, Verweis mit `@name` |
 | `$ ... $` als eigene Zeile | Zwischenschritt ohne Nummer |
+| `underbrace(..., "Name")` in der Formel | Bedeutung eines Teils |
+| `#source[...]` | Fundstelle des Abschnitts, klein und grau |
+| `@herl-name`, `#chapter-ref(<kap-name>)` | Verweis auf eine Herleitung im Anhang oder ein Kapitel |
 | `#example(label: <b>)[...]` | Beispiel, Verweis mit `#item-ref(<b>)` |
 | `#statement("Satz", name: [...])[...]`, `#proof[...]` | Definition, Satz, Beweis, zusammen mit Beispielen und Aufgaben gezählt |
 | `#task(rows: 8, solution: [...])[...]` | Aufgabe mit Kästchen, Lösung auf dem Kopf darunter, `+` erzeugt a), b), c) |
@@ -106,14 +108,13 @@ Stern: `m∗`, Änderung: `ΔU`, Dach, Pfeil und Punkt: `hat(U)`, `arrow(F)`, `d
 Bedeutet ein Zeichen an einer Stelle etwas anderes, steht es dort:
 
 ```typ
-#formula("Zerfallsgesetz", $ N = N_0 dot e^(-lambda dot t) $, where: ("λ": ([Zerfallskonstante], $"s"^(-1)$)))
+#formula($ N = N_0 dot e^(-lambda dot t) $, where: ("λ": ([Zerfallskonstante], $"s"^(-1)$)))
 #meaning(where: ("s": ([Weg], [m])))[$ W = F dot s $]
 ```
 
 `none` statt des Paars lässt eine Größe weg, `show-legends = false` in `config.typ` alle
-(z.B. in der Mathematik, wenn der Text die Zeichen schon nennt). `listed: $ ... \ ... $` gibt der
-Formelsammlung eine Fassung mit Zeilenumbruch. Größen in `bold(...)` erkennt die
-Legende nicht, `arrow(...)` schon.
+(z.B. in der Mathematik, wenn der Text die Zeichen schon nennt). Größen in `bold(...)` erkennt
+die Legende nicht, `arrow(...)` schon.
 
 | Eingabe | Ergebnis |
 |---|---|
@@ -165,7 +166,8 @@ längere hält `#box($...$)` zusammen.
   `label`. Deshalb stehen sie nur innerhalb einer Abbildung.
 - `wire(i: ...)` aus zap 0.6.0 stürzt bei waagrechten Leitungen ab, `current-wire` nicht.
 - `beside` und `task` werden nicht über Seiten getrennt. Lange Blöcke hinterlassen eine
-  halb leere Seite, dann den Block teilen oder `rows` ändern.
+  halb leere Seite. Dann hilft: zwei Bilder auf zwei `beside` aufteilen, Text unter den Block
+  statt daneben setzen oder `rows` ändern.
 - Zeilen, die mit einem Doppelpunkt enden, bleiben bei der Formel oder Liste darunter.
 
 ## Schriften

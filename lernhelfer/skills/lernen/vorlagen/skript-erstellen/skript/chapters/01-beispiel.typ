@@ -6,6 +6,7 @@
 
 #chapter(
   "Messen mit Zeiger und Oszilloskop",
+  label: <kap-messen>,
   needs: (
     ([Ohmsches Gesetz], $U = R dot I$),
     ([Frequenz], $f = 1 / T$),
@@ -18,12 +19,14 @@
 
 == Ströme messen
 
+#source[Folien 12–15, Zusatzblatt „Shunt“]
+
 === Messwerk mit Shunt <shunt>
 
 #beside[
-  Ein *Shunt* $Rp$ liegt parallel zum Messwerk. Durch das Messwerk fließt weiterhin höchstens $I_"m"$, der restliche Strom $I - I_"m"$ fließt am Messwerk vorbei. An beiden Widerständen liegt dieselbe Spannung, daraus folgt:
+  Ein *Shunt* $Rp$ liegt parallel zum Messwerk. Durch das Messwerk fließt weiterhin höchstens $I_"m"$, der restliche Strom $I - I_"m"$ fließt am Messwerk vorbei. An beiden Widerständen liegt dieselbe Spannung, daraus folgt (Rechenweg in @herl-shunt):
 
-  #formula("Shunt", $ Rp = Rm dot I_"m" / (I - I_"m") $, label: <shunt-formel>, where: ("I": ([größter Strom, der gemessen werden soll], [A])))
+  #formula($ Rp = Rm dot I_"m" / (I - I_"m") $, label: <shunt-formel>, where: ("I": ([größter Strom, der gemessen werden soll], [A])))
 ][
   #circuits.schematic(caption: [Messwerk mit Shunt (rot). Der größte Teil des Stroms fließt durch den Shunt.], {
     import circuits: *
@@ -39,6 +42,10 @@
     node("d", (6, 0))
   })
 ]
+
+Der ganze Strom teilt sich auf zwei Zweige auf:
+
+$ I = underbrace(I_"m", "Messwerk") + underbrace(U_"m" / Rp, "Shunt") $
 
 #remember[Je größer der Messbereich, desto kleiner der Shunt.]
 
@@ -59,13 +66,15 @@
 
 == Spannungen ablesen
 
+#source[Ergänzt, kommt in Klausur WS 2021/22, Aufgabe 2 vor]
+
 === Sinusspannung
 
 #beside[
   Eine Periode ist $n_"x"$ Skalenteile breit, der Scheitelwert $n_"y"$ Skalenteile hoch. $A_"x"$ und $A_"y"$ sind am Gerät eingestellt.
 
-  #formula("Periodendauer", $ T = n_"x" dot A_"x" $, where: ("n_x": ([Breite einer Periode in Skalenteilen], none), "A_x": ([Zeitablenkung], [s])))
-  #formula("Scheitelwert", $ hat(U) = n_"y" dot A_"y" $, where: ("n_y": ([Höhe in Skalenteilen], none), "A_y": ([Vertikalablenkung], [V])))
+  #formula($ T = n_"x" dot A_"x" $, where: ("n_x": ([Breite einer Periode in Skalenteilen], none), "A_x": ([Zeitablenkung], [s])))
+  #formula($ hat(U) = n_"y" dot A_"y" $, where: ("n_y": ([Höhe in Skalenteilen], none), "A_y": ([Vertikalablenkung], [V])))
 ][
   #drawing(caption: [Bild einer Sinusspannung. Waagrecht wird die Periodendauer abgelesen, senkrecht der Scheitelwert.], plot(
     size: (10, 6), x: (0, 10), y: (-4, 4), x-label: [$t$ in Skalenteilen], y-label: $u$,

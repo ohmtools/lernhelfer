@@ -25,8 +25,7 @@
   needs: "Voraussetzungen",
   goals: "Lernziele",
   formula: "Formel",
-  formulas: "Formelsammlung",
-  page: "Seite",
+  page: "S.",
   task: "Aufgabe",
   tasks: "Aufgaben",
   solution: "Lösung",
@@ -37,6 +36,7 @@
   unitless: "ohne Einheit",
   proof: "Beweis",
   practice: "Üben",
+  back: "zurück zu",
   check: "Selbsteinschätzung",
   check-options: ("sicher", "unsicher", "wiederholen"),
 )
@@ -82,10 +82,40 @@
 
 #let chapters() = query(<rf-chapter>)
 
+/// Link to a chapter by its label, for example `#chapter-ref(<strom>)`.
+#let chapter-ref(target) = link(target, context {
+  let place = query(target).first().location()
+  [#if is-appendix.at(place) { words.appendix } else { words.chapter } #chapter-label(place)]
+})
+
 #let current-chapter() = {
   let started = chapters().filter(c => c.location().page() <= here().page())
   if started.len() > 0 { started.last() }
 }
+
+// ---- links back ----
+
+/// Links back to every other page that refers to `target`.
+#let back-links(target) = context {
+  let own = here().page()
+  let found = query(ref.where(target: target)) + query(link.where(dest: target))
+  let pages = ()
+  let links = ()
+  for place in found {
+    let page = place.location().page()
+    if page == own or page in pages { continue }
+    pages.push(page)
+    links.push((page, link(place.location(), [#words.page #page])))
+  }
+  if links.len() > 0 {
+    box(text(size: 8pt, weight: "regular", tracking: 0pt, fill: colors.muted)[
+      #words.back #links.sorted(key: ((page, _)) => page).map(((_, body)) => body).join(", ")
+    ])
+  }
+}
+
+/// The same for a heading, at the end of its line.
+#let heading-back-links(it) = if it.has("label") { [#h(1fr)#back-links(it.label)] }
 
 // ---- thread ----
 
@@ -236,7 +266,7 @@
   }
   if name == "frac" { return all(it.num, it.denom) }
   if name == "root" { return all(it.radicand) }
-  if name in ("equation", "lr", "class", "underline", "mid") { return all(it.body) }
+  if name in ("equation", "lr", "class", "underline", "mid", "underbrace") { return all(it.body) }
   // upright letters are operators such as the differential d
   if name == "styled" { return if it.child.has("text") { () } else { all(it.child) } }
   if is-letter(it) and it.text not in ("e", "π", "Δ") { return ((it.text, it),) }
@@ -247,7 +277,8 @@
 
 /// Names and units of the quantities; `where` replaces entries, `none` drops one.
 /// `([Name], unit)`, `([Name], none)` for "ohne Einheit", `([Name],)` for the name alone.
-#let legend(it, where: (:)) = if show-legends {
+/// `after` stands behind the last one.
+#let legend(it, where: (:), after: none) = if show-legends {
   let seen = ()
   let entries = ()
   for (key, symbol) in find-quantities(it) {
@@ -259,11 +290,11 @@
     let raised = symbol.has("t") and is-index(symbol.t)
     entries.push(box(inset: (top: if raised { 2.2pt } else { 0pt }))[#text(fill: colors.ink, math.equation(symbol)) #name#if unit == (none,) [ (#words.unitless)] else if unit != () [ in #unit.first()]])
   }
-  if entries.len() > 0 {
+  if entries.len() > 0 or after != none {
     set par(leading: 0.55em)
-    text(size: 8.4pt, fill: colors.secondary, entries.join(h(1em, weak: true)))
+    text(size: 8.4pt, fill: colors.secondary, (..entries, after).join(h(1em, weak: true)))
   }
-}
+} else { after }
 
 /// Equations inside use their own meanings, for example `meaning(where: ("n": ([Windungszahl], none)))[$ … $]`.
 #let meaning(where: (:), body) = {
@@ -291,7 +322,7 @@
   titled(
     {
       strong[#word #context item-number(here())#if name != none [: #name]]
-      if label != none [#metadata(word)#label]
+      if label != none [#metadata(word)#label#h(1fr)#back-links(label)]
     },
     body,
   )
@@ -396,20 +427,22 @@
   body, figure,
 ))
 
-/// `listed` replaces the equation in the formula collection, for example with a line break.
-#let formula(name, body, label: none, where: (:), listed: auto) = {
+/// Numbered equation with a legend and, if it has a label, links back to its references.
+#let formula(body, label: none, where: (:)) = {
   let numbered = math.equation(
     block: true,
     numbering: _ => context small(fill: colors.muted, data[(#formula-number(here()))]),
     body.body,
   )
   block(breakable: false, {
-    [#metadata((name: name, body: if listed == auto { body.body } else { listed.body }, where: where))<rf-formula>]
     if label == none { numbered } else [#numbered#label]
-    let explained = legend(body.body, where: where)
+    let explained = legend(body.body, where: where, after: if label != none { back-links(label) })
     if explained != none { block(above: 0.75em, explained) }
   })
 }
+
+/// Where the section comes from in the source material, once below its heading.
+#let source(body) = block(above: 0pt, below: 4mm, sticky: true, small(fill: colors.muted, body))
 
 #let data-table(breakable: false, ..args) = {
   show table.cell.where(y: 0): set text(size: sizes.small, weight: "semibold")
@@ -603,13 +636,13 @@
   counter(math.equation).update(0)
 }
 
-#let chapter(title, needs: (), goals: ()) = {
+#let chapter(title, label: none, needs: (), goals: ()) = {
   pagebreak(weak: true)
-  heading(level: 1, title)
+  [#heading(level: 1, title)#label]
   mark-chapter(title, "chapter")
   start-chapter()
   context opening-title(
-    [#book-title.get(), #if is-appendix.get() { words.appendix } else { words.chapter } #chapter-label(here())],
+    [#book-title.get(), #if is-appendix.get() { words.appendix } else { words.chapter } #chapter-label(here())#if label != none [#h(1fr)#back-links(label)]],
     title,
   )
   if needs.len() > 0 {
@@ -658,55 +691,11 @@
   pagebreak(weak: true)
 }
 
-#let formula-collection() = {
-  pagebreak(weak: true)
-  heading(level: 1, words.formulas)
-  mark-chapter(words.formulas, "list")
-  start-chapter()
-  block(below: 9mm, {
-    node(kind: "section", dy: 3.4mm)
-    text(size: 21.75pt, weight: "bold", tracking: -0.025em, words.formulas)
-  })
-  context {
-    let groups = ()
-    for entry in query(<rf-formula>) {
-      let before = query(selector(heading.where(level: 2)).before(entry.location()))
-      let section = before.filter(h => h.numbering != none).at(-1, default: none)
-      if groups.len() == 0 or groups.last().section != section {
-        groups.push((section: section, entries: ()))
-      }
-      groups.last().entries.push(entry)
-    }
-    for group in groups {
-      let section = group.section
-      block(above: 8mm, below: 3mm, sticky: true, {
-        node(dy: 1.8mm)
-        link(section.location(), text(size: 12.75pt, weight: "semibold", {
-          text(fill: colors.red, numbering(section.numbering, ..counter(heading).at(section.location())))
-          [ ]
-          section.body
-          h(1fr)
-          text(size: sizes.small, weight: "regular", fill: colors.muted)[#words.page #section.location().page()]
-        }))
-      })
-      row-list(group.entries.map(e => (
-        e.value.name,
-        math.equation(math.display(e.value.body)),
-        {
-          let number = query(selector(math.equation).after(e.location())).first()
-          link(number.location(), small(fill: colors.muted, data[(#formula-number(number.location()))]))
-        },
-        e.value.where,
-      )))
-    }
-  }
-}
-
 #let appendices(body) = {
   pagebreak(weak: true)
   counter(heading).update(0)
   is-appendix.update(true)
-  set heading(numbering: "A.1.1")
+  set heading(numbering: "A.1.1", supplement: words.appendix)
   body
 }
 
@@ -765,6 +754,7 @@
       if it.numbering != none [#counter(heading).display(it.numbering) ]
       it.body
     })
+    heading-back-links(it)
   })
   show heading.where(level: 3): it => block(above: 9mm, below: 3.4mm, sticky: true, {
     node(dy: 1.8mm)
@@ -772,6 +762,7 @@
       if it.numbering != none [#text(fill: colors.red, counter(heading).display(it.numbering)) ]
       it.body
     })
+    heading-back-links(it)
   })
   show heading.where(level: 4): set heading(numbering: none)
   show heading.where(level: 4): it => block(above: 5mm, below: 2.4mm, sticky: true, strong(it.body))

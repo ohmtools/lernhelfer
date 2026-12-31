@@ -98,7 +98,8 @@ Stellen sind bewusst doppelt und müssen übereinstimmen:
   `ohmtools/design` und wird hier von Hand gepflegt.
 - Skript-Vorlage: Farben in `lib.typ` und `ohmtools-colors.sty`. Maße
   des Satzspiegels in `lib.typ`, `pruefen.py` und `DESIGN.md`. `pruefen.py` erkennt
-  Übungsseiten an „Üben“ und den Anhang an der letzten Überschrift, `abbildungen.py` die
+  Übungsseiten an „Üben“, den Anhang an „Anhang A“ und Abschnitte und Fundstellen an ihrer
+  Schriftgröße, `abbildungen.py` die
   Abbildungen an `<rf-figure>`, beides aus `lib.typ`. Bausteine: `lib.typ`, `README.md`
   der Vorlage und `chapters/01-beispiel.typ`, das jeden zeigt.
 
@@ -242,15 +243,25 @@ Nicht ohne Rückfrage ändern:
   - Ziel ist, den Stoff verständlicher und übersichtlicher zu machen, nicht eine leicht
     abgewandelte Fassung in neuem Aussehen. Fest ist der Stoff: alles Behandelte
     wiederzufinden, wenig Unbehandeltes dazu. Frei sind Reihenfolge und Formulierung.
-    Hinweise auf die Folien nur im Anhang.
+    Altklausuren entscheiden mit, was hineingehört (2026-12-31).
+  - Fundstelle klein und grau einmal je Abschnitt, ausdrücklich auch, wenn es keine gibt
+    (2026-12-31, vorher nur im Anhang).
+  - Aufbau: Inhalt, Herleitungen, Tabellen (Rechenregeln, Konstanten, Korrekturen, Quellen).
+    Kurze Herleitungen im Text, bei langen nur Weg und Ergebnis, der Rechenweg im Anhang.
+    Keine Formelsammlung (2026-12-31).
+  - Alle inhaltlichen Regeln stehen in der Fähigkeit selbst, nicht nur in der README der
+    Vorlage, denn dort wurden sie übersehen (2026-12-31). Sie stammen aus 59 Anmerkungen am
+    fertigen Skript. Die häufigsten: ein offenes „Warum?“, zu große Schritte, unklar, welche
+    Spannung gemeint ist, Fachsprache ohne Erklärung, Bild ohne eindeutige Beschreibung.
+  - Leser ohne Vorkenntnisse, bis zu einer Woche zwischen zwei Kapiteln (2026-12-31).
   - Vor dem Schreiben ein Überblick und Fragen.
   - Passiv oder „man“, kein „du“. Direkt, knapp, keine Einleitungen, keine unnötigen
     Analogien, kein Kitsch, den Leser nicht für dumm halten.
   - Name und Einheit aller Größen unter jeder Gleichung, Werte vereinheitlichen, zu jedem
     Bild eine Beschreibung mit Bedeutung, Nebensächliches in graue Felder.
   - Layout: siehe `DESIGN.md`, „The Lernhelfer's script“.
-  - Die Fähigkeit hält sich an die Vorlage und beschreibt sie nicht. Bausteine und Regeln der
-    Vorlage stehen nur in deren `README.md`, und was sie von selbst einstellt (Seitengröße,
+  - Die Fähigkeit hält sich an die Vorlage und beschreibt sie nicht. Bausteine und Aussehen
+    stehen nur in deren `README.md`, und was sie von selbst einstellt (Seitengröße,
     Kästchen, Lösungen auf dem Kopf), erwähnt die Fähigkeit nicht.
   - Keine Verweise auf bestimmte Fächer oder andere Projekte.
   - Schaltzeichen nach der aktuellen Norm. Kritik erst prüfen, dann entscheiden.
@@ -340,6 +351,16 @@ und frühere Folgen stehen im Verlauf dieser Datei
   Überarbeitung 0/3/16. Davor hatte der eigene Blick auf 131 Abbildungen etwa 50
   Korrekturen ergeben, sechs davon fachliche Fehler, und Kritiken ohne Kenntnis der Folien
   hatten Werte und Aussagen unnötig weit von ihnen entfernt.
+
+- Rückverweise in Typst (2026-12-31): `query(ref.where(target: …))` und
+  `query(link.where(dest: …))` finden alle Verweise auf eine Stelle. In einem Skript mit 125
+  Seiten kamen so rund 700 interne Links ohne Warnung zusammen.
+- Altklausuren als Maßstab (2026-12-31): Ein Skript, das alle Folien abdeckte, ließ in 18
+  Klausuren ein Thema offen, das fast jedes Mal drankam, und eine Schaltung beruhte auf einer
+  Mitschrift mit einem Fehler, den erst die Musterlösung zeigte.
+- Prüfagent nach dieser Überarbeitung (2026-12-31): 30 Funde, 28 davon ganz berechtigt,
+  darunter ein kurzgeschlossener Transistor in einem neuen Bild und fünf Lücken gegenüber den
+  Klausuren, die beim eigenen Abgleich übersehen wurden.
 
 - Nutzung zählen, nur in Claude Code in der Cloud (2026-12-23): Das Transkript unter
   `~/.claude/projects/*/{CLAUDE_CODE_SESSION_ID}.jsonl` enthält pro Antwort Modell und Token,
